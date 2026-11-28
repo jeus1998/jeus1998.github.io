@@ -5,6 +5,10 @@ layout: default
 {% if page.notion_id %}
   {% assign notion_posts = site.posts | where_exp: "post", "post.notion_category_ids contains page.notion_id" %}
   {% assign category_posts = category_posts | concat: notion_posts | uniq | sort: "notion_order_path" %}
+  {% assign category_page_post = site.posts | where_exp: "post", "post.notion_id == page.notion_id" | first %}
+  {% if category_page_post %}
+    {% assign category_posts = category_posts | where_exp: "post", "post.notion_id != page.notion_id" %}
+  {% endif %}
   {% if page.parent_notion_id %}{% assign parent_category = site.blog_categories | where: "notion_id", page.parent_notion_id | first %}{% endif %}
 {% endif %}
 <section class="category-page">
@@ -29,6 +33,12 @@ layout: default
     {% else %}
       {% include category-tree.html categories=site.blog_categories parent_title=page.title legacy_only=true %}
     {% endif %}
+  {% endif %}
+  {% if category_page_post %}
+    <section class="category-content-section" aria-labelledby="category-content-heading">
+      <div class="section-heading"><h2 id="category-content-heading">페이지 내용</h2></div>
+      <div class="prose category-content">{{ category_page_post.content }}</div>
+    </section>
   {% endif %}
   <form class="post-search archive-search" role="search" data-post-search>
     <label class="visually-hidden" for="post-search-input">이 카테고리에서 글 검색</label>
