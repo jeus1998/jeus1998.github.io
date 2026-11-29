@@ -5,9 +5,14 @@ layout: default
   {% assign category_page_post = site.posts | where: "notion_id", page.notion_id | first %}
   <section class="category-page notion-page">
     <a class="back-link" href="{{ '/categories/' | relative_url }}">← 카테고리 전체 보기</a>
-    {% if page.parent_notion_id %}
+    {% if page.parent_notion_id and category_page_post.notion_category_ids %}
       <nav class="category-breadcrumb" aria-label="카테고리 경로">
-        {% include category-breadcrumb.html category_id=page.parent_notion_id %}
+        {% for ancestor_id in category_page_post.notion_category_ids %}
+          {% assign ancestor_category = site.blog_categories | where: "notion_id", ancestor_id | first %}
+          {% if ancestor_category and ancestor_category.notion_id != page.notion_id %}
+            <a href="{{ ancestor_category.url | relative_url }}">{{ ancestor_category.title }}</a><span aria-hidden="true">/</span>
+          {% endif %}
+        {% endfor %}
         <span aria-current="page">{{ page.title }}</span>
       </nav>
     {% endif %}
