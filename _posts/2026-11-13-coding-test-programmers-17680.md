@@ -3,7 +3,7 @@ layout: post
 title: "[1차] 캐시 - 17680"
 date: 2026-11-13 12:00:00 +0900
 permalink: /coding-test/posts/programmers-17680/
-categories: ["코딩 테스트", "프로그래머스"]
+categories: ["코딩테스트", "프로그래머스"]
 tags: ["프로그래머스", "level 2"]
 description: "프로그래머스 17680번 문제 풀이 (level 2)"
 coding_test_id: "programmers-17680"

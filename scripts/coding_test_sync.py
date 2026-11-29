@@ -58,7 +58,7 @@ def main():
               f"## 문제\n\n{summary}\n\n## 풀이 코드\n\n{fence}java\n{source.rstrip()}\n{fence}\n")
         front=["---","layout: post",f"title: {json.dumps(title+' - '+number,ensure_ascii=False)}",
                f"date: {day} 12:00:00 +0900", f"permalink: /coding-test/posts/{pid}/",
-               f"categories: [{json.dumps('코딩 테스트',ensure_ascii=False)}, {json.dumps(cat,ensure_ascii=False)}]",
+               f"categories: [{json.dumps('코딩테스트',ensure_ascii=False)}, {json.dumps(cat,ensure_ascii=False)}]",
                f"tags: [{json.dumps(platform,ensure_ascii=False)}, {json.dumps(level,ensure_ascii=False)}]",
                f"description: {json.dumps(platform+' '+number+'번 문제 풀이 ('+level+')',ensure_ascii=False)}",
                f"coding_test_id: {json.dumps(pid)}","---",""]
@@ -73,9 +73,16 @@ def main():
         if p not in written: p.unlink()
     DATA.write_text(json.dumps({"repository":f"{OWNER}/{REPO}","updated_at":get_json(API).get("pushed_at",""),
       "problems":sorted(problems,key=lambda p:(p["date"],p["platform"],p["number"]),reverse=True)},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    for title,slug in (("코딩 테스트","coding-test"),("백준","boj"),("프로그래머스","programmers")):
+    category_metadata = (
+        ("코딩테스트", "coding-test", None, 1, "💻"),
+        ("백준", "boj", "코딩테스트", 0, "🏅"),
+        ("프로그래머스", "programmers", "코딩테스트", 1, "🧩"),
+    )
+    for title,slug,parent,order,icon in category_metadata:
+        parent_line = f"parent: {json.dumps(parent,ensure_ascii=False)}\n" if parent else ""
         (CATEGORIES/f"{slug}.md").write_text("---\nlayout: category\n"+f"title: {json.dumps(title,ensure_ascii=False)}\nslug: {slug}\n"+
-          f"description: {json.dumps('coding-test 저장소에서 자동으로 동기화한 문제 풀이입니다.',ensure_ascii=False)}\n---\n",encoding="utf-8")
+          f"description: {json.dumps('coding-test 저장소에서 자동으로 동기화한 문제 풀이입니다.',ensure_ascii=False)}\n"+
+          f"notion_order: {order}\nicon: {json.dumps(icon,ensure_ascii=False)}\n"+parent_line+"---\n",encoding="utf-8")
     print(f"Synced {len(problems)} coding-test problems.")
 
 if __name__=="__main__": main()

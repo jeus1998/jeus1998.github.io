@@ -30,7 +30,10 @@ layout: default
   {% assign category_posts = site.posts | where_exp: "post", "post.categories contains page.title" %}
   <section class="category-page">
     <a class="back-link" href="{{ '/categories/' | relative_url }}">← 카테고리 전체 보기</a>
-    {% if page.parent %}<a class="back-link" href="{{ '/categories/' | relative_url }}">{{ page.parent }}의 상위 분류</a>{% endif %}
+    {% if page.parent %}
+      {% assign parent_category = site.blog_categories | where: "title", page.parent | first %}
+      {% if parent_category %}<a class="back-link" href="{{ parent_category.url | relative_url }}">← {{ page.parent }}</a>{% endif %}
+    {% endif %}
     <header class="archive-header">
       <p class="eyebrow">CATEGORY</p>
       <h1>{{ page.title }}</h1>

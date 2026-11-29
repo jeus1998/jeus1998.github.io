@@ -1,6 +1,7 @@
 {% assign parent_id = include.parent_id | default: "" %}
 {% assign parent_title = include.parent_title | default: "" %}
 {% assign legacy_only = include.legacy_only | default: false %}
+{% assign depth = include.depth | default: 0 %}
 {% assign rendered = false %}
 {% for category in include.categories %}
   {% assign category_parent_id = category.parent_notion_id | default: "" %}
@@ -17,6 +18,7 @@
     {% assign parent_id = include.parent_id | default: "" %}
     {% assign parent_title = include.parent_title | default: "" %}
     {% assign legacy_only = include.legacy_only | default: false %}
+    {% assign depth = include.depth | default: 0 %}
     {% assign category_parent_id = category.parent_notion_id | default: "" %}
     {% assign category_parent_title = category.parent | default: "" %}
     {% assign is_child = false %}
@@ -29,13 +31,19 @@
     {% if category.notion_id %}
       {% assign notion_posts = site.posts | where_exp: "post", "post.notion_category_ids contains category.notion_id" %}
       {% assign category_posts = category_posts | concat: notion_posts | uniq %}
+    {% elsif category.slug == "coding-test" %}
+      {% assign previous_label_posts = site.posts | where_exp: "post", "post.categories contains '코딩 테스트'" %}
+      {% assign category_posts = category_posts | concat: previous_label_posts | uniq %}
     {% endif %}
     <li>
-      <a href="{{ category.url | relative_url }}"><span>{{ category.title }}</span><small>{{ category_posts.size }}개의 글</small></a>
-      {% if category.notion_id %}
-        {% include category-tree.html categories=include.categories parent_id=category.notion_id parent_title=category.title %}
-      {% else %}
-        {% include category-tree.html categories=include.categories parent_title=category.title legacy_only=true %}
+      <a href="{{ category.url | relative_url }}"><span class="category-tree-label">{% assign category_icon = category.notion_icon | default: category.icon %}{% if category_icon %}<span class="category-tree-icon" aria-hidden="true">{{ category_icon }}</span>{% endif %}{{ category.title }}</span><small>{{ category_posts.size }}개의 글</small></a>
+      {% if depth < 1 %}
+        {% assign child_depth = depth | plus: 1 %}
+        {% if category.notion_id %}
+          {% include category-tree.html categories=include.categories parent_id=category.notion_id parent_title=category.title depth=child_depth %}
+        {% else %}
+          {% include category-tree.html categories=include.categories parent_title=category.title legacy_only=true depth=child_depth %}
+        {% endif %}
       {% endif %}
     </li>
     {% endif %}

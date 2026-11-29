@@ -3,7 +3,7 @@ layout: post
 title: "두 수의 합 - 3273"
 date: 2026-11-25 12:00:00 +0900
 permalink: /coding-test/posts/boj-3273/
-categories: ["코딩 테스트", "백준"]
+categories: ["코딩테스트", "백준"]
 tags: ["백준", "Silver III"]
 description: "백준 3273번 문제 풀이 (Silver III)"
 coding_test_id: "boj-3273"

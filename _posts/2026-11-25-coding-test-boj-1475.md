@@ -3,7 +3,7 @@ layout: post
 title: "방 번호 - 1475"
 date: 2026-11-25 12:00:00 +0900
 permalink: /coding-test/posts/boj-1475/
-categories: ["코딩 테스트", "백준"]
+categories: ["코딩테스트", "백준"]
 tags: ["백준", "Silver V"]
 description: "백준 1475번 문제 풀이 (Silver V)"
 coding_test_id: "boj-1475"
