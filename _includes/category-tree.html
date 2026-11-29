@@ -36,7 +36,7 @@
       {% assign category_posts = category_posts | concat: previous_label_posts | uniq %}
     {% endif %}
     <li>
-      <a href="{{ category.url | relative_url }}"><span class="category-tree-label">{% assign category_icon = category.notion_icon | default: category.icon %}{% if category_icon %}<span class="category-tree-icon" aria-hidden="true">{{ category_icon }}</span>{% endif %}{{ category.title }}</span><small>{{ category_posts.size }}개의 글</small></a>
+      <a href="{{ category.url | relative_url }}"><span>{{ category.title }}</span><small>{{ category_posts.size }}개의 글</small></a>
       {% if depth < 1 %}
         {% assign child_depth = depth | plus: 1 %}
         {% if category.notion_id %}

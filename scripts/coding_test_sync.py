@@ -74,15 +74,15 @@ def main():
     DATA.write_text(json.dumps({"repository":f"{OWNER}/{REPO}","updated_at":get_json(API).get("pushed_at",""),
       "problems":sorted(problems,key=lambda p:(p["date"],p["platform"],p["number"]),reverse=True)},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     category_metadata = (
-        ("코딩테스트", "coding-test", None, 1, "💻"),
-        ("백준", "boj", "코딩테스트", 0, "🏅"),
-        ("프로그래머스", "programmers", "코딩테스트", 1, "🧩"),
+        ("코딩테스트", "coding-test", None, 1),
+        ("백준", "boj", "코딩테스트", 0),
+        ("프로그래머스", "programmers", "코딩테스트", 1),
     )
-    for title,slug,parent,order,icon in category_metadata:
+    for title,slug,parent,order in category_metadata:
         parent_line = f"parent: {json.dumps(parent,ensure_ascii=False)}\n" if parent else ""
         (CATEGORIES/f"{slug}.md").write_text("---\nlayout: category\n"+f"title: {json.dumps(title,ensure_ascii=False)}\nslug: {slug}\n"+
           f"description: {json.dumps('coding-test 저장소에서 자동으로 동기화한 문제 풀이입니다.',ensure_ascii=False)}\n"+
-          f"notion_order: {order}\nicon: {json.dumps(icon,ensure_ascii=False)}\n"+parent_line+"---\n",encoding="utf-8")
+          f"notion_order: {order}\n"+parent_line+"---\n",encoding="utf-8")
     print(f"Synced {len(problems)} coding-test problems.")
 
 if __name__=="__main__": main()
