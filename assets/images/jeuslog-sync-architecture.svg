@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-labelledby="title description">
+  <title id="title">Jeus Log 콘텐츠 동기화 아키텍처</title>
+  <desc id="description">Notion Study Record는 매시간 GitHub Actions를 통해 동기화되고, coding-test 저장소는 변경 이벤트가 발생할 때 GitHub Actions를 통해 동기화되어 Jeus Log GitHub Pages에 게시됩니다.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6f9277"/>
+    </marker>
+    <style>
+      .label{font:500 16px 'DM Mono','Noto Sans KR',sans-serif;letter-spacing:2px;fill:#57745e}
+      .title{font:700 25px 'Noto Sans KR',sans-serif;fill:#202520}
+      .subtitle{font:400 17px 'Noto Sans KR',sans-serif;fill:#68736a}
+      .small{font:500 15px 'Noto Sans KR',sans-serif;fill:#68736a}
+      .card{fill:#fff;stroke:#dce5da;stroke-width:2}
+      .workflow{fill:#edf4ec;stroke:#cbdcc9;stroke-width:2}
+      .site{fill:#263b2e;stroke:#263b2e;stroke-width:2}
+      .site-title{font:700 27px 'Noto Sans KR',sans-serif;fill:#fff}
+      .site-subtitle{font:400 17px 'Noto Sans KR',sans-serif;fill:#dce9dd}
+      .site-label{font:500 16px 'DM Mono','Noto Sans KR',sans-serif;letter-spacing:2px;fill:#c5d8c6}
+      .arrow{fill:none;stroke:#6f9277;stroke-width:3;marker-end:url(#arrow)}
+      .flow-label{font:500 14px 'Noto Sans KR',sans-serif;fill:#6d7b6f}
+    </style>
+  </defs>
+  <rect width="1200" height="560" rx="18" fill="#fafbf8"/>
+  <text x="48" y="52" class="label">JEUS LOG · CONTENT PIPELINE</text>
+
+  <rect x="48" y="98" width="290" height="150" rx="14" class="card"/>
+  <text x="76" y="142" class="label">SOURCE 01</text>
+  <text x="76" y="181" class="title">Notion</text>
+  <text x="76" y="215" class="subtitle">Study Record · 페이지와 카테고리</text>
+
+  <rect x="48" y="312" width="290" height="150" rx="14" class="card"/>
+  <text x="76" y="356" class="label">SOURCE 02</text>
+  <text x="76" y="395" class="title">GitHub 저장소</text>
+  <text x="76" y="429" class="subtitle">jeus1998/coding-test</text>
+
+  <rect x="405" y="98" width="335" height="150" rx="14" class="workflow"/>
+  <text x="435" y="142" class="label">GITHUB ACTIONS</text>
+  <text x="435" y="181" class="title">Notion 동기화</text>
+  <text x="435" y="215" class="subtitle">매시간 트리 확인 및 변경 반영</text>
+
+  <rect x="405" y="312" width="335" height="150" rx="14" class="workflow"/>
+  <text x="435" y="356" class="label">GITHUB ACTIONS</text>
+  <text x="435" y="395" class="title">코딩테스트 동기화</text>
+  <text x="435" y="429" class="subtitle">저장소 변경 이벤트에 맞춰 반영</text>
+
+  <rect x="850" y="197" width="302" height="166" rx="16" class="site"/>
+  <text x="884" y="245" class="site-label">PUBLISHED BLOG</text>
+  <text x="884" y="292" class="site-title">Jeus Log</text>
+  <text x="884" y="327" class="site-subtitle">GitHub Pages · 글 · 카테고리</text>
+
+  <path d="M338 173 H390" class="arrow"/>
+  <path d="M338 387 H390" class="arrow"/>
+  <path d="M740 174 C798 174 792 245 836 257" class="arrow"/>
+  <path d="M740 386 C798 386 792 315 836 303" class="arrow"/>
+  <text x="752" y="146" class="flow-label">정기 동기화</text>
+  <text x="752" y="414" class="flow-label">변경 시 동기화</text>
+</svg>

@@ -27,13 +27,6 @@ layout: default
     {% endif %}
   </section>
 {% else %}
-  {% assign category_posts = site.posts | where_exp: "post", "post.categories contains page.title" %}
-  {% if page.slug == "coding-test" %}
-    {% assign baekjoon_posts = site.posts | where_exp: "post", "post.categories contains '백준'" %}
-    {% assign programmers_posts = site.posts | where_exp: "post", "post.categories contains '프로그래머스'" %}
-    {% assign coding_test_posts = baekjoon_posts | concat: programmers_posts %}
-    {% assign category_posts = category_posts | concat: coding_test_posts | uniq %}
-  {% endif %}
   <section class="category-page">
     <a class="back-link" href="{{ '/categories/' | relative_url }}">← 카테고리 전체 보기</a>
     {% if page.parent %}
@@ -49,6 +42,13 @@ layout: default
     {% if child_categories.size > 0 %}
       <div class="section-heading"><h2>하위 분류</h2></div>
       {% include category-tree.html categories=site.blog_categories parent_title=page.title legacy_only=true %}
+    {% endif %}
+    {% assign category_posts = site.posts | where_exp: "post", "post.categories contains page.title" %}
+    {% if page.slug == "coding-test" %}
+      {% assign baekjoon_posts = site.posts | where_exp: "post", "post.categories contains '백준'" %}
+      {% assign programmers_posts = site.posts | where_exp: "post", "post.categories contains '프로그래머스'" %}
+      {% assign coding_test_posts = baekjoon_posts | concat: programmers_posts %}
+      {% assign category_posts = category_posts | concat: coding_test_posts | uniq %}
     {% endif %}
     <form class="post-search archive-search" role="search" data-post-search>
       <label class="visually-hidden" for="post-search-input">이 카테고리에서 글 검색</label>

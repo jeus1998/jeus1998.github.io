@@ -123,3 +123,6 @@
 .page-button.is-current{border-color:var(--green);background:var(--green);color:#fff}
 .page-gap{padding:0 3px;color:var(--muted)}
 @media(max-width:480px){.post-pagination{gap:4px}.page-button{min-width:36px;height:38px;padding:0 8px}}
+.sync-architecture-figure{margin:1.4em 0 1.8em;padding:16px;border:1px solid var(--line);background:#fff}
+.sync-architecture-figure img{display:block;width:100%;height:auto}
+.sync-architecture-figure figcaption{margin-top:10px;color:var(--muted);font-size:12px;text-align:center}
