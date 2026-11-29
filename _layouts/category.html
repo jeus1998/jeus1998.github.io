@@ -1,55 +1,52 @@
 ---
 layout: default
 ---
-{% assign category_posts = site.posts | where_exp: "post", "post.categories contains page.title" %}
 {% if page.notion_id %}
-  {% assign notion_posts = site.posts | where_exp: "post", "post.notion_category_ids contains page.notion_id" %}
-  {% assign category_posts = category_posts | concat: notion_posts | uniq | sort: "notion_order_path" %}
-  {% assign category_page_post = site.posts | where_exp: "post", "post.notion_id == page.notion_id" | first %}
-  {% if category_page_post %}
-    {% assign category_posts = category_posts | where_exp: "post", "post.notion_id != page.notion_id" %}
-  {% endif %}
-  {% if page.parent_notion_id %}{% assign parent_category = site.blog_categories | where: "notion_id", page.parent_notion_id | first %}{% endif %}
-{% endif %}
-<section class="category-page">
-  <a class="back-link" href="{{ '/categories/' | relative_url }}">← 카테고리 전체 보기</a>
-  {% if page.notion_id and page.parent_notion_id %}
-    <nav class="category-breadcrumb" aria-label="카테고리 경로">
-      {% include category-breadcrumb.html category_id=page.parent_notion_id %}
-      <span aria-current="page">{{ page.title }}</span>
-    </nav>
-  {% elsif page.parent %}<a class="back-link" href="{{ '/categories/' | relative_url }}">{{ page.parent }}의 상위 분류</a>{% endif %}
-  <header class="archive-header">
-    <p class="eyebrow">CATEGORY</p>
-    <h1>{{ page.title }}</h1>
-    {% if page.description %}<p>{{ page.description }}</p>{% endif %}
-  </header>
-  {% assign child_categories = site.blog_categories | where: "parent_notion_id", page.notion_id %}
-  {% if page.notion_id == nil %}{% assign child_categories = site.blog_categories | where: "parent", page.title %}{% endif %}
-  {% if child_categories.size > 0 %}
-    <div class="section-heading"><h2>하위 분류</h2></div>
-    {% if page.notion_id %}
-      {% include category-tree.html categories=site.blog_categories parent_id=page.notion_id parent_title=page.title %}
-    {% else %}
+  {% assign category_page_post = site.posts | where: "notion_id", page.notion_id | first %}
+  <section class="category-page notion-page">
+    <a class="back-link" href="{{ '/categories/' | relative_url }}">← 카테고리 전체 보기</a>
+    {% if page.parent_notion_id %}
+      <nav class="category-breadcrumb" aria-label="카테고리 경로">
+        {% include category-breadcrumb.html category_id=page.parent_notion_id %}
+        <span aria-current="page">{{ page.title }}</span>
+      </nav>
+    {% endif %}
+    <header class="archive-header notion-page-header">
+      {% if page.notion_icon %}<span class="notion-page-icon" aria-hidden="true">{{ page.notion_icon }}</span>{% endif %}
+      <h1>{{ page.title }}</h1>
+    </header>
+    {% if category_page_post %}
+      <div class="prose category-content">
+        {% include notion-page-content.html content=category_page_post.content child_ids=page.notion_children %}
+      </div>
+    {% endif %}
+  </section>
+{% else %}
+  {% assign category_posts = site.posts | where_exp: "post", "post.categories contains page.title" %}
+  <section class="category-page">
+    <a class="back-link" href="{{ '/categories/' | relative_url }}">← 카테고리 전체 보기</a>
+    {% if page.parent %}<a class="back-link" href="{{ '/categories/' | relative_url }}">{{ page.parent }}의 상위 분류</a>{% endif %}
+    <header class="archive-header">
+      <p class="eyebrow">CATEGORY</p>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p>{{ page.description }}</p>{% endif %}
+    </header>
+    {% assign child_categories = site.blog_categories | where: "parent", page.title %}
+    {% if child_categories.size > 0 %}
+      <div class="section-heading"><h2>하위 분류</h2></div>
       {% include category-tree.html categories=site.blog_categories parent_title=page.title legacy_only=true %}
     {% endif %}
-  {% endif %}
-  {% if category_page_post %}
-    <section class="category-content-section" aria-labelledby="category-content-heading">
-      <div class="section-heading"><h2 id="category-content-heading">페이지 내용</h2></div>
-      <div class="prose category-content">{{ category_page_post.content }}</div>
-    </section>
-  {% endif %}
-  <form class="post-search archive-search" role="search" data-post-search>
-    <label class="visually-hidden" for="post-search-input">이 카테고리에서 글 검색</label>
-    <input id="post-search-input" type="search" placeholder="{{ page.title }} 카테고리에서 검색" autocomplete="off">
-    <span class="search-icon" aria-hidden="true">⌕</span>
-  </form>
-  <div class="section-heading post-results-heading"><h2>글 목록</h2><span class="post-count" data-post-count>{{ category_posts.size }}개의 글</span></div>
-  <div class="post-list" data-post-list>
-    {% for post in category_posts %}
-      {% include post-row.html post=post %}
-    {% endfor %}
-  </div>
-  <p class="empty-state" data-no-results hidden>검색 결과가 없습니다. 다른 검색어를 입력해 보세요.</p>
-</section>
+    <form class="post-search archive-search" role="search" data-post-search>
+      <label class="visually-hidden" for="post-search-input">이 카테고리에서 글 검색</label>
+      <input id="post-search-input" type="search" placeholder="{{ page.title }} 카테고리에서 검색" autocomplete="off">
+      <span class="search-icon" aria-hidden="true">⌕</span>
+    </form>
+    <div class="section-heading post-results-heading"><h2>글 목록</h2><span class="post-count" data-post-count>{{ category_posts.size }}개의 글</span></div>
+    <div class="post-list" data-post-list>
+      {% for post in category_posts %}
+        {% include post-row.html post=post %}
+      {% endfor %}
+    </div>
+    <p class="empty-state" data-no-results hidden>검색 결과가 없습니다. 다른 검색어를 입력해 보세요.</p>
+  </section>
+{% endif %}

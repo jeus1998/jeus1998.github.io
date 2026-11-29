@@ -1,0 +1,16 @@
+{% assign rendered_content = include.content | default: "" %}
+{% assign child_ids = include.child_ids %}
+{% for child_id in child_ids %}
+  {% capture marker %}<span data-notion-child-page="{{ child_id }}"></span>{% endcapture %}
+  {% assign child_category = site.blog_categories | where: "notion_id", child_id | first %}
+  {% assign child_post = site.posts | where: "notion_id", child_id | first %}
+  {% if child_category %}
+    {% capture child_link %}<a class="notion-child-page-link" href="{{ child_category.url | relative_url }}"><span aria-hidden="true" class="notion-child-page-icon"></span>{{ child_category.title | escape }}</a>{% endcapture %}
+  {% elsif child_post %}
+    {% capture child_link %}<a class="notion-child-page-link" href="{{ child_post.url | relative_url }}"><span aria-hidden="true" class="notion-child-page-icon"></span>{{ child_post.title | escape }}</a>{% endcapture %}
+  {% else %}
+    {% assign child_link = marker %}
+  {% endif %}
+  {% assign rendered_content = rendered_content | replace: marker, child_link %}
+{% endfor %}
+{{ rendered_content }}

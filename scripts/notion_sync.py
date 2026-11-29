@@ -153,6 +153,7 @@ def build_page_index(old_pages: dict[str, dict]) -> dict[str, dict]:
         parent_id = page_parent_id(page)
         index[page_id] = {
             "title": page_title(page),
+            "icon": page_icon(page),
             "parent_id": parent_id,
             "children": ordered_children.get(page_id, []),
             "children_order_checked": True,
@@ -231,7 +232,7 @@ def refresh_published_order(index: dict[str, dict]) -> None:
         if item and (item["children"] or page_id == ROOT_ID.replace("-", "")):
             parent_id = item["parent_id"]
             save_category({"id": page_id}, item["title"], parent_id,
-                          item["notion_order"], item["children"])
+                          item["notion_order"], item["children"], item.get("icon", ""))
 
     for post_path in POSTS.glob("*-notion-*.md"):
         content = post_path.read_text(encoding="utf-8")
@@ -415,7 +416,13 @@ def strip_title_markdown(value: str) -> str:
     return value
 
 
-def render_blocks(blocks: list[dict], depth: int = 0) -> str:
+def page_icon(page: dict) -> str:
+    icon = page.get("icon") or {}
+    return icon.get("emoji", "") if icon.get("type") == "emoji" else ""
+
+
+def render_blocks(blocks: list[dict], depth: int = 0,
+                  index: dict[str, dict] | None = None) -> str:
     out: list[tuple[str, bool]] = []
     for block in blocks:
         kind = block.get("type")
@@ -477,19 +484,23 @@ def render_blocks(blocks: list[dict], depth: int = 0) -> str:
                 rendered = ""
         elif kind == "child_database":
             rendered = f"> Notion 데이터베이스: {data.get('title', '열기')} (데이터베이스 내용은 별도 내보내기가 필요합니다.)"
-        elif kind in ("child_page", "synced_block"):
-            # Keep the original child-page content in the parent rendering too.
-            if kind == "synced_block" and block.get("has_children"):
-                rendered = render_blocks(children(block["id"]), depth + 1)
+        elif kind == "child_page":
+            # Keep the page block in place; Jekyll resolves the marker to the
+            # corresponding category or post URL when it renders the page.
+            child_id = block.get("id", "").replace("-", "").lower()
+            if child_id and (index is None or child_id in index):
+                rendered = f'<span data-notion-child-page="{child_id}"></span>'
             else:
-                rendered = ""
+                rendered = strip_title_markdown(data.get("title", "제목 없음"))
+        elif kind == "synced_block":
+            rendered = render_blocks(children(block["id"]), depth + 1, index) if block.get("has_children") else ""
         elif text:
             rendered = text
         else:
             rendered = ""
 
         if block.get("has_children") and kind not in ("table", "synced_block"):
-            nested = render_blocks(children(block["id"]), depth + 1)
+            nested = render_blocks(children(block["id"]), depth + 1, index)
             if nested:
                 rendered = f"{rendered}\n{nested}" if is_list and rendered else "\n\n".join(part for part in (rendered, nested) if part)
         if rendered:
@@ -589,13 +600,15 @@ def safe_date(value: str) -> tuple[str, str]:
 
 
 def save_category(page: dict, title: str, parent_id: str = "", notion_order: int = 0,
-                  child_ids: list[str] | None = None) -> None:
+                  child_ids: list[str] | None = None, icon: str = "") -> None:
     key = slug_id(page["id"])
     path = CATEGORIES / f"notion-{key}.md"
     lines = ["---", "layout: category", f"title: {yaml_quote(title)}", f"slug: notion-{key}",
              f"description: {yaml_quote('Study Record에서 가져온 Notion 분류입니다.')}",
              f"notion_id: {page['id']}", f"notion_order: {notion_order}",
              f"notion_children: {json.dumps(child_ids or [])}"]
+    if icon:
+        lines.append(f"notion_icon: {yaml_quote(icon)}")
     if parent_id:
         lines.append(f"parent_notion_id: {yaml_quote(parent_id.replace('-', ''))}")
     lines += ["---", ""]
@@ -627,10 +640,10 @@ def walk(page_id: str, title: str, parents: list[tuple[str, dict]], index: dict[
     if subpages and page_id != ROOT_ID.replace("-", ""):
         index_item = index[page_id]
         save_category(page_record, title, parents[-1][1]["id"] if parents else "",
-                      index_item["notion_order"], index_item["children"])
+                      index_item["notion_order"], index_item["children"], index_item.get("icon", ""))
         written_categories.add(CATEGORIES / f"notion-{slug_id(page_id)}.md")
 
-    body = redact_secrets(render_blocks(blocks))
+    body = redact_secrets(render_blocks(blocks, index=index))
     # Category pages that contain useful notes are also preserved as posts.
     if body or not subpages:
         created = page.get("created_time", "2026-01-01T00:00:00Z")
@@ -644,7 +657,11 @@ def walk(page_id: str, title: str, parents: list[tuple[str, dict]], index: dict[
                  f"notion_id: {page_id}", f"notion_path: {yaml_quote(breadcrumb)}",
                  f"notion_category_ids: {category_ids_yaml}",
                  f"notion_order: {index[page_id]['notion_order']}",
-                 f"notion_order_path: {yaml_quote(index[page_id]['notion_order_path'])}", "---", "", "{% raw %}"]
+                 f"notion_order_path: {yaml_quote(index[page_id]['notion_order_path'])}",
+                 f"notion_children: {json.dumps(index[page_id]['children'])}"]
+        if index[page_id].get("icon"):
+            front.append(f"notion_icon: {yaml_quote(index[page_id]['icon'])}")
+        front += ["---", "", "{% raw %}"]
         # Notion content is user-authored Markdown, so Liquid-like examples
         # (for example GitHub Actions `${{ secrets.NAME }}` or Java array braces)
         # must remain literal instead of being parsed as Jekyll template syntax.
@@ -743,7 +760,8 @@ def main() -> None:
     if ROOT_ID.replace("-", "") in SELECTED_PAGE_IDS:
         root_id = ROOT_ID.replace("-", "")
         root = index[root_id]
-        save_category({"id": root_id}, root["title"], notion_order=0, child_ids=root["children"])
+        save_category({"id": root_id}, root["title"], notion_order=0,
+                      child_ids=root["children"], icon=root.get("icon", ""))
         written_categories.add(CATEGORIES / f"notion-{slug_id(root_id)}.md")
 
     # A Notion page is a post of its own. Its child_page blocks define tree
@@ -781,7 +799,8 @@ def main() -> None:
                 parent_id = ancestors[i - 1][1]["id"] if i else ""
                 ancestor_item = index[ancestor_id]
                 save_category(ancestor, ancestor_title, parent_id,
-                              ancestor_item["notion_order"], ancestor_item["children"])
+                              ancestor_item["notion_order"], ancestor_item["children"],
+                              ancestor_item.get("icon", ""))
                 written_categories.add(CATEGORIES / f"notion-{slug_id(ancestor_id)}.md")
         page = api(f"pages/{page_id}")
         walk(page_id, page_title(page), ancestors, index, recurse=recurse)
