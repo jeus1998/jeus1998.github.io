@@ -28,6 +28,10 @@ layout: default
   </section>
 {% else %}
   {% assign category_posts = site.posts | where_exp: "post", "post.categories contains page.title" %}
+  {% if page.slug == "coding-test" %}
+    {% assign coding_test_posts = site.posts | where_exp: "post", "post.coding_test_id" %}
+    {% assign category_posts = category_posts | concat: coding_test_posts | uniq %}
+  {% endif %}
   <section class="category-page">
     <a class="back-link" href="{{ '/categories/' | relative_url }}">← 카테고리 전체 보기</a>
     {% if page.parent %}
