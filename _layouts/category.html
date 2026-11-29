@@ -29,7 +29,9 @@ layout: default
 {% else %}
   {% assign category_posts = site.posts | where_exp: "post", "post.categories contains page.title" %}
   {% if page.slug == "coding-test" %}
-    {% assign coding_test_posts = site.posts | where_exp: "post", "post.coding_test_id" %}
+    {% assign baekjoon_posts = site.posts | where_exp: "post", "post.categories contains '백준'" %}
+    {% assign programmers_posts = site.posts | where_exp: "post", "post.categories contains '프로그래머스'" %}
+    {% assign coding_test_posts = baekjoon_posts | concat: programmers_posts %}
     {% assign category_posts = category_posts | concat: coding_test_posts | uniq %}
   {% endif %}
   <section class="category-page">
