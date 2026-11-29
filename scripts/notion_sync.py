@@ -506,7 +506,10 @@ def render_blocks(blocks: list[dict], depth: int = 0,
         else:
             rendered = ""
 
-        if block.get("has_children") and kind not in ("table", "synced_block"):
+        # A child_page block is a link in the parent page, not an instruction
+        # to inline the child page's body. Its contents are rendered on its
+        # own page and pulled separately when that page itself is refreshed.
+        if block.get("has_children") and kind not in ("table", "synced_block", "child_page"):
             nested = render_blocks(children(block["id"]), depth + 1, index,
                                    reuse_existing_media)
             if nested:
