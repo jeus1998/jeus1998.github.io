@@ -345,11 +345,16 @@ def markdown_wrap(value: str, marker: str) -> str:
     return f"{leading}{marker}{content}{marker}{trailing}" if content else value
 
 
-def download_notion_file(block: dict, file_obj: dict) -> str:
+def download_notion_file(block: dict, file_obj: dict, reuse_existing: bool = False) -> str:
     url = file_obj.get("url")
     if not url:
         return ""
     block_id = block["id"].replace("-", "")
+    if reuse_existing:
+        cached = sorted(MEDIA.glob(f"{block_id}.*"))
+        if cached:
+            written_media.add(cached[0])
+            return f"/assets/images/notion/{cached[0].name}"
     ext = Path(urlparse(url).path).suffix.lower()
     response = None
 
@@ -422,7 +427,8 @@ def page_icon(page: dict) -> str:
 
 
 def render_blocks(blocks: list[dict], depth: int = 0,
-                  index: dict[str, dict] | None = None) -> str:
+                  index: dict[str, dict] | None = None,
+                  reuse_existing_media: bool = False) -> str:
     out: list[tuple[str, bool]] = []
     for block in blocks:
         kind = block.get("type")
@@ -459,7 +465,7 @@ def render_blocks(blocks: list[dict], depth: int = 0,
             rendered = "---"
         elif kind in ("image", "file", "pdf"):
             file_obj = data.get("file") or data.get("external") or {}
-            source = download_notion_file(block, file_obj) if data.get("file") else file_obj.get("url", "")
+            source = download_notion_file(block, file_obj, reuse_existing_media) if data.get("file") else file_obj.get("url", "")
             caption = rich_text(data.get("caption", [])) or "Notion 첨부 파일"
             if source:
                 rendered = f"![{caption}]({source})" if kind == "image" else f"[{caption}]({source})"
@@ -493,14 +499,16 @@ def render_blocks(blocks: list[dict], depth: int = 0,
             else:
                 rendered = strip_title_markdown(data.get("title", "제목 없음"))
         elif kind == "synced_block":
-            rendered = render_blocks(children(block["id"]), depth + 1, index) if block.get("has_children") else ""
+            rendered = render_blocks(children(block["id"]), depth + 1, index,
+                                     reuse_existing_media) if block.get("has_children") else ""
         elif text:
             rendered = text
         else:
             rendered = ""
 
         if block.get("has_children") and kind not in ("table", "synced_block"):
-            nested = render_blocks(children(block["id"]), depth + 1, index)
+            nested = render_blocks(children(block["id"]), depth + 1, index,
+                                   reuse_existing_media)
             if nested:
                 rendered = f"{rendered}\n{nested}" if is_list and rendered else "\n\n".join(part for part in (rendered, nested) if part)
         if rendered:
@@ -624,7 +632,7 @@ SHORT_SLUG_KEEPERS: dict[str, str] = {}
 
 
 def walk(page_id: str, title: str, parents: list[tuple[str, dict]], index: dict[str, dict],
-         recurse: bool = True) -> None:
+         recurse: bool = True, old_pages: dict[str, dict] | None = None) -> None:
     page_id = page_id.replace("-", "")
     if page_id in seen:
         return
@@ -643,7 +651,11 @@ def walk(page_id: str, title: str, parents: list[tuple[str, dict]], index: dict[
                       index_item["notion_order"], index_item["children"], index_item.get("icon", ""))
         written_categories.add(CATEGORIES / f"notion-{slug_id(page_id)}.md")
 
-    body = redact_secrets(render_blocks(blocks, index=index))
+    previous = (old_pages or {}).get(page_id, {})
+    unchanged_since_sync = bool(previous.get("last_edited_time")) and (
+        previous.get("last_edited_time") == index[page_id].get("last_edited_time"))
+    body = redact_secrets(render_blocks(
+        blocks, index=index, reuse_existing_media=unchanged_since_sync))
     # Category pages that contain useful notes are also preserved as posts.
     if body or not subpages:
         created = page.get("created_time", "2026-01-01T00:00:00Z")
@@ -673,7 +685,8 @@ def walk(page_id: str, title: str, parents: list[tuple[str, dict]], index: dict[
     next_parents = parents + [(title, page_record)]
     if recurse:
         for child in subpages:
-            walk(child["id"], child.get("child_page", {}).get("title", "제목 없음"), next_parents, index)
+            walk(child["id"], child.get("child_page", {}).get("title", "제목 없음"),
+                 next_parents, index, old_pages=old_pages)
 
 
 def normalize_existing_code_fences() -> int:
@@ -803,7 +816,7 @@ def main() -> None:
                               ancestor_item.get("icon", ""))
                 written_categories.add(CATEGORIES / f"notion-{slug_id(ancestor_id)}.md")
         page = api(f"pages/{page_id}")
-        walk(page_id, page_title(page), ancestors, index, recurse=recurse)
+        walk(page_id, page_title(page), ancestors, index, recurse=recurse, old_pages=old_pages)
 
     # Save the complete inventory, preserving the staged-import flag.
     for page_id, item in index.items():
