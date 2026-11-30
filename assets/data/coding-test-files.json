@@ -1,6 +1,6 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-11-30T05:40:02Z",
+  "updated_at": "2026-11-30T08:32:22Z",
   "problems": [
     {
       "id": "boj-1919",
@@ -18,6 +18,23 @@
       "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Bronze/1919.%E2%80%85%EC%95%A0%EB%84%88%EA%B7%B8%EB%9E%A8%E2%80%85%EB%A7%8C%EB%93%A4%EA%B8%B0",
       "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Bronze/1919.%E2%80%85%EC%95%A0%EB%84%88%EA%B7%B8%EB%9E%A8%E2%80%85%EB%A7%8C%EB%93%A4%EA%B8%B0/%EC%95%A0%EB%84%88%EA%B7%B8%EB%9E%A8%E2%80%85%EB%A7%8C%EB%93%A4%EA%B8%B0.java",
       "post_url": "/coding-test/posts/boj-1919/"
+    },
+    {
+      "id": "boj-1406",
+      "title": "에디터",
+      "number": "1406",
+      "platform": "백준",
+      "level": "Silver II",
+      "date": "2026-11-30",
+      "path": "백준/Silver/1406. 에디터",
+      "readme_path": "백준/Silver/1406. 에디터/README.md",
+      "source_path": "백준/Silver/1406. 에디터/에디터.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tprivate static final Deque<Character> left = new LinkedList<>();\r\n\tprivate static final Deque<Character> right = new LinkedList<>();\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tString input = br.readLine();\r\n\t\tint count = Integer.parseInt(br.readLine());\r\n\t\tfor(int i = 0; i < input.length(); i++) {\r\n\t\t\tleft.add(input.charAt(i));\r\n\t\t}\r\n\t\twhile (count -- > 0) {\r\n\t\t\tvar st = new StringTokenizer(br.readLine());\r\n\t\t\tvar command = st.nextToken();\r\n\t\t\tif(command.equals(\"L\")) {\r\n\t\t\t\tif(left.isEmpty()) continue;\r\n\t\t\t\tright.addFirst(left.removeLast());\r\n\t\t\t\tcontinue;\r\n\t\t\t}\r\n\t\t\tif(command.equals(\"D\")) {\r\n\t\t\t\tif(right.isEmpty()) continue;\r\n\t\t\t\tleft.addLast(right.removeFirst());\r\n\t\t\t\tcontinue;\r\n\t\t\t}\r\n\t\t\tif(command.equals(\"B\")) {\r\n\t\t\t\tif(left.isEmpty()) continue;\r\n\t\t\t\tleft.removeLast();\r\n\t\t\t\tcontinue;\r\n\t\t\t}\r\n\t\t\tchar extra = st.nextToken().charAt(0);\r\n\t\t\tleft.addLast(extra);\r\n\t\t}\r\n\t\tvar sb = new StringBuilder();\r\n\t\twhile(!left.isEmpty()) {\r\n\t\t\tsb.append(left.removeFirst());\r\n\t\t}\r\n\t\twhile(!right.isEmpty()) {\r\n\t\t\tsb.append(right.removeFirst());\r\n\t\t}\r\n\t\tSystem.out.println(sb);\r\n\t}\r\n}",
+      "readme": "# [Silver II] 에디터 - 1406 \n\n[문제 링크](https://acmicpc.net/problem/1406) \n\n### 성능 요약\n\n메모리: 147600 KB, 시간: 497 ms, 언어: Java 15\n\n### 분류\n\n자료 구조, 연결 리스트, 스택\n\n### 제출 일자\n\n2026년 11월 30일 17:31:15\n\n### 문제 설명\n\n<p>한 줄로 된 간단한 에디터를 구현하려고 한다. 이 편집기는 영어 소문자만을 기록할 수 있는 편집기로, 최대 600,000글자까지 입력할 수 있다.</p>\n\n<p>이 편집기에는 '커서'라는 것이 있는데, 커서는 문장의 맨 앞(첫 번째 문자의 왼쪽), 문장의 맨 뒤(마지막 문자의 오른쪽), 또는 문장 중간 임의의 곳(모든 연속된 두 문자 사이)에 위치할 수 있다. 즉 길이가 L인 문자열이 현재 편집기에 입력되어 있으면, 커서가 위치할 수 있는 곳은 L+1가지 경우가 있다.</p>\n\n<p>이 편집기가 지원하는 명령어는 다음과 같다.</p>\n\n<table class=\"table table-bordered\" style=\"width:100%\">\n<tbody>\n<tr>\n<th style=\"width:20%\">L</th>\n<td style=\"width:80%\">커서를 왼쪽으로 한 칸 옮김 (커서가 문장의 맨 앞이면 무시됨)</td>\n</tr>\n<tr>\n<th>D</th>\n<td>커서를 오른쪽으로 한 칸 옮김 (커서가 문장의 맨 뒤이면 무시됨)</td>\n</tr>\n<tr>\n<th>B</th>\n<td>커서 왼쪽에 있는 문자를 삭제함 (커서가 문장의 맨 앞이면 무시됨)<br>\n삭제로 인해 커서는 한 칸 왼쪽으로 이동한 것처럼 나타나지만, 실제로 커서의 오른쪽에 있던 문자는 그대로임</td>\n</tr>\n<tr>\n<th>P \\$</th>\n<td>\\$라는 문자를 커서 왼쪽에 추가함</td>\n</tr>\n</tbody>\n</table>\n\n<p>초기에 편집기에 입력되어 있는 문자열이 주어지고, 그 이후 입력한 명령어가 차례로 주어졌을 때, 모든 명령어를 수행하고 난 후 편집기에 입력되어 있는 문자열을 구하는 프로그램을 작성하시오. 단, 명령어가 수행되기 전에 커서는 문장의 맨 뒤에 위치하고 있다고 한다.</p>\n\n### 입력 \n\n <p>첫째 줄에는 초기에 편집기에 입력되어 있는 문자열이 주어진다. 이 문자열은 길이가 N이고, 영어 소문자로만 이루어져 있으며, 길이는 100,000을 넘지 않는다. 둘째 줄에는 입력할 명령어의 개수를 나타내는 정수 M(1 ≤ M&nbsp;≤ 500,000)이 주어진다. 셋째 줄부터 M개의 줄에 걸쳐 입력할 명령어가 순서대로 주어진다. 명령어는 위의 네 가지 중 하나의 형태로만 주어진다.</p>\n\n### 출력 \n\n <p>첫째 줄에 모든 명령어를 수행하고 난 후 편집기에 입력되어 있는 문자열을 출력한다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/1406",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Silver/1406.%E2%80%85%EC%97%90%EB%94%94%ED%84%B0",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Silver/1406.%E2%80%85%EC%97%90%EB%94%94%ED%84%B0/%EC%97%90%EB%94%94%ED%84%B0.java",
+      "post_url": "/coding-test/posts/boj-1406/"
     },
     {
       "id": "boj-13300",
