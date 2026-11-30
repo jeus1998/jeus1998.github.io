@@ -1,7 +1,24 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-11-25T07:14:08Z",
+  "updated_at": "2026-11-30T03:20:17Z",
   "problems": [
+    {
+      "id": "boj-13300",
+      "title": "방 배정",
+      "number": "13300",
+      "platform": "백준",
+      "level": "Bronze II",
+      "date": "2026-11-30",
+      "path": "백준/Bronze/13300. 방 배정",
+      "readme_path": "백준/Bronze/13300. 방 배정/README.md",
+      "source_path": "백준/Bronze/13300. 방 배정/방 배정.java",
+      "source": "/**\r\n * 방배정 [브론즈2]\r\n */\r\nimport java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tvar st = new StringTokenizer(br.readLine());\r\n\t\tint N = Integer.parseInt(st.nextToken()); // 학생 수\r\n\t\tint K = Integer.parseInt(st.nextToken()); // 최대 인원 수 K\r\n\t\tint[][] students = new int[2][7]; // 학생 수 기록\r\n\t\tfor(int i = 0; i < N; i++){\r\n\t\t\tst =  new StringTokenizer(br.readLine());\r\n\t\t\tint sex = Integer.parseInt(st.nextToken());\r\n\t\t\tint grade = Integer.parseInt(st.nextToken());\r\n\t\t\tstudents[sex][grade]++;\r\n\t\t}\r\n\t\tint answer = 0;\r\n\t\tfor(int i = 0; i < 2; i++) {\r\n\t\t\tfor(int j = 1; j <=6; j++) {\r\n\t\t\t\tanswer += (int)Math.ceil(students[i][j]/(double)K);\r\n\t\t\t}\r\n\t\t}\r\n\t\tSystem.out.println(answer);\r\n\t}\r\n}",
+      "readme": "# [Bronze II] 방 배정 - 13300 \n\n[문제 링크](https://acmicpc.net/problem/13300) \n\n### 성능 요약\n\n메모리: 15144 KB, 시간: 108 ms, 언어: Java 15\n\n### 분류\n\n구현, 수학\n\n### 제출 일자\n\n2026년 11월 30일 12:18:01\n\n### 문제 설명\n\n<p>정보 초등학교에서는 단체로 2박 3일 수학여행을 가기로 했다. 여러 학년이 같은 장소로 수학여행을 가려고 하는데 1학년부터 6학년까지 학생들이 묵을 방을 배정해야 한다. 남학생은 남학생끼리, 여학생은 여학생끼리 방을 배정해야 한다. 또한 한 방에는 같은 학년의 학생들을 배정해야 한다. 물론 한 방에 한 명만 배정하는 것도 가능하다.</p>\n\n<p>한 방에 배정할 수 있는 최대 인원 수 K가 주어졌을 때, 조건에 맞게 모든 학생을 배정하기 위해 필요한 방의 최소 개수를 구하는 프로그램을 작성하시오.</p>\n\n<p>예를 들어, 수학여행을 가는 학생이 다음과 같고 K = 2일 때 12개의 방이 필요하다. 왜냐하면 3학년 남학생을 배정하기 위해 방 두 개가 필요하고 4학년 여학생에는 방을 배정하지 않아도 되기 때문이다.</p>\n\n<table class=\"table table-bordered table-center-30\">\n<thead>\n<tr>\n<th>학년</th>\n<th>여학생</th>\n<th>남학생</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1학년</td>\n<td>영희</td>\n<td>동호, 동진</td>\n</tr>\n<tr>\n<td>2학년</td>\n<td>혜진, 상희</td>\n<td>경수</td>\n</tr>\n<tr>\n<td>3학년</td>\n<td>경희</td>\n<td>동수, 상철, 칠복</td>\n</tr>\n<tr>\n<td>4학년</td>\n<td>&nbsp;</td>\n<td>달호</td>\n</tr>\n<tr>\n<td>5학년</td>\n<td>정숙</td>\n<td>호동, 건우</td>\n</tr>\n<tr>\n<td>6학년</td>\n<td>수지</td>\n<td>동건</td>\n</tr>\n</tbody>\n</table>\n\n### 입력 \n\n <p>표준 입력으로 다음 정보가 주어진다. 첫 번째 줄에는 수학여행에 참가하는 학생 수를 나타내는 정수 N(1 ≤ N ≤ 1,000)과 한 방에 배정할 수 있는 최대 인원 수 K(1 &lt; K ≤ 1,000)가 공백으로 분리되어 주어진다. 다음 N 개의 각 줄에는 학생의 성별 S와 학년 Y(1 ≤ Y ≤ 6)가 공백으로 분리되어 주어진다. 성별 S는 0, 1중 하나로서 여학생인 경우에 0, 남학생인 경우에 1로 나타낸다.&nbsp;</p>\n\n### 출력 \n\n <p>표준 출력으로 학생들을 모두 배정하기 위해 필요한 최소한의 방의 수를 출력한다.</p>\n\n### 서브태스크\n\n<div class=\"table-responsive\"><table class=\"table table-bordered td-middle subtask-table\" style=\"width: 100%;\"><thead><tr><th style=\"width: 5%;\">번호</th><th style=\"width: 5%;\">배점</th><th style=\"width: 90%;\">제한</th></tr></thead><tbody><tr data-subtask-id=\"1\"><td>1</td><td>2</td><td class=\"subtask-body\"><p>입력 예시로 주어진 입력만 존재한다.</p>\n</td></tr><tr data-subtask-id=\"2\"><td>2</td><td>10</td><td class=\"subtask-body\"><p>1학년 남학생만 참가하는 것으로 가정한다.</p>\n</td></tr><tr data-subtask-id=\"3\"><td>3</td><td>20</td><td class=\"subtask-body\"><p>1학년만 참가하는 것으로 가정한다.</p>\n</td></tr><tr data-subtask-id=\"4\"><td>4</td><td>68</td><td class=\"subtask-body\"><p>원래의 제약조건 이외에 아무 제약조건이 없다.</p>\n</td></tr></tbody></table></div>\n\n",
+      "problem_url": "https://acmicpc.net/problem/13300",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Bronze/13300.%E2%80%85%EB%B0%A9%E2%80%85%EB%B0%B0%EC%A0%95",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Bronze/13300.%E2%80%85%EB%B0%A9%E2%80%85%EB%B0%B0%EC%A0%95/%EB%B0%A9%E2%80%85%EB%B0%B0%EC%A0%95.java",
+      "post_url": "/coding-test/posts/boj-13300/"
+    },
     {
       "id": "boj-3273",
       "title": "두 수의 합",
