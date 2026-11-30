@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import concurrent.futures
+import hashlib
 from functools import lru_cache
 import html
 from html.parser import HTMLParser
@@ -26,7 +27,9 @@ USER_AGENT = "Mozilla/5.0 (compatible; JeusLogLinkPreview/1.0; +https://jeus1998
 SUCCESS_TTL_DAYS = 180
 FAILURE_TTL_HOURS = 24
 MAX_HTML_BYTES = 1_000_000
+MAX_IMAGE_BYTES = 4_000_000
 MAX_REDIRECTS = 5
+PREVIEW_IMAGES = ROOT / "assets" / "images" / "link-previews"
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -119,6 +122,46 @@ def response_body(url: str) -> tuple[str, str] | None:
     return None
 
 
+def download_preview_image(url: str) -> str:
+    if not public_url(url):
+        return ""
+    current = url
+    opener = build_opener(NoRedirect())
+    for _ in range(MAX_REDIRECTS + 1):
+        if not public_url(current):
+            return ""
+        request = Request(current, headers={"User-Agent": USER_AGENT,
+                                            "Accept": "image/avif,image/webp,image/png,image/jpeg,image/gif;q=0.9,*/*;q=0.1"})
+        try:
+            response = opener.open(request, timeout=12)
+        except HTTPError as exc:
+            if exc.code in {301, 302, 303, 307, 308}:
+                location = exc.headers.get("Location")
+                if not location:
+                    return ""
+                current = urljoin(current, location)
+                continue
+            return ""
+        except (URLError, TimeoutError, OSError):
+            return ""
+        with response:
+            mime = response.headers.get_content_type().lower()
+            ext = {"image/jpeg": ".jpg", "image/png": ".png", "image/webp": ".webp",
+                   "image/gif": ".gif", "image/avif": ".avif"}.get(mime)
+            if not ext:
+                return ""
+            data = response.read(MAX_IMAGE_BYTES + 1)
+            if not data or len(data) > MAX_IMAGE_BYTES:
+                return ""
+            digest = hashlib.sha256(url.encode("utf-8")).hexdigest()[:24]
+            PREVIEW_IMAGES.mkdir(parents=True, exist_ok=True)
+            target = PREVIEW_IMAGES / f"{digest}{ext}"
+            if not target.exists():
+                target.write_bytes(data)
+            return f"/assets/images/link-previews/{target.name}"
+    return ""
+
+
 def fetch_metadata(url: str) -> dict[str, str] | None:
     parsed = urlparse(url)
     if parsed.hostname in {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be", "www.youtube-nocookie.com"}:
@@ -182,8 +225,13 @@ def cache_fresh(entry: dict, now: datetime) -> bool:
 def get_metadata(url: str, cache: dict[str, dict], force: bool = False) -> dict[str, str] | None:
     now = datetime.now(timezone.utc)
     if not force and url in cache and cache_fresh(cache[url], now):
-        return cache[url].get("metadata")
+        metadata = cache[url].get("metadata")
+        if metadata and "image_local" not in metadata:
+            metadata["image_local"] = download_preview_image(metadata.get("image", "")) if metadata.get("image") else ""
+        return metadata
     metadata = fetch_metadata(url)
+    if metadata:
+        metadata["image_local"] = download_preview_image(metadata.get("image", "")) if metadata.get("image") else ""
     cache[url] = {"fetched_at": now.isoformat(), "metadata": metadata}
     return metadata
 
@@ -195,7 +243,7 @@ def escape_attr(value: str) -> str:
 def card(url: str, metadata: dict[str, str]) -> str:
     title = clean(metadata.get("title", ""), 240)
     description = clean(metadata.get("description", ""), 480)
-    image = metadata.get("image", "")
+    image = metadata.get("image_local") or metadata.get("image", "")
     site = clean(metadata.get("site", "") or urlparse(url).hostname or "", 100)
     if not title and not description and not image:
         return f"[{url}]({url})"
@@ -314,6 +362,25 @@ def update_existing_posts(force: bool = False) -> tuple[int, int, int]:
                 print(f"Metadata fetch failed for {urlparse(url).hostname}: {type(exc).__name__}", flush=True)
                 metadata = None
             cache[url] = {"fetched_at": now.isoformat(), "metadata": metadata}
+
+    image_urls = {entry["metadata"].get("image", "") for entry in cache.values()
+                  if entry.get("metadata") and entry["metadata"].get("image")
+                  and "image_local" not in entry["metadata"]}
+    if image_urls:
+        print(f"Caching {len(image_urls)} link preview image(s) in the blog repository.", flush=True)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as executor:
+            image_futures = {executor.submit(download_preview_image, url): url for url in image_urls}
+            for future in concurrent.futures.as_completed(image_futures):
+                image = image_futures[future]
+                try:
+                    local = future.result()
+                except Exception as exc:
+                    print(f"Preview image fetch failed: {type(exc).__name__}", flush=True)
+                    local = ""
+                for entry in cache.values():
+                    metadata = entry.get("metadata")
+                    if metadata and metadata.get("image") == image:
+                        metadata["image_local"] = local
 
     for path, header, prefix, body, suffix in entries:
         rewritten, count = replace_standalone_links(body, cache)
