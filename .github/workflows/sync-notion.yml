@@ -11,7 +11,6 @@ on:
       - "_layouts/categories.html"
       - "_layouts/category.html"
       - "_layouts/post.html"
-      - "admin/config.yml"
       - "assets/css/style.css"
       - ".github/workflows/sync-notion.yml"
   workflow_dispatch:

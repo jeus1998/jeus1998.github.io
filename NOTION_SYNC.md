@@ -2,7 +2,7 @@
 
 ## 운영 방식
 
-Notion의 `Study Record`가 원본이고 블로그는 읽기 전용 공개본입니다. Notion에서만 작성·수정·삭제하고, 가져온 `_posts/*-notion-*.md` 글은 CMS나 GitHub에서 직접 편집하지 마세요. 다음 동기화에서 Notion 내용으로 덮어씁니다.
+Notion의 `Study Record`가 원본이고 블로그는 읽기 전용 공개본입니다. Study Record 글은 Notion에서 작성·수정·삭제합니다. 가져온 `_posts/*-notion-*.md` 파일은 동기화 결과물이므로 직접 편집하지 마세요. 다음 동기화에서 Notion 내용으로 덮어씁니다.
 
 GitHub Actions가 매시간 17분(UTC 기준)에 Notion 트리를 확인합니다. 새 페이지, 수정된 페이지, 휴지통으로 이동한 페이지, 상위 페이지 변경과 순서 변경을 반영하고 GitHub Pages 배포를 시작합니다. 즉시 반영이 필요하면 Actions에서 `Sync Notion and coding-test posts`의 **Run workflow**를 수동 실행할 수 있습니다.
 
@@ -39,7 +39,7 @@ GitHub Actions가 매시간 17분(UTC 기준)에 Notion 트리를 확인합니�
 - Notion 데이터베이스의 행과 뷰, 일부 고급 블록은 페이지 본문과 동일한 형태로 동기화되지 않으므로 별도 변환이 필요합니다.
 - Notion에 업로드된 이미지는 GitHub 저장소에 복사됩니다. 외부 이미지 URL은 외부 주소를 참조합니다.
 - 가져온 글과 이미지 및 분류는 공개 저장소와 GitHub Pages에 게시됩니다. 최초 실행 전 공개해도 되는 하위 페이지인지 확인하세요.
-- 동기화된 `_posts/*-notion-*.md` 파일을 CMS에서 직접 편집하면 다음 실행 때 Notion 내용으로 덮어씁니다. 편집은 Notion에서 하세요. 일반 블로그 글은 영향을 받지 않습니다.
+- 동기화된 `_posts/*-notion-*.md` 파일은 Notion에서만 편집합니다. 블로그에는 글쓰기 편집기가 없으며, 카테고리와 본문은 동기화 과정에서 갱신됩니다.
 
 ## 실행 실패 시
 
