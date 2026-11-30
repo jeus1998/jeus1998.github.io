@@ -1,7 +1,24 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-11-30T08:32:22Z",
+  "updated_at": "2026-11-30T14:12:54Z",
   "problems": [
+    {
+      "id": "boj-5397",
+      "title": "키로거",
+      "number": "5397",
+      "platform": "백준",
+      "level": "Silver II",
+      "date": "2026-11-30",
+      "path": "백준/Silver/5397. 키로거",
+      "readme_path": "백준/Silver/5397. 키로거/README.md",
+      "source_path": "백준/Silver/5397. 키로거/키로거.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tprivate static final ArrayDeque<Character> left = new ArrayDeque<>();\r\n\tprivate static final ArrayDeque<Character> right = new ArrayDeque<>();\r\n\tprivate static final char moveLeft = '<';\r\n\tprivate static final char moveRight = '>';\r\n\tprivate static final char backSpace = '-';\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tint n = Integer.parseInt(br.readLine());\r\n\t\tvar sb = new StringBuilder();\r\n\t\twhile (n-- > 0) {\r\n\t\t\tchar[] words = br.readLine().toCharArray();\r\n\t\t\tfor(int i = 0; i < words.length; i++) {\r\n\t\t\t\tswitch (words[i]) {\r\n\t\t\t\t\tcase moveLeft -> {\r\n\t\t\t\t\t\tif(left.isEmpty()) continue;\r\n\t\t\t\t\t\tright.addFirst(left.removeLast());\r\n\t\t\t\t\t}\r\n\t\t\t\t\tcase moveRight -> {\r\n\t\t\t\t\t\tif(right.isEmpty()) continue;\r\n\t\t\t\t\t\tleft.addLast(right.removeFirst());\r\n\t\t\t\t\t}\r\n\t\t\t\t\tcase backSpace -> {\r\n\t\t\t\t\t\tif(left.isEmpty()) continue;\r\n\t\t\t\t\t\tleft.removeLast();\r\n\t\t\t\t\t}\r\n\t\t\t\t\tdefault -> {\r\n\t\t\t\t\t\tleft.addLast(words[i]);\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\tfor(char target : left) {\r\n\t\t\t\tsb.append(target);\r\n\t\t\t}\r\n\t\t\tfor(char target : right) {\r\n\t\t\t\tsb.append(target);\r\n\t\t\t}\r\n\t\t\tsb.append(\"\\n\");\r\n\t\t\tleft.clear();\r\n\t\t\tright.clear();\r\n\t\t}\r\n\t\tSystem.out.println(sb);\r\n\t}\r\n}",
+      "readme": "# [Silver II] 키로거 - 5397 \n\n[문제 링크](https://acmicpc.net/problem/5397) \n\n### 성능 요약\n\n메모리: 75344 KB, 시간: 507 ms, 언어: Java 15\n\n### 분류\n\n자료 구조, 연결 리스트, 스택\n\n### 제출 일자\n\n2026년 11월 30일 23:05:18\n\n### 문제 설명\n\n<p>창영이는 강산이의 비밀번호를 훔치기 위해서 강산이가&nbsp;사용하는 컴퓨터에 키로거를 설치했다. 며칠을 기다린 끝에 창영이는 강산이가 비밀번호 창에 입력하는 글자를 얻어냈다.</p>\n\n<p>키로거는 사용자가 키보드를 누른 명령을 모두 기록한다. 따라서, 강산이가 비밀번호를 입력할 때, 화살표나 백스페이스를 입력해도&nbsp;정확한 비밀번호를 알아낼 수 있다.&nbsp;</p>\n\n<p>강산이가 비밀번호 창에서 입력한 키가 주어졌을 때, 강산이의 비밀번호를 알아내는 프로그램을 작성하시오.&nbsp;강산이는 키보드로 입력한 키는 알파벳 대문자, 소문자, 숫자, 백스페이스, 화살표이다.</p>\n\n### 입력 \n\n <p>첫째 줄에 테스트 케이스의 개수가 주어진다. 각 테스트 케이스는 한줄로 이루어져 있고, 강산이가 입력한 순서대로 길이가 L인 문자열이 주어진다. (1 ≤ L ≤ 1,000,000) 강산이가 백스페이스를 입력했다면, '-'가 주어진다. 이때 커서의 바로 앞에 글자가 존재한다면, 그 글자를 지운다. 화살표의 입력은 '&lt;'와 '&gt;'로 주어진다. 이때는 커서의 위치를 움직일 수 있다면, 왼쪽 또는 오른쪽으로 1만큼 움직인다. 나머지 문자는 비밀번호의 일부이다. 물론, 나중에 백스페이스를 통해서 지울 수는 있다. 만약 커서의 위치가 줄의 마지막이 아니라면, 커서 및 커서 오른쪽에 있는 모든 문자는 오른쪽으로 한 칸 이동한다.</p>\n\n### 출력 \n\n <p>각 테스트 케이스에 대해서, 강산이의 비밀번호를 출력한다. 비밀번호의 길이는 항상 0보다 크다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/5397",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Silver/5397.%E2%80%85%ED%82%A4%EB%A1%9C%EA%B1%B0",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Silver/5397.%E2%80%85%ED%82%A4%EB%A1%9C%EA%B1%B0/%ED%82%A4%EB%A1%9C%EA%B1%B0.java",
+      "post_url": "/coding-test/posts/boj-5397/"
+    },
     {
       "id": "boj-1919",
       "title": "애너그램 만들기",
