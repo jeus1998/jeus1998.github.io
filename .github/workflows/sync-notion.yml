@@ -6,6 +6,7 @@ on:
     branches: [main]
     paths:
       - "scripts/notion_sync.py"
+      - "scripts/link_previews.py"
       - "_includes/category-tree.html"
       - "_layouts/categories.html"
       - "_layouts/category.html"

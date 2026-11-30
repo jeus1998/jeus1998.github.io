@@ -13,6 +13,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 import requests
+import link_previews
 
 ROOT_ID = os.environ.get("NOTION_ROOT_PAGE_ID", "d19bec251d44498c8c53ac994966d82d")
 PAGE_ID = os.environ.get("NOTION_PAGE_ID", "").strip()
@@ -35,6 +36,7 @@ MEDIA = ROOT / "assets/images/notion"
 STATE_FILE = ROOT / "_data/notion_sync_state.json"
 SESSION = requests.Session()
 SESSION.headers.update({"Authorization": f"Bearer {TOKEN}", "Notion-Version": VERSION})
+LINK_PREVIEW_CACHE = link_previews.load_cache()
 
 
 def api(path: str, params: dict | None = None) -> dict:
@@ -471,7 +473,7 @@ def render_blocks(blocks: list[dict], depth: int = 0,
                 rendered = f"![{caption}]({source})" if kind == "image" else f"[{caption}]({source})"
             else:
                 rendered = ""
-        elif kind in ("bookmark", "embed", "video", "audio"):
+        elif kind in ("bookmark", "link_preview", "embed", "video", "audio"):
             source = data.get("url") or data.get("external", {}).get("url", "")
             rendered = f"[{source}]({source})" if source else ""
         elif kind == "table":
@@ -659,6 +661,9 @@ def walk(page_id: str, title: str, parents: list[tuple[str, dict]], index: dict[
         previous.get("last_edited_time") == index[page_id].get("last_edited_time"))
     body = redact_secrets(render_blocks(
         blocks, index=index, reuse_existing_media=unchanged_since_sync))
+    body, preview_count = link_previews.replace_standalone_links(body, LINK_PREVIEW_CACHE)
+    if preview_count:
+        print(f"Rendered {preview_count} link preview card(s) for {title}.", flush=True)
     # Category pages that contain useful notes are also preserved as posts.
     if body or not subpages:
         created = page.get("created_time", "2026-01-01T00:00:00Z")
@@ -832,6 +837,7 @@ def main() -> None:
         if category_id in index and not index[category_id]["children"] and category_id != ROOT_ID.replace("-", ""):
             category_file.unlink()
     save_state(index)
+    link_previews.save_cache(LINK_PREVIEW_CACHE)
     cleanup_orphan_media()
     print(f"Synced {len(roots)} changed page groups: {len(written)} posts, {len(written_categories)} categories, and {len(written_media)} media files.", flush=True)
 
