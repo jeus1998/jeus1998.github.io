@@ -40,6 +40,11 @@ on:
         required: false
         type: string
         default: "0"
+      notion_force_full_refresh:
+        description: "가져온 Study Record 글 전체를 Notion 기준으로 다시 생성"
+        required: false
+        type: boolean
+        default: false
   repository_dispatch:
     types: [coding-test-updated]
 permissions:
@@ -82,6 +87,7 @@ jobs:
           NOTION_PAGE_IDS: ${{ inputs.notion_page_ids }}
           NOTION_REPAIR_COLLISIONS: ${{ inputs.notion_repair_collisions }}
           NOTION_COLLISION_OFFSET: ${{ inputs.notion_collision_offset }}
+          NOTION_FORCE_FULL_REFRESH: ${{ inputs.notion_force_full_refresh || 'false' }}
         run: python scripts/notion_sync.py
       - name: Import coding-test solutions
         if: github.event_name == 'repository_dispatch'

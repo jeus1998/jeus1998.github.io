@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+from html import escape as html_escape
 import mimetypes
 import os
 import re
@@ -19,6 +20,7 @@ ROOT_ID = os.environ.get("NOTION_ROOT_PAGE_ID", "d19bec251d44498c8c53ac994966d82
 PAGE_ID = os.environ.get("NOTION_PAGE_ID", "").strip()
 PAGE_IDS = os.environ.get("NOTION_PAGE_IDS", "").strip()
 REPAIR_COLLISIONS = os.environ.get("NOTION_REPAIR_COLLISIONS", "").lower() in {"1", "true", "yes"}
+FORCE_FULL_REFRESH = os.environ.get("NOTION_FORCE_FULL_REFRESH", "").lower() in {"1", "true", "yes"}
 COLLISION_OFFSET = max(0, int(os.environ.get("NOTION_COLLISION_OFFSET", "0") or "0"))
 COLLISION_BATCH_SIZE = 25
 PAGE_ID_TOKENS = [value for value in re.split(r"[\s,;]+", PAGE_IDS) if value]
@@ -319,32 +321,30 @@ def redact_secrets(value: str) -> str:
     return value
 
 
-def rich_text(items: list[dict]) -> str:
+def rich_text(items: list[dict], format_annotations: bool = True) -> str:
+    """Render Notion rich text without ambiguous Markdown delimiter runs."""
     parts = []
     for item in items or []:
         value = redact_secrets(item.get("plain_text", ""))
+        if not format_annotations:
+            parts.append(value)
+            continue
+
+        value = html_escape(value)
         ann = item.get("annotations", {})
         if ann.get("code"):
-            value = f"`{value}`"
+            value = f"<code>{value}</code>"
         if ann.get("bold"):
-            value = markdown_wrap(value, "**")
+            value = f"<strong>{value}</strong>"
         if ann.get("italic"):
-            value = markdown_wrap(value, "*")
+            value = f"<em>{value}</em>"
         if ann.get("strikethrough"):
-            value = markdown_wrap(value, "~~")
+            value = f"<del>{value}</del>"
         href = (item.get("href") or (item.get("text", {}).get("link") or {}).get("url"))
         if href:
-            value = f"[{value}]({href})"
+            value = f'<a href="{html_escape(href, quote=True)}">{value}</a>'
         parts.append(value)
     return "".join(parts)
-
-
-def markdown_wrap(value: str, marker: str) -> str:
-    """Keep whitespace outside Markdown emphasis delimiters."""
-    leading = value[: len(value) - len(value.lstrip())]
-    trailing = value[len(value.rstrip()):]
-    content = value.strip()
-    return f"{leading}{marker}{content}{marker}{trailing}" if content else value
 
 
 def download_notion_file(block: dict, file_obj: dict, reuse_existing: bool = False) -> str:
@@ -455,7 +455,7 @@ def render_blocks(blocks: list[dict], depth: int = 0,
                 language = ""
             elif not re.fullmatch(r"[a-z0-9_+.-]+", language):
                 language = ""
-            body = rich_text(data.get("rich_text", []))
+            body = rich_text(data.get("rich_text", []), format_annotations=False)
             fence = "`" * max(3, max((len(match.group(0)) for match in re.finditer(r"`+", body)), default=0) + 1)
             rendered = f"{fence}{language}\n{body}\n{fence}"
         elif kind == "quote":
@@ -804,6 +804,12 @@ def main() -> None:
                     for key in ("parent_id", "last_edited_time", "title")):
                 candidates.setdefault(page_id, False)
 
+    if FORCE_FULL_REFRESH:
+        for page_id, previous in old_pages.items():
+            if page_id in index and previous.get("imported"):
+                candidates[page_id] = False
+        print(f"Full refresh requested; rebuilding {len(candidates)} Notion page(s).", flush=True)
+
     # Suppress descendants only when an explicitly selected recursive root
     # already covers them. Automatic changes are synchronized page by page.
     roots = {
@@ -823,8 +829,8 @@ def main() -> None:
                               ancestor_item["notion_order"], ancestor_item["children"],
                               ancestor_item.get("icon", ""))
                 written_categories.add(CATEGORIES / f"notion-{slug_id(ancestor_id)}.md")
-        page = api(f"pages/{page_id}")
-        walk(page_id, page_title(page), ancestors, index, recurse=recurse, old_pages=old_pages)
+        walk(page_id, index[page_id]["title"], ancestors, index,
+             recurse=recurse, old_pages=old_pages)
 
     # Save the complete inventory, preserving the staged-import flag.
     for page_id, item in index.items():
