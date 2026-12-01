@@ -1,7 +1,24 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-01T05:40:55Z",
+  "updated_at": "2026-12-01T07:33:44Z",
   "problems": [
+    {
+      "id": "boj-2493",
+      "title": "탑",
+      "number": "2493",
+      "platform": "백준",
+      "level": "Gold V",
+      "date": "2026-12-01",
+      "path": "백준/Gold/2493. 탑",
+      "readme_path": "백준/Gold/2493. 탑/README.md",
+      "source_path": "백준/Gold/2493. 탑/탑.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tint n = Integer.parseInt(br.readLine()); // 탑의 개수\r\n\t\tvar st = new StringTokenizer(br.readLine()); // 탑들의 높이\r\n\t\tint [] memo = new int[n];\r\n\t\tfor(int i = 0; i < n; i++){\r\n\t\t\tmemo[i] = Integer.parseInt(st.nextToken());\r\n\t\t}\r\n\t\tStack<int[]> stack = new Stack<>();\r\n\t\tint [] answer = new int[n];\r\n\t\tfor(int i = n - 1; i >= 0; i--) {\r\n\t\t\tint top = memo[i];\r\n\t\t\tif(stack.isEmpty()) {\r\n\t\t\t\tstack.push(new int[] {top, i});\r\n\t\t\t\tcontinue;\r\n\t\t\t}\r\n\t\t\twhile(!stack.isEmpty() && stack.peek()[0] <= top) {\r\n\t\t\t\tint [] current = stack.pop();\r\n\t\t\t\tanswer[current[1]] = i + 1;\r\n\t\t\t}\r\n\t\t\tstack.push(new int[] {top, i});\r\n\t\t}\r\n\t\tvar sb = new StringBuilder();\r\n\t\tfor(int i = 0; i < n; i++){\r\n\t\t\tsb.append(answer[i]).append(\" \");\r\n\t\t}\r\n\t\tSystem.out.println(sb);\r\n\t}\r\n}",
+      "readme": "# [Gold V] 탑 - 2493 \n\n[문제 링크](https://acmicpc.net/problem/2493) \n\n### 성능 요약\n\n메모리: 88172 KB, 시간: 627 ms, 언어: Java 15\n\n### 분류\n\n자료 구조, 스택\n\n### 제출 일자\n\n2026년 12월 01일 16:32:03\n\n### 문제 설명\n\n<p>KOI 통신연구소는 레이저를 이용한 새로운 비밀 통신 시스템 개발을 위한 실험을 하고 있다. 실험을 위하여 일직선 위에 N개의 높이가 서로 다른 탑을 수평 직선의 왼쪽부터 오른쪽 방향으로 차례로 세우고, 각 탑의 꼭대기에 레이저 송신기를 설치하였다. 모든 탑의 레이저 송신기는 레이저 신호를 지표면과 평행하게 수평 직선의 왼쪽 방향으로 발사하고, 탑의 기둥 모두에는 레이저 신호를 수신하는 장치가 설치되어 있다. 하나의 탑에서 발사된 레이저 신호는 가장 먼저 만나는 단 하나의 탑에서만 수신이 가능하다. </p>\n\n<p>예를 들어 높이가 6, 9, 5, 7, 4인 다섯 개의 탑이 수평 직선에 일렬로 서 있고, 모든 탑에서는 주어진 탑 순서의 반대 방향(왼쪽 방향)으로 동시에 레이저 신호를 발사한다고 하자. 그러면, 높이가 4인 다섯 번째 탑에서 발사한 레이저 신호는 높이가 7인 네 번째 탑이 수신을 하고, 높이가 7인 네 번째 탑의 신호는 높이가 9인 두 번째 탑이, 높이가 5인 세 번째 탑의 신호도 높이가 9인 두 번째 탑이 수신을 한다. 높이가 9인 두 번째 탑과 높이가 6인 첫 번째 탑이 보낸 레이저 신호는 어떤 탑에서도 수신을 하지 못한다.</p>\n\n<p>탑들의 개수 N과 탑들의 높이가 주어질 때, 각각의 탑에서 발사한 레이저 신호를 어느 탑에서 수신하는지를 알아내는 프로그램을 작성하라. </p>\n\n### 입력 \n\n <p>첫째 줄에 탑의 수를 나타내는 정수 N이 주어진다. N은 1 이상 500,000 이하이다. 둘째 줄에는 N개의 탑들의 높이가 직선상에 놓인 순서대로 하나의 빈칸을 사이에 두고 주어진다. 탑들의 높이는 1 이상 100,000,000 이하의 정수이다.</p>\n\n### 출력 \n\n <p>첫째 줄에 주어진 탑들의 순서대로 각각의 탑들에서 발사한 레이저 신호를 수신한 탑들의 번호를 하나의 빈칸을 사이에 두고 출력한다. 만약 레이저 신호를 수신하는 탑이 존재하지 않으면 0을 출력한다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/2493",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Gold/2493.%E2%80%85%ED%83%91",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Gold/2493.%E2%80%85%ED%83%91/%ED%83%91.java",
+      "post_url": "/coding-test/posts/boj-2493/"
+    },
     {
       "id": "boj-1874",
       "title": "스택 수열",
