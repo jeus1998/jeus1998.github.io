@@ -2228,5 +2228,25 @@
       "site": "YouTube",
       "image_local": "/assets/images/link-previews/9357126fc34891ea6e5d1c80.jpg"
     }
+  },
+  "https://blog.encrypted.gg/935": {
+    "fetched_at": "2026-12-03T19:38:55.735408+00:00",
+    "metadata": {
+      "title": "[실전 알고리즘] 0x07강 - 덱",
+      "description": "안녕하세요, 오늘도 반갑습니다. 스택과 큐에 이어 이번에는 덱을 다루겠습니다. 목차가 0x02만 바뀌고 계속 똑같습니다. 한 번 눈으로 슥 훑고 넘어가겠습니다. 덱은 Restricted Structure의 끝판왕과 같은 느낌의 자료구조인데, 양쪽 끝에서 삽입과 삭제가 전부 가능합니다. 참고로 자료구조의 덱은 deque고 Double Ended Queue라는 뜻을 가지고 있습니다. 우리가 하스스톤이나 유희왕에서 얘기하는 덱은 Deck라서 발음은 둘 다 덱으로 똑같긴 해도 다른 단어입니다. 아무튼 덱은 양쪽 끝에서 삽입과 삭제가 전부 가능한 자료구조이니 스택과 큐를 덱의 특수한 예시라고 생각해도 괜찮겠습니다. 덱에서도 삽입, 삭제, 제일 앞/뒤 원소의 확인이 다 O(1)입니다. 그리고 제일 앞/뒤가 아닌 나..",
+      "image": "https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2Fb01Hm4%2FbtqCHwaWFbc%2FAAAAAAAAAAAAAAAAAAAAAO3eA7__z1g1tscB46JNWRMg6i1nd3oPvb0ntgUOyqwU%2Fimg.png%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1798729199%26allow_ip%3D%26allow_referer%3D%26signature%3D3Ft9SPerYXChdhRXb25eNCuNfyQ%253D",
+      "site": "BaaaaaaaarkingDog",
+      "image_local": "/assets/images/link-previews/99e00a0c28ebe7c267837f39.png"
+    }
+  },
+  "https://blog.encrypted.gg/934": {
+    "fetched_at": "2026-12-03T19:38:59.952689+00:00",
+    "metadata": {
+      "title": "[실전 알고리즘] 0x06강 - 큐",
+      "description": "안녕하세요, 바킹독입니다. 이번 시간에는 큐를 배워보겠습니다. 저번 단원에서 배운 스택이랑 이번에 배울 큐랑은 좀 비슷한게 많습니다. 그래서 전 단원을 잘 이해하고 왔다면 이번 단원도 수월할 것입니다. 큐는 한쪽 끝에서 원소를 넣고 반대쪽 끝에서 원소를 뺄 수 있는 자료구조입니다. 스택에서는 먼저 들어간 원소가 나중에 나왔는데 큐에서는 먼저 들어간 원소가 먼저 나오게 됩니다. 공항에서 입국수속을 하는 줄과 같은 상황이라고 볼 수도 있습니다. 스택을 FILO(First In Last Out)이라고 한 것과 비슷하게 큐를 FIFO(First in First Out)이라고 하기도 합니다. 큐에서 연산의 시간복잡도를 보면 스택처럼 원소의 추가와 제거가 모두 O(1)입니다. 스택에서는 보통 원소가 추가되고 제거되..",
+      "image": "https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Fblog.kakaocdn.net%2Fdna%2FbLCcIC%2FbtqCDlGWImN%2FAAAAAAAAAAAAAAAAAAAAAAvIlmI29fjWML8_CnZuwwsLM4AUYLjKqSqLrQA_ZApU%2Fimg.png%3Fcredential%3DyqXZFxpELC7KVnFOS48ylbz2pIh7yKj8%26expires%3D1798729199%26allow_ip%3D%26allow_referer%3D%26signature%3DBGBqKEALlruknNdKsh1ItDsM5NE%253D",
+      "site": "BaaaaaaaarkingDog",
+      "image_local": "/assets/images/link-previews/e480fb91cca786514ad21e67.png"
+    }
   }
 }
