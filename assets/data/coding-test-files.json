@@ -1,6 +1,6 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-08T00:43:26Z",
+  "updated_at": "2026-12-08T01:19:01Z",
   "problems": [
     {
       "id": "boj-10866",
@@ -18,6 +18,23 @@
       "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Silver/10866.%E2%80%85%EB%8D%B1",
       "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Silver/10866.%E2%80%85%EB%8D%B1/%EB%8D%B1.java",
       "post_url": "/coding-test/posts/boj-10866/"
+    },
+    {
+      "id": "boj-1021",
+      "title": "회전하는 큐",
+      "number": "1021",
+      "platform": "백준",
+      "level": "Silver III",
+      "date": "2026-12-08",
+      "path": "백준/Silver/1021. 회전하는 큐",
+      "readme_path": "백준/Silver/1021. 회전하는 큐/README.md",
+      "source_path": "백준/Silver/1021. 회전하는 큐/회전하는 큐.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tvar st = new StringTokenizer(br.readLine());\r\n\t\tvar n = Integer.parseInt(st.nextToken()); // 수의 개수\r\n\t\tvar m = Integer.parseInt(st.nextToken()); // 뽑아내려는 수의 개수\r\n\t\tvar deque = new LinkedList<Integer>();\r\n\t\tfor(int i = 1; i <= n; i++) {\r\n\t\t\tdeque.addLast(i);\r\n\t\t}\r\n\t\tst = new StringTokenizer(br.readLine());\r\n\t\tvar queue = new LinkedList<Integer>();\r\n\t\twhile(m-- > 0) {\r\n\t\t\tqueue.addLast(Integer.parseInt(st.nextToken()));\r\n\t\t}\r\n\t\tvar answer = 0;\r\n\t\twhile(!queue.isEmpty()) {\r\n\t\t\tint cur = queue.pollFirst();\r\n\t\t\tint index = deque.indexOf(cur);\r\n\t\t\tint size = deque.size();\r\n\t\t\tif(index < size - index) {\r\n\t\t\t\tfor(int i = 0; i < index; i++) {\r\n\t\t\t\t\tdeque.addLast(deque.pollFirst());\r\n\t\t\t\t}\r\n\t\t\t\tanswer += index;\r\n\t\t\t\tdeque.pollFirst();\r\n\t\t\t\tcontinue;\r\n\t\t\t}\r\n\t\t\tanswer += size - index;\r\n\t\t\tfor(int i = 0; i < size - index; i++) {\r\n\t\t\t\tdeque.addFirst(deque.pollLast());\r\n\t\t\t}\r\n\t\t\tdeque.pollFirst();\r\n\t\t}\r\n\t\tSystem.out.println(answer);\r\n\t}\r\n}",
+      "readme": "# [Silver III] 회전하는 큐 - 1021 \n\n[문제 링크](https://acmicpc.net/problem/1021) \n\n### 성능 요약\n\n메모리: 14616 KB, 시간: 99 ms, 언어: Java 15\n\n### 분류\n\n덱, 자료 구조\n\n### 제출 일자\n\n2026년 12월 08일 10:18:37\n\n### 문제 설명\n\n<p>지민이는 N개의 원소를 포함하고 있는 양방향 순환 큐를 가지고 있다. 지민이는 이 큐에서 몇 개의 원소를 뽑아내려고 한다.</p>\n\n<p>지민이는 이 큐에서 다음과 같은 3가지 연산을 수행할 수 있다.</p>\n\n<ol>\n<li>첫 번째 원소를 뽑아낸다. 이 연산을 수행하면, 원래 큐의 원소가 a<sub>1</sub>, ..., a<sub>k</sub>이었던 것이 a<sub>2</sub>, ..., a<sub>k</sub>와 같이 된다.</li>\n<li>왼쪽으로 한 칸 이동시킨다. 이 연산을 수행하면, a<sub>1</sub>, ..., a<sub>k</sub>가 a<sub>2</sub>, ..., a<sub>k</sub>, a<sub>1</sub>이 된다.</li>\n<li>오른쪽으로 한 칸 이동시킨다. 이 연산을 수행하면, a<sub>1</sub>, ..., a<sub>k</sub>가 a<sub>k</sub>, a<sub>1</sub>, ..., a<sub>k-1</sub>이 된다.</li>\n</ol>\n\n<p>큐에 처음에 포함되어 있던 수 N이 주어진다. 그리고 지민이가 뽑아내려고 하는 원소의 위치가 주어진다. (이 위치는 가장 처음 큐에서의 위치이다.) 이때, 그 원소를 주어진 순서대로 뽑아내는데 드는 2번, 3번 연산의 최솟값을 출력하는 프로그램을 작성하시오.</p>\n\n### 입력 \n\n <p>첫째 줄에 큐의 크기 N과 뽑아내려고 하는 수의 개수 M이 주어진다. N은 50보다 작거나 같은 자연수이고, M은 N보다 작거나 같은 자연수이다. 둘째 줄에는 지민이가 뽑아내려고 하는 수의 위치가 순서대로 주어진다. 위치는 1보다 크거나 같고, N보다 작거나 같은 자연수이다.</p>\n\n### 출력 \n\n <p>첫째 줄에 문제의 정답을 출력한다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/1021",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Silver/1021.%E2%80%85%ED%9A%8C%EC%A0%84%ED%95%98%EB%8A%94%E2%80%85%ED%81%90",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Silver/1021.%E2%80%85%ED%9A%8C%EC%A0%84%ED%95%98%EB%8A%94%E2%80%85%ED%81%90/%ED%9A%8C%EC%A0%84%ED%95%98%EB%8A%94%E2%80%85%ED%81%90.java",
+      "post_url": "/coding-test/posts/boj-1021/"
     },
     {
       "id": "boj-6198",
