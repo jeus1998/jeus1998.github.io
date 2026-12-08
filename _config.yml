@@ -9,6 +9,9 @@ author:
   bio: 배우고 만들며 쌓아가는 개발 기록
   github: jeus1998
 markdown: kramdown
+highlighter: rouge
+kramdown:
+  syntax_highlighter: rouge
 permalink: /:categories/:year/:month/:day/:title/
 header_pages:
   - about.md
