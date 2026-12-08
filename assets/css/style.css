@@ -138,11 +138,11 @@
   box-shadow:0 7px 20px #17192318;
 }
 .prose .highlighter-rouge,
-.prose figure.highlight {margin:1.2em 0}
+.prose figure.highlight {width:100%;max-width:100%;min-width:0;margin:1.2em 0}
 .prose .highlighter-rouge .highlight,
-.prose figure.highlight {overflow:visible;border-radius:9px;background:transparent}
+.prose figure.highlight {width:100%;max-width:100%;min-width:0;overflow-x:clip;overflow-y:visible;border-radius:9px;background:transparent}
 .prose .highlighter-rouge pre.highlight,
-.prose figure.highlight pre {margin:0}
+.prose figure.highlight pre {width:100%;max-width:100%;box-sizing:border-box;margin:0}
 .prose pre {max-height:none;overflow-x:auto;overflow-y:visible;tab-size:4}
 .prose .highlighter-rouge code,
 .prose figure.highlight code {padding:0;background:transparent;color:inherit}
