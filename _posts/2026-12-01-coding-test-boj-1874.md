@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "스택 수열 - 1874"
-date: 2026-12-01 12:00:00 +0900
+date: 2026-12-01 14:40:08 +0900
 permalink: /coding-test/posts/boj-1874/
 categories: ["코딩테스트", "백준"]
 tags: ["백준", "Silver II"]

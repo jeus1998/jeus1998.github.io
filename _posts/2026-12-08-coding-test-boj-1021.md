@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "회전하는 큐 - 1021"
-date: 2026-12-08 12:00:00 +0900
+date: 2026-12-08 10:18:37 +0900
 permalink: /coding-test/posts/boj-1021/
 categories: ["코딩테스트", "백준"]
 tags: ["백준", "Silver III"]

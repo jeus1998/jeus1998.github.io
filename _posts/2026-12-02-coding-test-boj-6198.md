@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "옥상 정원 꾸미기 - 6198"
-date: 2026-12-02 12:00:00 +0900
+date: 2026-12-02 11:40:24 +0900
 permalink: /coding-test/posts/boj-6198/
 categories: ["코딩테스트", "백준"]
 tags: ["백준", "Gold V"]

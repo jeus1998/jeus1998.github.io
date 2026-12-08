@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "키로거 - 5397"
-date: 2026-11-30 12:00:00 +0900
+date: 2026-11-30 23:05:18 +0900
 permalink: /coding-test/posts/boj-5397/
 categories: ["코딩테스트", "백준"]
 tags: ["백준", "Silver II"]

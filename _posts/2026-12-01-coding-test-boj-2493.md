@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "탑 - 2493"
-date: 2026-12-01 12:00:00 +0900
+date: 2026-12-01 16:32:03 +0900
 permalink: /coding-test/posts/boj-2493/
 categories: ["코딩테스트", "백준"]
 tags: ["백준", "Gold V"]

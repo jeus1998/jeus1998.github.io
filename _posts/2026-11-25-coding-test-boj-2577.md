@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "숫자의 개수 - 2577"
-date: 2026-11-25 12:00:00 +0900
+date: 2026-11-25 13:49:01 +0900
 permalink: /coding-test/posts/boj-2577/
 categories: ["코딩테스트", "백준"]
 tags: ["백준", "Bronze II"]

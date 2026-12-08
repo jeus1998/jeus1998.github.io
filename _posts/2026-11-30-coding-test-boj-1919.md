@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "애너그램 만들기 - 1919"
-date: 2026-11-30 12:00:00 +0900
+date: 2026-11-30 14:38:19 +0900
 permalink: /coding-test/posts/boj-1919/
 categories: ["코딩테스트", "백준"]
 tags: ["백준", "Bronze II"]

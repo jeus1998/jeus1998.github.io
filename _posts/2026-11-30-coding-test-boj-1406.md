@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "에디터 - 1406"
-date: 2026-11-30 12:00:00 +0900
+date: 2026-11-30 17:31:15 +0900
 permalink: /coding-test/posts/boj-1406/
 categories: ["코딩테스트", "백준"]
 tags: ["백준", "Silver II"]

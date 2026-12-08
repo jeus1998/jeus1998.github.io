@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "두 수의 합 - 3273"
-date: 2026-11-25 12:00:00 +0900
+date: 2026-11-25 15:15:20 +0900
 permalink: /coding-test/posts/boj-3273/
 categories: ["코딩테스트", "백준"]
 tags: ["백준", "Silver III"]

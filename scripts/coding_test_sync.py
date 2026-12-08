@@ -27,11 +27,12 @@ def redact(text):
 def info(readme, folder):
     m = re.search(r"^#\s+\[([^]]+)\]\s+(.+?)\s+-\s+(\d+)\s*$", readme, re.M)
     level,title,number=(m.group(1).strip(),m.group(2).strip(),m.group(3)) if m else ("풀이",Path(folder).name,re.search(r"(\d+)",folder).group(1))
-    d = re.search(r"### 제출 일자\s*\n\s*(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일", readme)
+    d = re.search(r"### 제출 일자\s*\n\s*(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일(?:\s+(\d{1,2}):(\d{2}):(\d{2}))?", readme)
     day=f"{d.group(1)}-{int(d.group(2)):02d}-{int(d.group(3)):02d}" if d else datetime.utcnow().strftime("%Y-%m-%d")
+    published_at = f"{int(d.group(4)):02d}:{d.group(5)}:{d.group(6)}" if d and d.group(4) else "00:00:00"
     platform="프로그래머스" if folder.startswith("프로그래머스/") else "백준"
     u=re.search(r"\[문제 링크\]\(([^)]+)\)",readme)
-    return title,number,level,day,platform,u.group(1) if u else ""
+    return title,number,level,day,published_at,platform,u.group(1) if u else ""
 
 def main():
     POSTS.mkdir(exist_ok=True); CATEGORIES.mkdir(exist_ok=True); DATA.parent.mkdir(parents=True,exist_ok=True)
@@ -45,7 +46,7 @@ def main():
         java=sorted(p for p in files if p.startswith(folder+"/") and p.endswith(".java"))
         if not java: continue
         sp=java[0]; readme,source=redact(get_text(rp)),redact(get_text(sp))
-        title,number,level,day,platform,problem_url=info(readme,folder)
+        title,number,level,day,published_at,platform,problem_url=info(readme,folder)
         pid=f"{'programmers' if platform=='프로그래머스' else 'boj'}-{number}"
         cat="프로그래머스" if platform=="프로그래머스" else "백준"
         post=POSTS/f"{day}-coding-test-{pid}.md"
@@ -57,7 +58,7 @@ def main():
               f"원본은 [Java 파일]({source_url})에서 확인할 수 있습니다.\n\n"
               f"## 문제\n\n{summary}\n\n## 풀이 코드\n\n{fence}java\n{source.rstrip()}\n{fence}\n")
         front=["---","layout: post",f"title: {json.dumps(title+' - '+number,ensure_ascii=False)}",
-               f"date: {day} 12:00:00 +0900", f"permalink: /coding-test/posts/{pid}/",
+               f"date: {day} {published_at} +0900", f"permalink: /coding-test/posts/{pid}/",
                f"categories: [{json.dumps('코딩테스트',ensure_ascii=False)}, {json.dumps(cat,ensure_ascii=False)}]",
                f"tags: [{json.dumps(platform,ensure_ascii=False)}, {json.dumps(level,ensure_ascii=False)}]",
                f"description: {json.dumps(platform+' '+number+'번 문제 풀이 ('+level+')',ensure_ascii=False)}",

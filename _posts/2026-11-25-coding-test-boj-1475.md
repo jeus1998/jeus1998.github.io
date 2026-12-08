@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "방 번호 - 1475"
-date: 2026-11-25 12:00:00 +0900
+date: 2026-11-25 14:00:47 +0900
 permalink: /coding-test/posts/boj-1475/
 categories: ["코딩테스트", "백준"]
 tags: ["백준", "Silver V"]

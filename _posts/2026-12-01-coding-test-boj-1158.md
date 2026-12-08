@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "요세푸스 문제 - 1158"
-date: 2026-12-01 12:00:00 +0900
+date: 2026-12-01 12:00:54 +0900
 permalink: /coding-test/posts/boj-1158/
 categories: ["코딩테스트", "백준"]
 tags: ["백준", "Silver IV"]
