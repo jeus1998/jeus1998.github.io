@@ -10,7 +10,9 @@
  }
  function drawDetail(p){detail.replaceChildren();const head=el("div","coding-detail-heading"),copy=el("div");
   const submitted=p.date.replaceAll("-", ".")+(p.submitted_at?" "+p.submitted_at.slice(0,5):"");
-  copy.append(el("p","eyebrow",p.platform+" · "+p.level),el("h2","",p.title),el("span","coding-date","문제 번호 "+p.number+" · "+submitted));head.append(copy);
+  const modified=p.modified_at?.slice(0,16).replaceAll("-", ".");
+  const dates="작성 "+submitted+(modified&&modified>submitted?" · 최종 수정 "+modified:"");
+  copy.append(el("p","eyebrow",p.platform+" · "+p.level),el("h2","",p.title),el("span","coding-date","문제 번호 "+p.number+" · "+dates));head.append(copy);
   const actions=el("div","coding-actions");if(p.problem_url)actions.append(external("문제 ↗",p.problem_url));actions.append(external("GitHub ↗",p.github_url));if(p.post_url)actions.append(external("블로그 글 ↗",p.post_url));head.append(actions);detail.append(head);
   const tabs=el("div","coding-tabs"),pane=el("div","coding-content");
   const show=tab=>{tabs.querySelectorAll("button").forEach(b=>b.classList.toggle("is-active",b.dataset.tab===tab));pane.replaceChildren();if(tab==="readme"){const readme=el("div","coding-readme");

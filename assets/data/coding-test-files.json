@@ -1,6 +1,6 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-08T01:19:01Z",
+  "updated_at": "2026-12-08T10:19:00+09:00",
   "problems": [
     {
       "id": "boj-1021",
@@ -333,7 +333,8 @@
       "platform": "프로그래머스",
       "level": "level 2",
       "date": "2026-11-13",
-      "submitted_at": "22:43:07",
+      "submitted_at": "09:12:07",
+      "modified_at": "2026-11-13 22:43:07",
       "path": "프로그래머스/2/17680. ［1차］ 캐시",
       "readme_path": "프로그래머스/2/17680. ［1차］ 캐시/README.md",
       "source_path": "프로그래머스/2/17680. ［1차］ 캐시/［1차］ 캐시.java",

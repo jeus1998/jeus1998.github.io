@@ -1,3 +1,25 @@
-{% comment %}Only shift the display clock to KST. The datetime attribute keeps the original instant.{% endcomment %}
-{% assign kst = include.post.date | date: '%s' | plus: 32400 %}
-<time class="post-time" datetime="{{ include.post.date | date_to_xmlschema }}" title="한국 시간">{{ kst | date: '%Y.%m.%d' }}{% unless include.post.date_only %} <span>{{ kst | date: '%H:%M' }}</span>{% endunless %}</time>
+{% comment %}The site builds in UTC. Display KST but keep the original instants in datetime.{% endcomment %}
+{% assign created_kst = include.post.date | date: '%s' | plus: 32400 %}
+{% assign edited = include.post.last_modified_at %}
+{% if include.post.notion_id %}
+  {% assign notion_key = include.post.notion_id | remove: '-' %}
+  {% assign edited = site.data.notion_sync_state.pages[notion_key].last_edited_time %}
+{% endif %}
+{% assign created_minute = created_kst | divided_by: 60 %}
+{% assign edited_minute = 0 %}
+{% if edited and edited != empty %}
+  {% assign edited_kst = edited | date: '%s' | plus: 32400 %}
+  {% assign edited_minute = edited_kst | divided_by: 60 %}
+{% endif %}
+<div class="post-dates" title="한국 시간">
+  <div class="post-stamp">
+    <span>작성</span>
+    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ created_kst | date: '%Y.%m.%d' }}{% unless include.post.date_only %} <span>{{ created_kst | date: '%H:%M' }}</span>{% endunless %}</time>
+  </div>
+  {% if edited_minute > created_minute %}
+    <div class="post-stamp">
+      <span>최종 수정</span>
+      <time datetime="{{ edited | date_to_xmlschema }}">{{ edited_kst | date: '%Y.%m.%d' }} <span>{{ edited_kst | date: '%H:%M' }}</span></time>
+    </div>
+  {% endif %}
+</div>

@@ -1,0 +1,30 @@
+.post-dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  color: #626b63;
+  font: 11px/1.5 'DM Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+.post-stamp {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.post-stamp > span {
+  color: var(--green);
+  font: 500 11px/1.5 var(--sans);
+  white-space: nowrap;
+}
+.post-stamp time { white-space: nowrap; }
+.post-row .post-dates {
+  display: grid;
+  gap: 9px;
+  padding-top: 2px;
+}
+.post-row .post-stamp { display: grid; gap: 1px; }
+.post-row .post-stamp time { padding: 0; color: inherit; font: 10px/1.5 'DM Mono', monospace; }
+@media (max-width: 700px) {
+  .post-row .post-stamp time span { display: block; }
+  .article-meta .post-dates { flex-basis: 100%; }
+}
