@@ -60,6 +60,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
         with:
+          # Resolve the branch after acquiring the sync lock. A queued event
+          # may still point to the commit before the preceding sync.
+          ref: ${{ github.ref }}
           token: ${{ secrets.GITHUB_TOKEN }}
       - name: Set up Python
         uses: actions/setup-python@v6
@@ -94,6 +97,7 @@ jobs:
         run: python scripts/coding_test_sync.py
       - name: Commit updated posts
         id: commit
+        shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -101,11 +105,35 @@ jobs:
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No content changes to publish."
-          else
-            git commit -m "Sync Notion and coding-test posts"
-            git push
-            echo "changed=true" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          branch=$(git symbolic-ref HEAD)
+          base=$(git rev-parse HEAD)
+          git commit -m "Sync Notion and coding-test posts"
+
+          # Other pushes can land during the Notion scan. Replay only our
+          # generated commit, and never overwrite conflicting remote changes.
+          for attempt in 1 2 3; do
+            git fetch --no-tags origin "$branch"
+            remote_head=$(git rev-parse FETCH_HEAD)
+            if [[ "$remote_head" != "$base" ]]; then
+              git merge-base --is-ancestor "$base" "$remote_head"
+              git rebase --onto "$remote_head" "$base"
+              base=$remote_head
+              if git diff --quiet "$remote_head" HEAD; then
+                echo "Content already published by another run."
+                echo "changed=false" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+            fi
+            if git push origin "HEAD:$branch"; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "Push attempt $attempt failed. Checking the branch again."
+          done
+          echo "::error::Could not publish synchronized posts after three attempts."
+          exit 1
       - name: Trigger Pages deployment
         if: steps.commit.outputs.changed == 'true'
         env:
