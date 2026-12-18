@@ -6,11 +6,17 @@
   {% assign edited = site.data.notion_sync_state.pages[notion_key].last_edited_time %}
 {% endif %}
 {% assign created_minute = created_kst | divided_by: 60 %}
+{% assign edited_kst = 0 %}
 {% assign edited_minute = 0 %}
 {% if edited and edited != empty %}
   {% assign edited_kst = edited | date: '%s' | plus: 32400 %}
   {% assign edited_minute = edited_kst | divided_by: 60 %}
 {% endif %}
+{% if include.sort_key %}
+  {% comment %}Fixed-width dates sort by latest activity, then by creation time.{% endcomment %}
+  {% assign latest_kst = created_kst | at_least: edited_kst %}
+  {{ latest_kst | date: '%Y%m%d%H%M%S' }}:{{ created_kst | date: '%Y%m%d%H%M%S' }}
+{% else %}
 <div class="post-dates" title="한국 시간">
   <div class="post-stamp">
     <span>작성</span>
@@ -23,3 +29,4 @@
     </div>
   {% endif %}
 </div>
+{% endif %}

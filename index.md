@@ -24,8 +24,19 @@ title: 홈
   </section>
   <div class="section-heading post-results-heading"><h2>모든 글</h2><span class="post-count" data-post-count aria-live="polite">{{ site.posts.size }}개의 글</span></div>
   <div class="post-list" data-post-list data-post-pagination data-page-size="10">
-    {% for post in site.posts %}
-      {% include post-row.html post=post %}
+    {% comment %}Order the full list before the browser filters or paginates it.{% endcomment %}
+    {% assign all_posts = site.posts %}
+    {% capture activity_index %}
+      {%- for entry in all_posts -%}
+        {%- capture key -%}{% include post-time.html post=entry sort_key="activity" %}{%- endcapture -%}
+        {{- key | strip -}}:{{ forloop.index0 }}|
+      {%- endfor -%}
+    {% endcapture %}
+    {% assign newest_first = activity_index | split: '|' | sort | reverse %}
+    {% for item in newest_first %}
+      {% assign position = item | split: ':' | last | plus: 0 %}
+      {% assign entry = all_posts[position] %}
+      {% include post-row.html post=entry %}
     {% endfor %}
   </div>
   <p class="empty-state" data-no-results hidden>검색 결과가 없습니다. 다른 검색어를 입력해 보세요.</p>
