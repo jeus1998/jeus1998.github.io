@@ -108,8 +108,40 @@ def page_parent_id(page: dict) -> str:
 def build_page_index(old_pages: dict[str, dict]) -> dict[str, dict]:
     pages = {page["id"].replace("-", ""): page for page in search_pages()}
     root_id = ROOT_ID.replace("-", "")
+    # Search may omit a live parent and therefore disconnect its whole branch.
+    # Verify missing IDs before calculating reachability or deleting any posts.
+    missing = (set(old_pages) | {root_id, DAILY_ID}) - pages.keys()
+    if missing:
+        print(f"Checking {len(missing)} page IDs absent from Notion search.", flush=True)
+    for page_id in sorted(missing):
+        try:
+            page = api(f"pages/{page_id}")
+        except requests.HTTPError as exc:
+            if exc.response is not None and exc.response.status_code == 404:
+                continue
+            raise
+        if not page.get("archived") and not page.get("in_trash"):
+            pages[page_id] = page
     if root_id not in pages:
         raise RuntimeError("Study Record root is missing from the Notion integration's page index; refusing to sync or delete posts.")
+
+    # A newly created daily page can be visible in blocks before search
+    # catches up. Read only new/changed branches, keeping the cached order.
+    daily_queue = [DAILY_ID] if DAILY_ID in pages and page_parent_id(pages[DAILY_ID]) == root_id else []
+    daily_order = {}
+    while daily_queue:
+        parent_id = daily_queue.pop()
+        previous = old_pages.get(parent_id, {})
+        if previous.get("last_edited_time") == pages[parent_id].get("last_edited_time"):
+            daily_queue.extend(i for i in previous.get("children", []) if i in pages and page_parent_id(pages[i]) == parent_id)
+            continue
+        daily_order[parent_id] = [b["id"].replace("-", "") for b in children(parent_id)
+                                  if b.get("type") == "child_page"]
+        for child_id in daily_order[parent_id]:
+            if child_id not in pages:
+                pages[child_id] = api(f"pages/{child_id}")
+            if page_parent_id(pages[child_id]) == parent_id:
+                daily_queue.append(child_id)
 
     children_by_parent: dict[str, list[str]] = {}
     for page_id, page in pages.items():
@@ -150,11 +182,13 @@ def build_page_index(old_pages: dict[str, dict]) -> dict[str, dict]:
 
         # Notion's search endpoint has no ordering guarantee. The child blocks
         # on the parent page are returned in the order shown in Notion.
-        block_order = [
+        block_order = daily_order[parent_id] if parent_id in daily_order else [
             block["id"].replace("-", "")
             for block in children(parent_id)
             if block.get("type") == "child_page"
         ]
+        if any(i in old_pages and i not in pages for i in block_order):
+            raise RuntimeError("A published child is still linked in Notion but unavailable. Refusing to delete its branch.")
         found = [page_id for page_id in block_order if page_id in child_ids]
         ordered_children[parent_id] = found + [page_id for page_id in child_ids if page_id not in found]
 
@@ -548,7 +582,7 @@ def yaml_quote(value: str) -> str:
 def slug_id(page_id: str) -> str:
     page_id = page_id.replace("-", "").lower()
     prefix = page_id[:16]
-    if prefix in COLLIDING_SLUG_IDS and page_id != SHORT_SLUG_KEEPERS.get(prefix):
+    if page_id in FULL_SLUG_IDS or (prefix in COLLIDING_SLUG_IDS and page_id != SHORT_SLUG_KEEPERS.get(prefix)):
         return page_id
     return prefix
 
@@ -565,19 +599,22 @@ def configure_slug_ids(index: dict[str, dict]) -> None:
     groups: dict[str, set[str]] = {}
     for page_id in index:
         groups.setdefault(page_id[:16], set()).add(page_id)
-    COLLIDING_SLUG_IDS = {prefix: ids for prefix, ids in groups.items() if len(ids) > 1}
-
+    FULL_SLUG_IDS.clear()
     keepers: dict[str, str] = {}
     candidates = [*sorted(POSTS.glob("*-notion-*.md")), *sorted(CATEGORIES.glob("notion-*.md"))]
     for path in candidates:
         page_id = notion_id_from_file(path)
-        if not page_id or page_id not in index:
+        if not page_id:
             continue
         prefix = page_id[:16]
-        if prefix not in COLLIDING_SLUG_IDS or page_id in keepers.values():
-            continue
-        if path.stem.endswith(f"-notion-{prefix}") or path.stem == f"notion-{prefix}":
-            keepers[prefix] = page_id
+        # Reserve published filenames even when a sibling disappears from
+        # search. A full-length URL must never shrink onto another page.
+        if path.stem.endswith(f"notion-{page_id}"):
+            FULL_SLUG_IDS.add(page_id)
+        elif path.stem.endswith(f"notion-{prefix}"):
+            groups.setdefault(prefix, set()).add(page_id)
+            keepers.setdefault(prefix, page_id)
+    COLLIDING_SLUG_IDS = {prefix: ids for prefix, ids in groups.items() if len(ids) > 1}
     for prefix, ids in COLLIDING_SLUG_IDS.items():
         keepers.setdefault(prefix, sorted(ids)[0])
     SHORT_SLUG_KEEPERS = keepers
@@ -652,6 +689,7 @@ written_media: set[Path] = set()
 written_categories: set[Path] = set()
 COLLIDING_SLUG_IDS: dict[str, set[str]] = {}
 SHORT_SLUG_KEEPERS: dict[str, str] = {}
+FULL_SLUG_IDS: set[str] = set()
 
 
 def walk(page_id: str, title: str, parents: list[tuple[str, dict]], index: dict[str, dict],
@@ -769,7 +807,7 @@ def main() -> None:
         print(f"Moved {renamed_files} files to collision-safe Notion IDs.", flush=True)
     if REPAIR_COLLISIONS:
         collision_pages = sorted(
-            (page_id for ids in COLLIDING_SLUG_IDS.values() for page_id in ids),
+            (page_id for ids in COLLIDING_SLUG_IDS.values() for page_id in ids if page_id in index),
             key=lambda page_id: (index[page_id].get("notion_order_path", ""), page_id),
         )
         selected_batch = collision_pages[COLLISION_OFFSET:COLLISION_OFFSET + COLLISION_BATCH_SIZE]
