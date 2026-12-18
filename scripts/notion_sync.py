@@ -75,7 +75,7 @@ def search_pages() -> list[dict]:
         # Search returns active pages by default; trashed pages are only
         # included when explicitly requested, so trashing a page is detected
         # as a removal from the published tree.
-        payload: dict = {"query": "", "filter": {"property": "object", "value": "page"}, "page_size": 100}
+        payload: dict = {"filter": {"property": "object", "value": "page"}, "page_size": 100}
         if cursor:
             payload["start_cursor"] = cursor
         for attempt in range(6):
@@ -105,8 +105,27 @@ def page_parent_id(page: dict) -> str:
     return ""
 
 
-def build_page_index(old_pages: dict[str, dict]) -> dict[str, dict]:
-    pages = {page["id"].replace("-", ""): page for page in search_pages()}
+def trashed(page: dict) -> bool:
+    return bool(page.get("archived") or page.get("in_trash"))
+
+
+class PageTrashed(Exception):
+    """Only raised when Notion explicitly confirms a deletion."""
+
+
+def page_blocks(page_id: str) -> list[dict]:
+    try:
+        return children(page_id)
+    except requests.HTTPError as exc:
+        if exc.response is not None and exc.response.status_code == 404:
+            page = api(f"pages/{page_id}")
+            if trashed(page):
+                raise PageTrashed(page_id) from exc
+        raise
+
+
+def build_page_index(old_pages: dict[str, dict]) -> tuple[dict, dict]:
+    pages = {page["id"].replace("-", ""): page for page in search_pages() if not trashed(page)}
     root_id = ROOT_ID.replace("-", "")
     # Search may omit a live parent and therefore disconnect its whole branch.
     # Verify missing IDs before calculating reachability or deleting any posts.
@@ -117,11 +136,63 @@ def build_page_index(old_pages: dict[str, dict]) -> dict[str, dict]:
         try:
             page = api(f"pages/{page_id}")
         except requests.HTTPError as exc:
-            if exc.response is not None and exc.response.status_code == 404:
+            if exc.response is not None and exc.response.status_code == 404 and page_id not in old_pages:
                 continue
             raise
-        if not page.get("archived") and not page.get("in_trash"):
+        if not trashed(page):
             pages[page_id] = page
+
+    # The fallback scan can take minutes. Reconcile changes and read their
+    # blocks before touching published files, including changes during the scan.
+    prepared = {}
+    for attempt in range(4):
+        try:
+            index = order_page_index(old_pages, pages)
+            if not old_pages:
+                return index, prepared
+            changed_during_scan = False
+            for page_id, item in index.items():
+                previous = old_pages.get(page_id)
+                if previous is not None and not page_changed(previous, item):
+                    continue
+                if page_id in prepared:
+                    continue
+                page = api(f"pages/{page_id}")
+                if trashed(page):
+                    raise PageTrashed(page_id)
+                if (page_parent_id(page) != page_parent_id(pages[page_id])
+                        or page.get("last_edited_time") != item["last_edited_time"]):
+                    pages[page_id] = page
+                    changed_during_scan = True
+                prepared[page_id] = (page, page_blocks(page_id))
+            if changed_during_scan:
+                continue
+            return index, prepared
+        except PageTrashed as exc:
+            removed_id = exc.args[0]
+            if removed_id == root_id or attempt == 3:
+                raise
+            print(f"Page {removed_id} was trashed during sync; rebuilding its parent links.", flush=True)
+            parent_id = page_parent_id(pages.pop(removed_id))
+            prepared.pop(removed_id, None)
+            if parent_id in pages:
+                parent = api(f"pages/{parent_id}")
+                if trashed(parent):
+                    pages.pop(parent_id)
+                else:
+                    pages[parent_id] = parent
+                prepared.pop(parent_id, None)
+    raise RuntimeError("Notion tree did not stabilize.")
+
+
+def page_changed(previous: dict, item: dict) -> bool:
+    return previous.get("imported", False) and any(
+        previous.get(key) != item.get(key)
+        for key in ("parent_id", "last_edited_time", "title", "children"))
+
+
+def order_page_index(old_pages: dict, pages: dict) -> dict[str, dict]:
+    root_id = ROOT_ID.replace("-", "")
     if root_id not in pages:
         raise RuntimeError("Study Record root is missing from the Notion integration's page index; refusing to sync or delete posts.")
 
@@ -135,11 +206,14 @@ def build_page_index(old_pages: dict[str, dict]) -> dict[str, dict]:
         if previous.get("last_edited_time") == pages[parent_id].get("last_edited_time"):
             daily_queue.extend(i for i in previous.get("children", []) if i in pages and page_parent_id(pages[i]) == parent_id)
             continue
-        daily_order[parent_id] = [b["id"].replace("-", "") for b in children(parent_id)
+        daily_order[parent_id] = [b["id"].replace("-", "") for b in page_blocks(parent_id)
                                   if b.get("type") == "child_page"]
         for child_id in daily_order[parent_id]:
             if child_id not in pages:
-                pages[child_id] = api(f"pages/{child_id}")
+                child = api(f"pages/{child_id}")
+                if trashed(child):
+                    continue
+                pages[child_id] = child
             if page_parent_id(pages[child_id]) == parent_id:
                 daily_queue.append(child_id)
 
@@ -184,7 +258,7 @@ def build_page_index(old_pages: dict[str, dict]) -> dict[str, dict]:
         # on the parent page are returned in the order shown in Notion.
         block_order = daily_order[parent_id] if parent_id in daily_order else [
             block["id"].replace("-", "")
-            for block in children(parent_id)
+            for block in page_blocks(parent_id)
             if block.get("type") == "child_page"
         ]
         if any(i in old_pages and i not in pages for i in block_order):
@@ -693,16 +767,20 @@ FULL_SLUG_IDS: set[str] = set()
 
 
 def walk(page_id: str, title: str, parents: list[tuple[str, dict]], index: dict[str, dict],
-         recurse: bool = True, old_pages: dict[str, dict] | None = None) -> None:
+         recurse: bool = True, old_pages: dict[str, dict] | None = None,
+         prepared: dict | None = None) -> None:
     page_id = page_id.replace("-", "")
     if page_id in seen:
         return
     seen.add(page_id)
     if len(seen) % 25 == 0:
         print(f"Visited {len(seen)} Notion pages so far.", flush=True)
-    page = api(f"pages/{page_id}")
+    if prepared and page_id in prepared:
+        page, blocks = prepared.pop(page_id)
+    else:
+        page = api(f"pages/{page_id}")
+        blocks = page_blocks(page_id)
     title = page_title(page) or title
-    blocks = children(page_id)
     subpages = [b for b in blocks if b.get("type") == "child_page"]
     if is_category(page_id, index):
         save_category(page_id, index)
@@ -746,7 +824,7 @@ def walk(page_id: str, title: str, parents: list[tuple[str, dict]], index: dict[
     if recurse:
         for child_id in index[page_id]["children"]:
             walk(child_id, index[child_id]["title"], page_ancestors(child_id, index),
-                 index, old_pages=old_pages)
+                 index, old_pages=old_pages, prepared=prepared)
 
 
 def normalize_existing_code_fences() -> int:
@@ -800,7 +878,7 @@ def main() -> None:
         print(f"Removed Markdown delimiters from titles in {normalized_titles} imported files.", flush=True)
     old_state = load_state()
     old_pages = old_state.get("pages", {})
-    index = build_page_index(old_pages)
+    index, prepared = build_page_index(old_pages)
     configure_slug_ids(index)
     renamed_files = normalize_existing_slug_paths(index)
     if renamed_files:
@@ -846,9 +924,7 @@ def main() -> None:
                 # Added pages are each selected directly. This also handles a
                 # new subtree without refetching already-published siblings.
                 candidates.setdefault(page_id, False)
-            elif previous.get("imported") and any(
-                    previous.get(key) != item.get(key)
-                    for key in ("parent_id", "last_edited_time", "title", "children")):
+            elif page_changed(previous, item):
                 candidates.setdefault(page_id, False)
 
     if FORCE_FULL_REFRESH:
@@ -873,7 +949,7 @@ def main() -> None:
                 save_category(ancestor_id, index)
                 written_categories.add(CATEGORIES / f"notion-{slug_id(ancestor_id)}.md")
         walk(page_id, index[page_id]["title"], ancestors, index,
-             recurse=recurse, old_pages=old_pages)
+             recurse=recurse, old_pages=old_pages, prepared=prepared)
 
     # Save the complete inventory, preserving the staged-import flag.
     for page_id, item in index.items():
