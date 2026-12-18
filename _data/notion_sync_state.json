@@ -165,10 +165,11 @@
         "26b7d6692ca880f0ac6cc75673c752b0",
         "26b7d6692ca880709ecfce6bef2eadbb",
         "26b7d6692ca88008b6b7d64bdaee4779",
-        "26b7d6692ca88075803cd25559a86ec7"
+        "26b7d6692ca88075803cd25559a86ec7",
+        "4387d6692ca88073a4d0f24bd78c7ca4"
       ],
       "children_order_checked": true,
-      "last_edited_time": "2025-09-11T13:17:00.000Z",
+      "last_edited_time": "2026-12-16T01:50:00.000Z",
       "notion_order": 6,
       "path": "Study Record / ORM(JPA)",
       "notion_order_path": "000000.000006",
@@ -12194,6 +12195,124 @@
       "notion_order_path": "000000.000001.000000",
       "imported": true
     },
+    "4387d6692ca88073a4d0f24bd78c7ca4": {
+      "title": "섹션2 JPA 소개",
+      "icon": "",
+      "parent_id": "26b7d6692ca88020af60eb3a0272ae6d",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-16T02:05:00.000Z",
+      "notion_order": 7,
+      "path": "Study Record / ORM(JPA) / 섹션2 JPA 소개",
+      "notion_order_path": "000000.000006.000007",
+      "imported": true
+    },
+    "43a7d6692ca88001bbd2d590190fc266": {
+      "title": "다이어트 및 운동",
+      "icon": "",
+      "parent_id": "43a7d6692ca88062a364e82d1b17d631",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-18T08:57:00.000Z",
+      "notion_order": 2,
+      "path": "일상 / 다이어트 및 운동",
+      "notion_order_path": "-00001.000002",
+      "imported": true
+    },
+    "43a7d6692ca8800988b5cb4ae6c6d394": {
+      "title": "독서",
+      "icon": "",
+      "parent_id": "43a7d6692ca88062a364e82d1b17d631",
+      "children": [
+        "43a7d6692ca880cd9826e558f49a9036"
+      ],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-18T08:58:00.000Z",
+      "notion_order": 0,
+      "path": "일상 / 독서",
+      "notion_order_path": "-00001.000000",
+      "imported": true
+    },
+    "43a7d6692ca88062a364e82d1b17d631": {
+      "title": "일상",
+      "icon": "🧗‍♂️",
+      "parent_id": "",
+      "children": [
+        "43a7d6692ca8800988b5cb4ae6c6d394",
+        "43a7d6692ca880758fa1d2f02c94b9a2",
+        "43a7d6692ca88001bbd2d590190fc266",
+        "43a7d6692ca88084baa3e9fb861d99d9"
+      ],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-18T09:02:00.000Z",
+      "notion_order": -1,
+      "path": "일상",
+      "notion_order_path": "-00001",
+      "imported": true
+    },
+    "43a7d6692ca8806b817ac8b03bdbffd2": {
+      "title": "2026년",
+      "icon": "",
+      "parent_id": "43a7d6692ca880758fa1d2f02c94b9a2",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-18T08:57:00.000Z",
+      "notion_order": 0,
+      "path": "일상 / 계획 / 2026년",
+      "notion_order_path": "-00001.000001.000000",
+      "imported": true
+    },
+    "43a7d6692ca880758fa1d2f02c94b9a2": {
+      "title": "계획",
+      "icon": "",
+      "parent_id": "43a7d6692ca88062a364e82d1b17d631",
+      "children": [
+        "43a7d6692ca8806b817ac8b03bdbffd2",
+        "43a7d6692ca880d0a8fcf64ec1fc01a7"
+      ],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-18T08:57:00.000Z",
+      "notion_order": 1,
+      "path": "일상 / 계획",
+      "notion_order_path": "-00001.000001",
+      "imported": true
+    },
+    "43a7d6692ca88084baa3e9fb861d99d9": {
+      "title": "금연 가즈아",
+      "icon": "",
+      "parent_id": "43a7d6692ca88062a364e82d1b17d631",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-18T09:01:00.000Z",
+      "notion_order": 3,
+      "path": "일상 / 금연 가즈아",
+      "notion_order_path": "-00001.000003",
+      "imported": true
+    },
+    "43a7d6692ca880cd9826e558f49a9036": {
+      "title": "잠들기 전에 읽는 긍정의 한줄",
+      "icon": "",
+      "parent_id": "43a7d6692ca8800988b5cb4ae6c6d394",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-18T08:58:00.000Z",
+      "notion_order": 0,
+      "path": "일상 / 독서 / 잠들기 전에 읽는 긍정의 한줄",
+      "notion_order_path": "-00001.000000.000000",
+      "imported": true
+    },
+    "43a7d6692ca880d0a8fcf64ec1fc01a7": {
+      "title": "2027년",
+      "icon": "",
+      "parent_id": "43a7d6692ca880758fa1d2f02c94b9a2",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-18T08:58:00.000Z",
+      "notion_order": 1,
+      "path": "일상 / 계획 / 2027년",
+      "notion_order_path": "-00001.000001.000001",
+      "imported": true
+    },
     "d19bec251d44498c8c53ac994966d82d": {
       "title": "Study Record",
       "icon": "😀",
@@ -12220,7 +12339,7 @@
         "3bf7d6692ca88026bfdac8291698151c"
       ],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-02T04:28:00.000Z",
+      "last_edited_time": "2026-12-18T08:56:00.000Z",
       "notion_order": 0,
       "path": "Study Record",
       "notion_order_path": "000000",
