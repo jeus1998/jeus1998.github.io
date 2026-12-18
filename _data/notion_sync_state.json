@@ -12199,9 +12199,11 @@
       "title": "섹션2 JPA 소개",
       "icon": "",
       "parent_id": "26b7d6692ca88020af60eb3a0272ae6d",
-      "children": [],
+      "children": [
+        "43a7d6692ca8802899afe196ccc84cd0"
+      ],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-16T02:05:00.000Z",
+      "last_edited_time": "2026-12-18T16:41:00.000Z",
       "notion_order": 7,
       "path": "Study Record / ORM(JPA) / 섹션2 JPA 소개",
       "notion_order_path": "000000.000006.000007",
@@ -12263,6 +12265,30 @@
       "notion_order_path": "-00001.000002.000000",
       "imported": true
     },
+    "43a7d6692ca8802899afe196ccc84cd0": {
+      "title": "JPA를 제대로 배워야 하는 이유",
+      "icon": "",
+      "parent_id": "4387d6692ca88073a4d0f24bd78c7ca4",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-18T16:30:00.000Z",
+      "notion_order": 0,
+      "path": "Study Record / ORM(JPA) / 섹션2 JPA 소개 / JPA를 제대로 배워야 하는 이유",
+      "notion_order_path": "000000.000006.000007.000000",
+      "imported": true
+    },
+    "43a7d6692ca88054a589fafe3ef42cc3": {
+      "title": "January",
+      "icon": "",
+      "parent_id": "43a7d6692ca880cd9826e558f49a9036",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-18T15:50:00.000Z",
+      "notion_order": 0,
+      "path": "일상 / 독서 / 잠들기 전에 읽는 긍정의 한줄 / January",
+      "notion_order_path": "-00001.000000.000000.000000",
+      "imported": true
+    },
     "43a7d6692ca88062a364e82d1b17d631": {
       "title": "일상",
       "icon": "🧗‍♂️",
@@ -12322,9 +12348,11 @@
       "title": "잠들기 전에 읽는 긍정의 한줄",
       "icon": "",
       "parent_id": "43a7d6692ca8800988b5cb4ae6c6d394",
-      "children": [],
+      "children": [
+        "43a7d6692ca88054a589fafe3ef42cc3"
+      ],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-18T08:58:00.000Z",
+      "last_edited_time": "2026-12-18T15:47:00.000Z",
       "notion_order": 0,
       "path": "일상 / 독서 / 잠들기 전에 읽는 긍정의 한줄",
       "notion_order_path": "-00001.000000.000000",
