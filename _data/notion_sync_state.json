@@ -12211,12 +12211,30 @@
       "title": "다이어트 및 운동",
       "icon": "",
       "parent_id": "43a7d6692ca88062a364e82d1b17d631",
-      "children": [],
+      "children": [
+        "43a7d6692ca8800aa07fcabc1f35f935",
+        "43a7d6692ca8808c9e52dabf6723d1b0",
+        "43a7d6692ca88003a94ecaf48b159a54"
+      ],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-18T08:57:00.000Z",
+      "last_edited_time": "2026-12-18T09:32:00.000Z",
       "notion_order": 2,
       "path": "일상 / 다이어트 및 운동",
       "notion_order_path": "-00001.000002",
+      "imported": true
+    },
+    "43a7d6692ca88003a94ecaf48b159a54": {
+      "title": "2026년 12월 기록",
+      "icon": "",
+      "parent_id": "43a7d6692ca88001bbd2d590190fc266",
+      "children": [
+        "43a7d6692ca880fa9b6ddeeb20f8bb0f"
+      ],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-18T09:32:00.000Z",
+      "notion_order": 2,
+      "path": "일상 / 다이어트 및 운동 / 2026년 12월 기록",
+      "notion_order_path": "-00001.000002.000002",
       "imported": true
     },
     "43a7d6692ca8800988b5cb4ae6c6d394": {
@@ -12233,6 +12251,18 @@
       "notion_order_path": "-00001.000000",
       "imported": true
     },
+    "43a7d6692ca8800aa07fcabc1f35f935": {
+      "title": "식단 메뉴얼",
+      "icon": "",
+      "parent_id": "43a7d6692ca88001bbd2d590190fc266",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-18T09:31:00.000Z",
+      "notion_order": 0,
+      "path": "일상 / 다이어트 및 운동 / 식단 메뉴얼",
+      "notion_order_path": "-00001.000002.000000",
+      "imported": true
+    },
     "43a7d6692ca88062a364e82d1b17d631": {
       "title": "일상",
       "icon": "🧗‍♂️",
@@ -12240,11 +12270,10 @@
       "children": [
         "43a7d6692ca8800988b5cb4ae6c6d394",
         "43a7d6692ca880758fa1d2f02c94b9a2",
-        "43a7d6692ca88001bbd2d590190fc266",
-        "43a7d6692ca88084baa3e9fb861d99d9"
+        "43a7d6692ca88001bbd2d590190fc266"
       ],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-18T09:02:00.000Z",
+      "last_edited_time": "2026-12-18T09:28:00.000Z",
       "notion_order": -1,
       "path": "일상",
       "notion_order_path": "-00001",
@@ -12277,16 +12306,16 @@
       "notion_order_path": "-00001.000001",
       "imported": true
     },
-    "43a7d6692ca88084baa3e9fb861d99d9": {
-      "title": "금연 가즈아",
+    "43a7d6692ca8808c9e52dabf6723d1b0": {
+      "title": "운동 메뉴얼",
       "icon": "",
-      "parent_id": "43a7d6692ca88062a364e82d1b17d631",
+      "parent_id": "43a7d6692ca88001bbd2d590190fc266",
       "children": [],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-18T09:01:00.000Z",
-      "notion_order": 3,
-      "path": "일상 / 금연 가즈아",
-      "notion_order_path": "-00001.000003",
+      "last_edited_time": "2026-12-18T09:32:00.000Z",
+      "notion_order": 1,
+      "path": "일상 / 다이어트 및 운동 / 운동 메뉴얼",
+      "notion_order_path": "-00001.000002.000001",
       "imported": true
     },
     "43a7d6692ca880cd9826e558f49a9036": {
@@ -12311,6 +12340,18 @@
       "notion_order": 1,
       "path": "일상 / 계획 / 2027년",
       "notion_order_path": "-00001.000001.000001",
+      "imported": true
+    },
+    "43a7d6692ca880fa9b6ddeeb20f8bb0f": {
+      "title": "Day1 - 2026년 12월 18일 금요일",
+      "icon": "",
+      "parent_id": "43a7d6692ca88003a94ecaf48b159a54",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-18T09:27:00.000Z",
+      "notion_order": 0,
+      "path": "일상 / 다이어트 및 운동 / 2026년 12월 기록 / Day1 - 2026년 12월 18일 금요일",
+      "notion_order_path": "-00001.000002.000002.000000",
       "imported": true
     },
     "d19bec251d44498c8c53ac994966d82d": {
