@@ -17,9 +17,10 @@ layout: default
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="article-deck">{{ page.description }}</p>{% endif %}
     {% if page.notion_category_ids %}
-      <nav class="notion-breadcrumb" aria-label="Study Record 분류 경로">
+      <nav class="notion-breadcrumb" aria-label="분류 경로">
         <ol>
           {% for category_id in page.notion_category_ids %}
+            {% if category_id == page.notion_id %}{% continue %}{% endif %}
             {% assign category_doc = site.blog_categories | where: "notion_id", category_id | first %}
             {% if category_doc %}<li><a href="{{ category_doc.url | relative_url }}">{{ category_doc.title }}</a></li>{% endif %}
           {% endfor %}

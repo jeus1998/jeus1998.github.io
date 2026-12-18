@@ -17,6 +17,8 @@ import requests
 import link_previews
 
 ROOT_ID = os.environ.get("NOTION_ROOT_PAGE_ID", "d19bec251d44498c8c53ac994966d82d")
+DAILY_ID = "43a7d6692ca88062a364e82d1b17d631"
+BLOG_ROOTS = {ROOT_ID.replace("-", ""), DAILY_ID}
 PAGE_ID = os.environ.get("NOTION_PAGE_ID", "").strip()
 PAGE_IDS = os.environ.get("NOTION_PAGE_IDS", "").strip()
 REPAIR_COLLISIONS = os.environ.get("NOTION_REPAIR_COLLISIONS", "").lower() in {"1", "true", "yes"}
@@ -125,6 +127,13 @@ def build_page_index(old_pages: dict[str, dict]) -> dict[str, dict]:
                 included.update(child_ids)
                 changed |= len(included) != before
 
+    # Discover the complete Notion subtree first. Only the published tree
+    # promotes 일상, so moving it outside Study Record stops publication.
+    if DAILY_ID in included:
+        source_parent = page_parent_id(pages[DAILY_ID])
+        if source_parent in children_by_parent:
+            children_by_parent[source_parent].remove(DAILY_ID)
+
     ordered_children: dict[str, list[str]] = {}
     for parent_id, child_ids in children_by_parent.items():
         if parent_id not in included:
@@ -154,7 +163,7 @@ def build_page_index(old_pages: dict[str, dict]) -> dict[str, dict]:
     # Notion inventory itself has not changed.
     for page_id in sorted(included):
         page = pages[page_id]
-        parent_id = page_parent_id(page)
+        parent_id = "" if page_id in BLOG_ROOTS else page_parent_id(page)
         index[page_id] = {
             "title": page_title(page),
             "icon": page_icon(page),
@@ -163,6 +172,8 @@ def build_page_index(old_pages: dict[str, dict]) -> dict[str, dict]:
             "children_order_checked": True,
             "last_edited_time": page.get("last_edited_time", ""),
         }
+    if DAILY_ID in index:
+        index[DAILY_ID]["notion_order"] = -1  # Before Study Record (0) and coding-test (1).
     for item in index.values():
         for position, child_id in enumerate(item["children"]):
             if child_id in index:
@@ -226,6 +237,11 @@ def remove_category_for_page(page_id: str) -> None:
             category_file.unlink()
 
 
+def is_category(page_id: str, index: dict[str, dict]) -> bool:
+    item = index[page_id]
+    return bool(item["children"]) or page_id in BLOG_ROOTS or item["parent_id"] == DAILY_ID
+
+
 def refresh_published_order(index: dict[str, dict]) -> None:
     """Reconcile every published page's tree metadata without fetching bodies."""
     for category_file in CATEGORIES.glob("notion-*.md"):
@@ -233,10 +249,8 @@ def refresh_published_order(index: dict[str, dict]) -> None:
         if not page_id:
             continue
         item = index.get(page_id)
-        if item and (item["children"] or page_id == ROOT_ID.replace("-", "")):
-            parent_id = item["parent_id"]
-            save_category({"id": page_id}, item["title"], parent_id,
-                          item["notion_order"], item["children"], item.get("icon", ""))
+        if item and is_category(page_id, index):
+            save_category(page_id, index)
 
     for post_path in POSTS.glob("*-notion-*.md"):
         content = post_path.read_text(encoding="utf-8")
@@ -249,9 +263,11 @@ def refresh_published_order(index: dict[str, dict]) -> None:
             continue
         replacements = {
             "title": yaml_quote(item["title"]),
+            "description": yaml_quote(blog_root_title(page_id, index) + "에서 가져온 기록입니다."),
             "notion_path": yaml_quote(item["path"]),
             "notion_order": str(item["notion_order"]),
             "notion_order_path": yaml_quote(item["notion_order_path"]),
+            "notion_children": json.dumps(item["children"]),
         }
         categories, category_ids = page_categories(page_id, index)
         replacements["categories"] = categories
@@ -268,20 +284,13 @@ def refresh_published_order(index: dict[str, dict]) -> None:
 
 def page_categories(page_id: str, index: dict[str, dict]) -> tuple[str, str]:
     """Return Jekyll's stable URL category and the full Notion category path."""
-    root_id = ROOT_ID.replace("-", "")
     ancestor_ids = [item[1]["id"] for item in page_ancestors(page_id, index)]
-    category_ids = [ancestor_id for ancestor_id in ancestor_ids
-                    if index[ancestor_id]["children"] or ancestor_id == root_id]
-    if index[page_id]["children"] and page_id != root_id:
+    category_ids = [ancestor_id for ancestor_id in ancestor_ids if is_category(ancestor_id, index)]
+    direct_category_id = (category_ids[1] if len(category_ids) > 1
+                          else category_ids[0] if category_ids else page_id)
+    if is_category(page_id, index) and page_id not in BLOG_ROOTS:
         category_ids.append(page_id)
-
-    category_ancestors = [ancestor_id for ancestor_id in ancestor_ids
-                          if index[ancestor_id]["children"] or ancestor_id == root_id]
-    if category_ancestors:
-        direct_category_id = category_ancestors[1] if len(category_ancestors) > 1 else category_ancestors[0]
-        direct_category = index[direct_category_id]["title"]
-    else:
-        direct_category = index[page_id]["title"]
+    direct_category = index[direct_category_id]["title"]
     categories = "[" + yaml_quote(direct_category) + "]"
     category_id_values = "[" + ", ".join(yaml_quote(value) for value in category_ids) + "]"
     return categories, category_id_values
@@ -496,6 +505,8 @@ def render_blocks(blocks: list[dict], depth: int = 0,
             # Keep the page block in place; Jekyll resolves the marker to the
             # corresponding category or post URL when it renders the page.
             child_id = block.get("id", "").replace("-", "").lower()
+            if child_id == DAILY_ID:
+                continue
             if child_id and (index is None or child_id in index):
                 rendered = f'<span data-notion-child-page="{child_id}"></span>'
             else:
@@ -612,14 +623,21 @@ def safe_date(value: str) -> tuple[str, str]:
     return parsed.strftime("%Y-%m-%d"), parsed.strftime("%Y-%m-%d %H:%M:%S %z")
 
 
-def save_category(page: dict, title: str, parent_id: str = "", notion_order: int = 0,
-                  child_ids: list[str] | None = None, icon: str = "") -> None:
-    key = slug_id(page["id"])
+def blog_root_title(page_id: str, index: dict[str, dict]) -> str:
+    ancestors = page_ancestors(page_id, index)
+    return ancestors[0][0] if ancestors else index[page_id]["title"]
+
+
+def save_category(page_id: str, index: dict[str, dict]) -> None:
+    item = index[page_id]
+    title, parent_id, icon = item["title"], item["parent_id"], item.get("icon", "")
+    root_title = blog_root_title(page_id, index)
+    key = slug_id(page_id)
     path = CATEGORIES / f"notion-{key}.md"
     lines = ["---", "layout: category", f"title: {yaml_quote(title)}", f"slug: notion-{key}",
-             f"description: {yaml_quote('Study Record에서 가져온 Notion 분류입니다.')}",
-             f"notion_id: {page['id']}", f"notion_order: {notion_order}",
-             f"notion_children: {json.dumps(child_ids or [])}"]
+             f"description: {yaml_quote(root_title + '에서 가져온 Notion 분류입니다.')}",
+             f"notion_id: {page_id}", f"notion_order: {item['notion_order']}",
+             f"notion_children: {json.dumps(item['children'])}"]
     if icon:
         lines.append(f"notion_icon: {yaml_quote(icon)}")
     if parent_id:
@@ -648,12 +666,8 @@ def walk(page_id: str, title: str, parents: list[tuple[str, dict]], index: dict[
     title = page_title(page) or title
     blocks = children(page_id)
     subpages = [b for b in blocks if b.get("type") == "child_page"]
-    page_record = {"id": page_id}
-
-    if subpages and page_id != ROOT_ID.replace("-", ""):
-        index_item = index[page_id]
-        save_category(page_record, title, parents[-1][1]["id"] if parents else "",
-                      index_item["notion_order"], index_item["children"], index_item.get("icon", ""))
+    if is_category(page_id, index):
+        save_category(page_id, index)
         written_categories.add(CATEGORIES / f"notion-{slug_id(page_id)}.md")
 
     previous = (old_pages or {}).get(page_id, {})
@@ -665,15 +679,16 @@ def walk(page_id: str, title: str, parents: list[tuple[str, dict]], index: dict[
     if preview_count:
         print(f"Rendered {preview_count} link preview card(s) for {title}.", flush=True)
     # Category pages that contain useful notes are also preserved as posts.
-    if body or not subpages:
+    if body or not subpages or page_id in BLOG_ROOTS:
         created = page.get("created_time", "2026-01-01T00:00:00Z")
         day, date = safe_date(created)
         post_path = POSTS / f"{day}-notion-{slug_id(page_id)}.md"
         breadcrumb = " / ".join([item[0] for item in parents] + [title])
         categories_yaml, category_ids_yaml = page_categories(page_id, index)
+        root_title = blog_root_title(page_id, index)
         front = ["---", "layout: post", f"title: {yaml_quote(title)}", f"date: {date}",
                  f"categories: {categories_yaml}", "tags: [Notion 가져오기]",
-                 f"description: {yaml_quote('Study Record에서 가져온 기록입니다.')}",
+                 f"description: {yaml_quote(root_title + '에서 가져온 기록입니다.')}",
                  f"notion_id: {page_id}", f"notion_path: {yaml_quote(breadcrumb)}",
                  f"notion_category_ids: {category_ids_yaml}",
                  f"notion_order: {index[page_id]['notion_order']}",
@@ -690,11 +705,10 @@ def walk(page_id: str, title: str, parents: list[tuple[str, dict]], index: dict[
     elif subpages:
         remove_post_for_page(page_id)
 
-    next_parents = parents + [(title, page_record)]
     if recurse:
-        for child in subpages:
-            walk(child["id"], child.get("child_page", {}).get("title", "제목 없음"),
-                 next_parents, index, old_pages=old_pages)
+        for child_id in index[page_id]["children"]:
+            walk(child_id, index[child_id]["title"], page_ancestors(child_id, index),
+                 index, old_pages=old_pages)
 
 
 def normalize_existing_code_fences() -> int:
@@ -778,13 +792,6 @@ def main() -> None:
         print(f"Saved initial Notion index for {len(index)} pages; existing pages remain staged for manual import.", flush=True)
         return
 
-    if ROOT_ID.replace("-", "") in SELECTED_PAGE_IDS:
-        root_id = ROOT_ID.replace("-", "")
-        root = index[root_id]
-        save_category({"id": root_id}, root["title"], notion_order=0,
-                      child_ids=root["children"], icon=root.get("icon", ""))
-        written_categories.add(CATEGORIES / f"notion-{slug_id(root_id)}.md")
-
     # A Notion page is a post of its own. Its child_page blocks define tree
     # structure, but their content is not embedded in the parent's post body.
     # Therefore a body edit only needs that page; new explicitly selected
@@ -792,6 +799,8 @@ def main() -> None:
     candidates: dict[str, bool] = {}
     for selected_id in SELECTED_PAGE_IDS:
         candidates[selected_id] = selected_id not in EXACT_PAGE_IDS
+    if candidates.get(ROOT_ID.replace("-", "")) and DAILY_ID in index:
+        candidates.setdefault(DAILY_ID, True)
     if old_pages:
         for page_id, item in index.items():
             previous = old_pages.get(page_id)
@@ -801,7 +810,7 @@ def main() -> None:
                 candidates.setdefault(page_id, False)
             elif previous.get("imported") and any(
                     previous.get(key) != item.get(key)
-                    for key in ("parent_id", "last_edited_time", "title")):
+                    for key in ("parent_id", "last_edited_time", "title", "children")):
                 candidates.setdefault(page_id, False)
 
     if FORCE_FULL_REFRESH:
@@ -820,14 +829,10 @@ def main() -> None:
     print(f"Notion index: {len(index)} pages; refreshing {len(roots)} page groups.", flush=True)
     for page_id, recurse in roots.items():
         ancestors = page_ancestors(page_id, index)
-        for i, (ancestor_title, ancestor) in enumerate(ancestors):
+        for _, ancestor in ancestors:
             ancestor_id = ancestor["id"]
-            if index[ancestor_id]["children"] or ancestor_id == ROOT_ID.replace("-", ""):
-                parent_id = ancestors[i - 1][1]["id"] if i else ""
-                ancestor_item = index[ancestor_id]
-                save_category(ancestor, ancestor_title, parent_id,
-                              ancestor_item["notion_order"], ancestor_item["children"],
-                              ancestor_item.get("icon", ""))
+            if is_category(ancestor_id, index):
+                save_category(ancestor_id, index)
                 written_categories.add(CATEGORIES / f"notion-{slug_id(ancestor_id)}.md")
         walk(page_id, index[page_id]["title"], ancestors, index,
              recurse=recurse, old_pages=old_pages)
@@ -840,7 +845,7 @@ def main() -> None:
         )
     for category_file in CATEGORIES.glob("notion-*.md"):
         category_id = notion_id_from_file(category_file)
-        if category_id in index and not index[category_id]["children"] and category_id != ROOT_ID.replace("-", ""):
+        if category_id in index and not is_category(category_id, index):
             category_file.unlink()
     save_state(index)
     link_previews.save_cache(LINK_PREVIEW_CACHE)
