@@ -29,7 +29,7 @@ def info(readme, folder):
     level,title,number=(m.group(1).strip(),m.group(2).strip(),m.group(3)) if m else ("풀이",Path(folder).name,re.search(r"(\d+)",folder).group(1))
     d = re.search(r"### 제출 일자\s*\n\s*(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일(?:\s+(\d{1,2}):(\d{2}):(\d{2}))?", readme)
     day=f"{d.group(1)}-{int(d.group(2)):02d}-{int(d.group(3)):02d}" if d else datetime.utcnow().strftime("%Y-%m-%d")
-    published_at = f"{int(d.group(4)):02d}:{d.group(5)}:{d.group(6)}" if d and d.group(4) else "00:00:00"
+    published_at = f"{int(d.group(4)):02d}:{d.group(5)}:{d.group(6)}" if d and d.group(4) else ""
     platform="프로그래머스" if folder.startswith("프로그래머스/") else "백준"
     u=re.search(r"\[문제 링크\]\(([^)]+)\)",readme)
     return title,number,level,day,published_at,platform,u.group(1) if u else ""
@@ -58,7 +58,8 @@ def main():
               f"원본은 [Java 파일]({source_url})에서 확인할 수 있습니다.\n\n"
               f"## 문제\n\n{summary}\n\n## 풀이 코드\n\n{fence}java\n{source.rstrip()}\n{fence}\n")
         front=["---","layout: post",f"title: {json.dumps(title+' - '+number,ensure_ascii=False)}",
-               f"date: {day} {published_at} +0900", f"permalink: /coding-test/posts/{pid}/",
+               f"date: {day} {published_at or '00:00:00'} +0900", f"permalink: /coding-test/posts/{pid}/",
+               *([] if published_at else ["date_only: true"]),
                f"categories: [{json.dumps('코딩테스트',ensure_ascii=False)}, {json.dumps(cat,ensure_ascii=False)}]",
                f"tags: [{json.dumps(platform,ensure_ascii=False)}, {json.dumps(level,ensure_ascii=False)}]",
                f"description: {json.dumps(platform+' '+number+'번 문제 풀이 ('+level+')',ensure_ascii=False)}",
@@ -67,13 +68,14 @@ def main():
         slug=cat.replace(" ","-")
         post_url=f"/coding-test/posts/{pid}/"
         problems.append({"id":pid,"title":title,"number":number,"platform":platform,"level":level,"date":day,
+          "submitted_at":published_at,
           "path":folder,"readme_path":rp,"source_path":sp,"source":source,"readme":readme,
           "problem_url":problem_url,"github_url":folder_url,"source_url":source_url,"post_url":post_url})
     if not problems: raise RuntimeError("No README/Java problem pairs found; refusing to delete generated posts")
     for p in POSTS.glob("*-coding-test-*.md"):
         if p not in written: p.unlink()
     DATA.write_text(json.dumps({"repository":f"{OWNER}/{REPO}","updated_at":get_json(API).get("pushed_at",""),
-      "problems":sorted(problems,key=lambda p:(p["date"],p["platform"],p["number"]),reverse=True)},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+      "problems":sorted(problems,key=lambda p:(p["date"],p["submitted_at"],p["platform"],p["number"]),reverse=True)},ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     category_metadata = (
         ("코딩테스트", "coding-test", None, 1),
         ("백준", "boj", "코딩테스트", 0),

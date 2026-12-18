@@ -54,7 +54,11 @@
 .notion-breadcrumb a{color:inherit;text-decoration:none}
 .notion-breadcrumb a:hover{color:var(--green);text-decoration:underline}
 .archive-search{margin:0 0 32px}
-.article-meta{display:flex;align-items:center;gap:12px;color:#929a92;font:10px 'DM Mono',monospace}
+.article-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;color:#929a92;font:10px 'DM Mono',monospace}
+.post-time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.notion-page-header .post-time{color:var(--muted);font:11px 'DM Mono',monospace}
+.post-row .post-time{line-height:1.6;color:var(--muted)}
+@media(max-width:700px){.post-row .post-time span{display:block}}
 .article-meta .category-chip{font-family:var(--sans);font-size:9px}
 @media(max-width:700px){.site-header nav{gap:10px}.site-header nav a{font-size:11px}.category-nav{margin-bottom:32px}.category-nav .category-all-link{margin-left:0}.category-directory-link{align-items:flex-start;flex-direction:column;gap:13px;margin-bottom:32px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.categories-page,.category-page{padding:38px 3% 64px}.archive-header{padding:28px 0 22px}}
 @media(max-width:430px){.header-inner{width:calc(100% - 24px)}.brand{gap:7px;font-size:14px}.brand-mark{width:28px;height:28px;font-size:15px}.site-header nav{gap:7px}.site-header nav a{font-size:10px}.category-grid{grid-template-columns:1fr}}

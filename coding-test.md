@@ -36,4 +36,4 @@ permalink: /coding-test/
 </section>
 <script defer src="https://cdn.jsdelivr.net/npm/marked@18.0.14/lib/marked.umd.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.5.0/dist/purify.min.js"></script>
-<script defer src="{{ '/assets/js/coding-test-browser.js' | relative_url }}"></script>
+<script defer src="{{ '/assets/js/coding-test-browser.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}"></script>

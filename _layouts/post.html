@@ -11,7 +11,7 @@ layout: default
           {% if category_doc %}<a class="category-chip" href="{{ category_doc.url | relative_url }}">{{ category_doc.title }}</a>{% else %}<span class="category-chip">{{ category_name }}</span>{% endif %}
         {% endfor %}
       </div>
-      <span>{{ page.date | date: '%Y.%m.%d' }}</span>
+      {% include post-time.html post=page %}
     </div>
     {% if page.notion_icon %}<span class="notion-page-icon" aria-hidden="true">{{ page.notion_icon }}</span>{% endif %}
     <h1>{{ page.title }}</h1>
