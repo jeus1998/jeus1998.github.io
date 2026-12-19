@@ -112,6 +112,8 @@ jobs:
       - name: Import coding-test solutions
         if: github.event_name == 'repository_dispatch'
         run: python scripts/coding_test_sync.py
+      - name: Preserve post activity by Korean calendar day
+        run: python scripts/post_activity.py
       - name: Commit updated posts
         id: commit
         shell: bash

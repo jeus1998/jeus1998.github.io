@@ -1,6 +1,7 @@
 {% assign post = include.post %}
 {% capture search_content %}{{ post.title }} {{ post.description }} {{ post.excerpt | strip_html }} {{ post.content | strip_html }} {% for category_name in post.categories %}{{ category_name }} {% endfor %} {% for tag in post.tags %}{{ tag }} {% endfor %}{% endcapture %}
-<article class="post-row" data-post-row data-search="{{ search_content | normalize_whitespace | escape }}">
+{% assign activity_id = post.notion_id | remove: '-' | default: post.coding_test_id %}
+<article class="post-row" data-post-row data-edit-days="{{ site.data.post_activity[activity_id] | join: ',' }}" data-search="{{ search_content | normalize_whitespace | escape }}">
   {% include post-time.html post=post %}
   <div class="post-summary">
     {% if post.categories.size > 0 %}

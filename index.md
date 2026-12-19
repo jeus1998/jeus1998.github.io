@@ -1,6 +1,7 @@
 ---
 layout: default
 title: 홈
+post_calendar: true
 ---
 <section class="hero">
   <div class="hero-copy">
@@ -11,8 +12,9 @@ title: 홈
   </div>
   <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><span class="hero-symbol">{<br><b>;</b><br>}</span><span class="hero-caption">LEARN / BUILD / SHARE</span></div>
 </section>
+{% include post-calendar.html %}
 <section class="posts-section" aria-labelledby="posts-heading">
-  <div class="section-heading"><div><p class="eyebrow">THE JOURNAL</p><h2 id="posts-heading">최근 기록</h2></div></div>
+  <div class="section-heading"><div><p class="eyebrow">THE JOURNAL</p><h2 id="posts-heading">최근 기록</h2></div><button type="button" class="clear-day" hidden>날짜 해제 ×</button></div>
   <form class="post-search" role="search" data-post-search>
     <label class="visually-hidden" for="post-search-input">글 검색</label>
     <input id="post-search-input" type="search" placeholder="제목, 내용, 카테고리로 검색" autocomplete="off">
@@ -22,7 +24,7 @@ title: 홈
     <div><p class="eyebrow">BROWSE BY CATEGORY</p><h2>주제별로 기록 보기</h2><p>상위 분류와 하위 분류를 따라 관심 있는 글을 찾아보세요.</p></div>
     <a href="{{ '/categories/' | relative_url }}">전체 카테고리 보기 <span aria-hidden="true">→</span></a>
   </section>
-  <div class="section-heading post-results-heading"><h2>모든 글</h2><span class="post-count" data-post-count aria-live="polite">{{ site.posts.size }}개의 글</span></div>
+  <div class="section-heading post-results-heading"><h2 data-results-heading>모든 글</h2><span class="post-count" data-post-count aria-live="polite">{{ site.posts.size }}개의 글</span></div>
   <div class="post-list" data-post-list data-post-pagination data-page-size="10">
     {% comment %}Order the full list before the browser filters or paginates it.{% endcomment %}
     {% assign all_posts = site.posts %}

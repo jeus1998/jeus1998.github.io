@@ -1,0 +1,30 @@
+<section class="post-calendar" id="records" aria-labelledby="calendar-heading" hidden>
+  <div class="section-heading">
+    <div><p class="eyebrow">ACTIVITY</p><h2 id="calendar-heading">기록 달력</h2></div>
+    <div class="calendar-tools">
+      <button type="button" data-today>오늘</button>
+      <div class="calendar-modes" role="group" aria-label="달력 보기">
+        <button type="button" data-mode="year" aria-pressed="true">연간</button>
+        <button type="button" data-mode="month" aria-pressed="false">월간</button>
+      </div>
+    </div>
+  </div>
+  <div class="calendar-panel">
+    <div class="calendar-bar">
+      <select aria-label="연간 기록 기간"></select>
+      <div class="calendar-month" hidden>
+        <button type="button" data-prev aria-label="이전 달">‹</button>
+        <strong></strong>
+        <button type="button" data-next aria-label="다음 달">›</button>
+      </div>
+      <span class="calendar-total"></span>
+    </div>
+    <div class="calendar-scroll">
+      <div class="calendar-grid" role="group" aria-label="날짜별 글 수"></div>
+    </div>
+    <div class="calendar-foot">
+      <span data-hint></span>
+      <span>한국 시간 기준</span>
+    </div>
+  </div>
+</section>

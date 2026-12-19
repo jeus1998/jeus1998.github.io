@@ -17,6 +17,10 @@
   if (paginationList && pagination) {
     const pageSize = Math.max(1, Number(paginationList.dataset.pageSize) || 10);
     let currentPage = 1;
+    const calendar = window.createPostCalendar?.(rows, () => {
+      currentPage = 1;
+      render();
+    });
 
     function renderPagination(pageCount) {
       pagination.replaceChildren();
@@ -72,6 +76,8 @@
     function render() {
       const terms = normalize(input.value).split(/\s+/).filter(Boolean);
       const matchingRows = rows.filter((row) => {
+        if (calendar && !calendar.matches(row)) return false;
+        if (!terms.length) return true;
         const searchableText = normalize(row.dataset.search || "");
         return terms.every((term) => searchableText.includes(term));
       });
@@ -86,9 +92,12 @@
       if (count) {
         count.textContent = terms.length
           ? `${matchingRows.length}개의 검색 결과`
-          : `${rows.length}개의 글`;
+          : `${matchingRows.length}개의 글`;
       }
-      if (empty) empty.hidden = matchingRows.length !== 0;
+      if (empty) {
+        empty.hidden = matchingRows.length !== 0;
+        empty.textContent = terms.length ? "검색 결과가 없습니다. 다른 검색어를 입력해 보세요." : "이날 작성하거나 수정한 글이 없습니다.";
+      }
       renderPagination(pageCount);
     }
 

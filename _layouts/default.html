@@ -10,6 +10,10 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
   <link rel="stylesheet" href="{{ '/assets/css/post-dates.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
+  {% if page.post_calendar %}
+  <link rel="stylesheet" href="{{ '/assets/css/post-calendar.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+  <script defer src="{{ '/assets/js/post-calendar.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  {% endif %}
   <link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
 </head>
 <body>
@@ -30,6 +34,6 @@
   <footer class="site-footer">
     <div class="footer-inner"><span>© {{ 'now' | date: '%Y' }} {{ site.author.name }} · 꾸준히 기록하기</span><a href="{{ '/' | relative_url }}">처음으로 ↑</a></div>
   </footer>
-  <script defer src="{{ '/assets/js/post-browser.js' | relative_url }}"></script>
+  <script defer src="{{ '/assets/js/post-browser.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>
