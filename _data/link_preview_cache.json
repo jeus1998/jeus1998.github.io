@@ -2248,5 +2248,15 @@
       "site": "BaaaaaaaarkingDog",
       "image_local": "/assets/images/link-previews/e480fb91cca786514ad21e67.png"
     }
+  },
+  "https://www.youtube.com/watch?v=93jy2yUYfVE&list=PLtqbFd2VIQv4O6D6l9HcD732hdrnYb6CY&index=11": {
+    "fetched_at": "2026-12-19T08:06:40.215136+00:00",
+    "metadata": {
+      "title": "[바킹독의 실전 알고리즘] 0x0A강 - DFS",
+      "description": "BaaarkingDog",
+      "image": "https://i.ytimg.com/vi/93jy2yUYfVE/hqdefault.jpg",
+      "site": "YouTube",
+      "image_local": "/assets/images/link-previews/f5a045951bc39d56e00dfe2d.jpg"
+    }
   }
 }

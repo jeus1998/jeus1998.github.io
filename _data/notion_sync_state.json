@@ -10060,7 +10060,7 @@
       "parent_id": "2977d6692ca880978c96cdd74dd23d47",
       "children": [],
       "children_order_checked": true,
-      "last_edited_time": "2025-11-18T04:43:00.000Z",
+      "last_edited_time": "2026-12-19T08:05:00.000Z",
       "notion_order": 5,
       "path": "Study Record / Algorithm, DataStructure / 바킹독 복습 / 9,10강: BFS/DFS",
       "notion_order_path": "000000.000002.000023.000005",
@@ -12299,10 +12299,10 @@
         "43a7d6692ca8800988b5cb4ae6c6d394",
         "43a7d6692ca880758fa1d2f02c94b9a2",
         "43a7d6692ca88001bbd2d590190fc266",
-        "43b7d6692ca880479ba7f3e1f12f2dce"
+        "43b7d6692ca88029bdf0c4968efdd964"
       ],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-19T01:37:00.000Z",
+      "last_edited_time": "2026-12-19T07:05:00.000Z",
       "notion_order": -1,
       "path": "일상",
       "notion_order_path": "-00001",
@@ -12385,28 +12385,42 @@
       "notion_order_path": "-00001.000002.000002.000000",
       "imported": true
     },
+    "43b7d6692ca880279bebd965a3920002": {
+      "title": "Dune: Part Three(듄: 파트3)",
+      "icon": "",
+      "parent_id": "43b7d6692ca88029bdf0c4968efdd964",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-19T07:08:00.000Z",
+      "notion_order": 0,
+      "path": "일상 / 영화 시청 기록 / Dune: Part Three(듄: 파트3)",
+      "notion_order_path": "-00001.000003.000000",
+      "imported": true
+    },
+    "43b7d6692ca88029bdf0c4968efdd964": {
+      "title": "영화 시청 기록",
+      "icon": "",
+      "parent_id": "43a7d6692ca88062a364e82d1b17d631",
+      "children": [
+        "43b7d6692ca880279bebd965a3920002"
+      ],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-19T07:05:00.000Z",
+      "notion_order": 3,
+      "path": "일상 / 영화 시청 기록",
+      "notion_order_path": "-00001.000003",
+      "imported": true
+    },
     "43b7d6692ca88036886fe92a3bf4ccc5": {
       "title": "JPA 소개 및 사용해야 하는 이유",
       "icon": "",
       "parent_id": "4387d6692ca88073a4d0f24bd78c7ca4",
       "children": [],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-19T05:22:00.000Z",
+      "last_edited_time": "2026-12-19T07:04:00.000Z",
       "notion_order": 2,
       "path": "Study Record / ORM(JPA) / 섹션2 JPA 소개 / JPA 소개 및 사용해야 하는 이유",
       "notion_order_path": "000000.000006.000007.000002",
-      "imported": true
-    },
-    "43b7d6692ca880479ba7f3e1f12f2dce": {
-      "title": "투자 공부",
-      "icon": "",
-      "parent_id": "43a7d6692ca88062a364e82d1b17d631",
-      "children": [],
-      "children_order_checked": true,
-      "last_edited_time": "2026-12-19T01:37:00.000Z",
-      "notion_order": 3,
-      "path": "일상 / 투자 공부",
-      "notion_order_path": "-00001.000003",
       "imported": true
     },
     "43b7d6692ca88077b773eb1a0219ae3d": {
@@ -12415,7 +12429,7 @@
       "parent_id": "4387d6692ca88073a4d0f24bd78c7ca4",
       "children": [],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-19T05:20:00.000Z",
+      "last_edited_time": "2026-12-19T05:54:00.000Z",
       "notion_order": 1,
       "path": "Study Record / ORM(JPA) / 섹션2 JPA 소개 / SQL 중심적인 개발의 문제점과 패러다임 불일치",
       "notion_order_path": "000000.000006.000007.000001",
