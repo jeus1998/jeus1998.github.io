@@ -12200,10 +12200,12 @@
       "icon": "",
       "parent_id": "26b7d6692ca88020af60eb3a0272ae6d",
       "children": [
-        "43a7d6692ca8802899afe196ccc84cd0"
+        "43a7d6692ca8802899afe196ccc84cd0",
+        "43b7d6692ca88077b773eb1a0219ae3d",
+        "43b7d6692ca88036886fe92a3bf4ccc5"
       ],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-18T16:41:00.000Z",
+      "last_edited_time": "2026-12-19T05:22:00.000Z",
       "notion_order": 7,
       "path": "Study Record / ORM(JPA) / 섹션2 JPA 소개",
       "notion_order_path": "000000.000006.000007",
@@ -12283,7 +12285,7 @@
       "parent_id": "43a7d6692ca880cd9826e558f49a9036",
       "children": [],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-18T15:50:00.000Z",
+      "last_edited_time": "2026-12-19T01:36:00.000Z",
       "notion_order": 0,
       "path": "일상 / 독서 / 잠들기 전에 읽는 긍정의 한줄 / January",
       "notion_order_path": "-00001.000000.000000.000000",
@@ -12296,10 +12298,11 @@
       "children": [
         "43a7d6692ca8800988b5cb4ae6c6d394",
         "43a7d6692ca880758fa1d2f02c94b9a2",
-        "43a7d6692ca88001bbd2d590190fc266"
+        "43a7d6692ca88001bbd2d590190fc266",
+        "43b7d6692ca880479ba7f3e1f12f2dce"
       ],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-18T09:28:00.000Z",
+      "last_edited_time": "2026-12-19T01:37:00.000Z",
       "notion_order": -1,
       "path": "일상",
       "notion_order_path": "-00001",
@@ -12380,6 +12383,42 @@
       "notion_order": 0,
       "path": "일상 / 다이어트 및 운동 / 2026년 12월 기록 / Day1 - 2026년 12월 18일 금요일",
       "notion_order_path": "-00001.000002.000002.000000",
+      "imported": true
+    },
+    "43b7d6692ca88036886fe92a3bf4ccc5": {
+      "title": "JPA 소개 및 사용해야 하는 이유",
+      "icon": "",
+      "parent_id": "4387d6692ca88073a4d0f24bd78c7ca4",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-19T05:22:00.000Z",
+      "notion_order": 2,
+      "path": "Study Record / ORM(JPA) / 섹션2 JPA 소개 / JPA 소개 및 사용해야 하는 이유",
+      "notion_order_path": "000000.000006.000007.000002",
+      "imported": true
+    },
+    "43b7d6692ca880479ba7f3e1f12f2dce": {
+      "title": "투자 공부",
+      "icon": "",
+      "parent_id": "43a7d6692ca88062a364e82d1b17d631",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-19T01:37:00.000Z",
+      "notion_order": 3,
+      "path": "일상 / 투자 공부",
+      "notion_order_path": "-00001.000003",
+      "imported": true
+    },
+    "43b7d6692ca88077b773eb1a0219ae3d": {
+      "title": "SQL 중심적인 개발의 문제점과 패러다임 불일치",
+      "icon": "",
+      "parent_id": "4387d6692ca88073a4d0f24bd78c7ca4",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-19T05:20:00.000Z",
+      "notion_order": 1,
+      "path": "Study Record / ORM(JPA) / 섹션2 JPA 소개 / SQL 중심적인 개발의 문제점과 패러다임 불일치",
+      "notion_order_path": "000000.000006.000007.000001",
       "imported": true
     },
     "d19bec251d44498c8c53ac994966d82d": {
