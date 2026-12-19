@@ -23,6 +23,7 @@ PAGE_ID = os.environ.get("NOTION_PAGE_ID", "").strip()
 PAGE_IDS = os.environ.get("NOTION_PAGE_IDS", "").strip()
 REPAIR_COLLISIONS = os.environ.get("NOTION_REPAIR_COLLISIONS", "").lower() in {"1", "true", "yes"}
 FORCE_FULL_REFRESH = os.environ.get("NOTION_FORCE_FULL_REFRESH", "").lower() in {"1", "true", "yes"}
+VERIFY_ALL = FORCE_FULL_REFRESH or os.environ.get("NOTION_VERIFY_ALL") == "true"
 COLLISION_OFFSET = max(0, int(os.environ.get("NOTION_COLLISION_OFFSET", "0") or "0"))
 COLLISION_BATCH_SIZE = 25
 PAGE_ID_TOKENS = [value for value in re.split(r"[\s,;]+", PAGE_IDS) if value]
@@ -41,11 +42,21 @@ STATE_FILE = ROOT / "_data/notion_sync_state.json"
 SESSION = requests.Session()
 SESSION.headers.update({"Authorization": f"Bearer {TOKEN}", "Notion-Version": VERSION})
 LINK_PREVIEW_CACHE = link_previews.load_cache()
+last_request_start = 0.0
+
+
+def pace_request() -> None:
+    """Count network time towards the interval between Notion requests."""
+    global last_request_start
+    remaining = last_request_start + 0.35 - time.monotonic()
+    if remaining > 0:
+        time.sleep(remaining)
+    last_request_start = time.monotonic()
 
 
 def api(path: str, params: dict | None = None) -> dict:
     for attempt in range(6):
-        time.sleep(0.35)
+        pace_request()
         try:
             response = SESSION.get(f"{API}/{path}", params=params, timeout=60)
         except (requests.ConnectionError, requests.Timeout) as exc:
@@ -72,14 +83,12 @@ def search_pages() -> list[dict]:
     result: list[dict] = []
     cursor = None
     while True:
-        # Search returns active pages by default; trashed pages are only
-        # included when explicitly requested, so trashing a page is detected
-        # as a removal from the published tree.
+        # Absence from search does not imply deletion.
         payload: dict = {"filter": {"property": "object", "value": "page"}, "page_size": 100}
         if cursor:
             payload["start_cursor"] = cursor
         for attempt in range(6):
-            time.sleep(0.35)
+            pace_request()
             response = SESSION.post(f"{API}/search", json=payload, timeout=60)
             if response.status_code == 429 or response.status_code >= 500:
                 if attempt == 5:
@@ -124,15 +133,54 @@ def page_blocks(page_id: str) -> list[dict]:
         raise
 
 
-def build_page_index(old_pages: dict[str, dict]) -> tuple[dict, dict]:
+def scan_inventory(old_pages: dict[str, dict]) -> tuple[dict, dict]:
+    """Verify siblings together. Never assume an absent page was deleted."""
+    started = time.monotonic()
     pages = {page["id"].replace("-", ""): page for page in search_pages() if not trashed(page)}
-    root_id = ROOT_ID.replace("-", "")
-    # Search may omit a live parent and therefore disconnect its whole branch.
-    # Verify missing IDs before calculating reachability or deleting any posts.
-    missing = (set(old_pages) | {root_id, DAILY_ID}) - pages.keys()
-    if missing:
-        print(f"Checking {len(missing)} page IDs absent from Notion search.", flush=True)
-    for page_id in sorted(missing):
+    known = set(old_pages) | BLOG_ROOTS
+    missing = known - pages.keys()
+    direct = set(known) if VERIFY_ALL else known.intersection(SELECTED_PAGE_IDS)
+    orders = {}
+    print(f"Notion scan: {len(missing)} known IDs absent from search, verify_all={VERIFY_ALL}.", flush=True)
+
+    # Read every known branch, even when its own edit time is unchanged.
+    # The saved tree promotes 일상 to a root, so verify both roots separately.
+    if missing or VERIFY_ALL:
+        direct.update(BLOG_ROOTS)
+        for parent_id, parent in old_pages.items():
+            if not parent.get("children") and parent_id not in BLOG_ROOTS:
+                continue
+            try:
+                blocks = page_blocks(parent_id)
+            except PageTrashed:
+                direct.add(parent_id)
+                continue
+            order = []
+            for block in blocks:
+                if block.get("type") != "child_page" or trashed(block):
+                    continue
+                child_id = block["id"].replace("-", "")
+                order.append(child_id)
+                previous = old_pages.get(child_id)
+                if not previous or child_id in direct:
+                    continue
+                # A child_page block carries the page ID, title and edit time,
+                # but not its icon. Only reuse the icon on an exact match.
+                if (previous.get("parent_id") != parent_id
+                        or not block.get("last_edited_time")
+                        or previous.get("last_edited_time") != block["last_edited_time"]
+                        or previous.get("title") != page_title(block)):
+                    direct.add(child_id)
+                elif child_id not in pages:
+                    pages[child_id] = {**block, "parent": {"page_id": parent_id},
+                                       "icon": {"type": "emoji", "emoji": previous.get("icon", "")}}
+            orders[parent_id] = order
+            direct.update(set(parent.get("children", [])) - set(order))
+
+    direct.update(known - pages.keys())
+    batched = len(missing - direct)
+    for page_id in sorted(direct):
+        pages.pop(page_id, None)
         try:
             page = api(f"pages/{page_id}")
         except requests.HTTPError as exc:
@@ -141,13 +189,21 @@ def build_page_index(old_pages: dict[str, dict]) -> tuple[dict, dict]:
             raise
         if not trashed(page):
             pages[page_id] = page
+    print(f"Notion scan: {len(orders)} parent lists, {batched} missing IDs matched in lists, "
+          f"{len(direct)} individual checks in {time.monotonic() - started:.1f}s.", flush=True)
+    return pages, orders
+
+
+def build_page_index(old_pages: dict[str, dict]) -> tuple[dict, dict]:
+    pages, orders = scan_inventory(old_pages)
+    root_id = ROOT_ID.replace("-", "")
 
     # The fallback scan can take minutes. Reconcile changes and read their
     # blocks before touching published files, including changes during the scan.
     prepared = {}
     for attempt in range(4):
         try:
-            index = order_page_index(old_pages, pages)
+            index = order_page_index(old_pages, pages, orders)
             if not old_pages:
                 return index, prepared
             changed_during_scan = False
@@ -164,7 +220,12 @@ def build_page_index(old_pages: dict[str, dict]) -> tuple[dict, dict]:
                         or page.get("last_edited_time") != item["last_edited_time"]):
                     pages[page_id] = page
                     changed_during_scan = True
-                prepared[page_id] = (page, page_blocks(page_id))
+                blocks = page_blocks(page_id)
+                current_order = child_page_ids(blocks)
+                if current_order != orders.get(page_id, item["children"]):
+                    orders[page_id] = current_order
+                    changed_during_scan = True
+                prepared[page_id] = (page, blocks)
             if changed_during_scan:
                 continue
             return index, prepared
@@ -175,6 +236,8 @@ def build_page_index(old_pages: dict[str, dict]) -> tuple[dict, dict]:
             print(f"Page {removed_id} was trashed during sync; rebuilding its parent links.", flush=True)
             parent_id = page_parent_id(pages.pop(removed_id))
             prepared.pop(removed_id, None)
+            orders.pop(removed_id, None)
+            orders.pop(parent_id, None)
             if parent_id in pages:
                 parent = api(f"pages/{parent_id}")
                 if trashed(parent):
@@ -191,31 +254,14 @@ def page_changed(previous: dict, item: dict) -> bool:
         for key in ("parent_id", "last_edited_time", "title", "children"))
 
 
-def order_page_index(old_pages: dict, pages: dict) -> dict[str, dict]:
+def child_page_ids(blocks: list[dict]) -> list[str]:
+    return [b["id"].replace("-", "") for b in blocks if b.get("type") == "child_page" and not trashed(b)]
+
+
+def order_page_index(old_pages: dict, pages: dict, orders: dict) -> dict[str, dict]:
     root_id = ROOT_ID.replace("-", "")
     if root_id not in pages:
         raise RuntimeError("Study Record root is missing from the Notion integration's page index; refusing to sync or delete posts.")
-
-    # A newly created daily page can be visible in blocks before search
-    # catches up. Read only new/changed branches, keeping the cached order.
-    daily_queue = [DAILY_ID] if DAILY_ID in pages and page_parent_id(pages[DAILY_ID]) == root_id else []
-    daily_order = {}
-    while daily_queue:
-        parent_id = daily_queue.pop()
-        previous = old_pages.get(parent_id, {})
-        if previous.get("last_edited_time") == pages[parent_id].get("last_edited_time"):
-            daily_queue.extend(i for i in previous.get("children", []) if i in pages and page_parent_id(pages[i]) == parent_id)
-            continue
-        daily_order[parent_id] = [b["id"].replace("-", "") for b in page_blocks(parent_id)
-                                  if b.get("type") == "child_page"]
-        for child_id in daily_order[parent_id]:
-            if child_id not in pages:
-                child = api(f"pages/{child_id}")
-                if trashed(child):
-                    continue
-                pages[child_id] = child
-            if page_parent_id(pages[child_id]) == parent_id:
-                daily_queue.append(child_id)
 
     children_by_parent: dict[str, list[str]] = {}
     for page_id, page in pages.items():
@@ -223,15 +269,32 @@ def order_page_index(old_pages: dict, pages: dict) -> dict[str, dict]:
         if parent_id:
             children_by_parent.setdefault(parent_id, []).append(page_id)
 
-    included = {root_id}
-    changed = True
-    while changed:
-        changed = False
-        for parent_id, child_ids in children_by_parent.items():
-            if parent_id in included:
-                before = len(included)
-                included.update(child_ids)
-                changed |= len(included) != before
+    # New children can appear in blocks before search catches up. Follow
+    # these links only from within the source tree, including former leaves.
+    included = set()
+    queue = [root_id]
+    while queue:
+        parent_id = queue.pop()
+        if parent_id in included:
+            continue
+        included.add(parent_id)
+        previous = old_pages.get(parent_id, {})
+        if (parent_id not in orders and
+                (not previous or previous.get("last_edited_time") != pages[parent_id].get("last_edited_time"))):
+            orders[parent_id] = child_page_ids(page_blocks(parent_id))
+        for child_id in orders.get(parent_id, []):
+            if child_id in pages:
+                continue
+            child = api(f"pages/{child_id}")
+            if trashed(child):
+                # Preserve the parent reference for reconciliation below.
+                pages[child_id] = child
+                raise PageTrashed(child_id)
+            if page_parent_id(child) != parent_id:
+                raise RuntimeError("Notion page moved during traversal. Refusing an inconsistent sync.")
+            pages[child_id] = child
+            children_by_parent.setdefault(parent_id, []).append(child_id)
+        queue.extend(children_by_parent.get(parent_id, []))
 
     # Discover the complete Notion subtree first. Only the published tree
     # promotes 일상, so moving it outside Study Record stops publication.
@@ -248,7 +311,7 @@ def order_page_index(old_pages: dict, pages: dict) -> dict[str, dict]:
         old_parent = old_pages.get(parent_id, {})
         cached = old_parent.get("children", [])
         same_members = set(cached) == set(child_ids)
-        if (parent and old_parent.get("children_order_checked")
+        if (parent_id not in orders and parent and old_parent.get("children_order_checked")
                 and old_parent.get("last_edited_time") == parent.get("last_edited_time")
                 and same_members):
             ordered_children[parent_id] = cached
@@ -256,11 +319,7 @@ def order_page_index(old_pages: dict, pages: dict) -> dict[str, dict]:
 
         # Notion's search endpoint has no ordering guarantee. The child blocks
         # on the parent page are returned in the order shown in Notion.
-        block_order = daily_order[parent_id] if parent_id in daily_order else [
-            block["id"].replace("-", "")
-            for block in page_blocks(parent_id)
-            if block.get("type") == "child_page"
-        ]
+        block_order = orders[parent_id] if parent_id in orders else child_page_ids(page_blocks(parent_id))
         if any(i in old_pages and i not in pages for i in block_order):
             raise RuntimeError("A published child is still linked in Notion but unavailable. Refusing to delete its branch.")
         found = [page_id for page_id in block_order if page_id in child_ids]

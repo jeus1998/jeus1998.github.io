@@ -4,9 +4,11 @@
 
 Notion의 `Study Record`가 원본이고 블로그는 읽기 전용 공개본입니다. Study Record 글은 Notion에서 작성·수정·삭제합니다. 가져온 `_posts/*-notion-*.md` 파일은 동기화 결과물이므로 직접 편집하지 마세요. 다음 동기화에서 Notion 내용으로 덮어씁니다.
 
-GitHub Actions가 매시간 17분(UTC 기준)에 Notion 트리를 확인합니다. 새 페이지, 수정된 페이지, 휴지통으로 이동한 페이지, 상위 페이지 변경과 순서 변경을 반영하고 GitHub Pages 배포를 시작합니다. 즉시 반영이 필요하면 Actions에서 `Sync Notion and coding-test posts`의 **Run workflow**를 수동 실행할 수 있습니다.
+GitHub Actions는 20분 간격으로 실행을 예약합니다. 실제 시작 시각은 GitHub 상황에 따라 달라집니다. 바로 동기화하려면 [Sync Notion and coding-test posts](https://github.com/jeus1998/jeus1998.github.io/actions/workflows/sync-notion.yml)에서 **Run workflow**를 기본값으로 실행하세요. 게시할 변경이 있을 때만 GitHub Pages 배포를 요청합니다.
 
-매번 페이지 ID·상위 페이지·자식 목록·마지막 수정 시각으로 트리를 대조하지만, 본문과 이미지는 추가·수정된 페이지에서만 다시 읽습니다. 페이지 하나를 수정해도 다른 분류의 본문 전체를 다시 내려받지 않습니다. 이동·삭제·순서 변경은 페이지 ID를 기준으로 글 분류와 계층 순서를 다시 계산합니다. 삭제된 글에서 더 이상 참조하지 않는 Notion 이미지도 정리합니다.
+일반 실행은 Notion 검색에서 빠진 페이지를 부모의 하위 페이지 목록과 대조합니다. ID·부모·제목·수정 시각이 일치하면 개별 조회를 생략하고, 변경되거나 사라진 항목은 직접 확인합니다. 새 하위 페이지는 검색에 잡히기 전에도 원본 트리를 따라 가져옵니다. 글 생성과 이미지 처리는 변경된 글 위주로 진행합니다.
+
+한국 시간으로 매일 첫 예약 실행에서는 기존 페이지의 메타데이터를 하나씩 다시 확인합니다. 성공 여부만 Actions 캐시에 기록하므로 실패하거나 캐시가 사라지면 다음 예약 실행에서 재시도합니다. 이 검사는 일반 실행보다 오래 걸립니다. 모든 글의 본문을 다시 생성하려면 수동 실행에서 `notion_force_full_refresh`를 선택하세요. 실행 로그에서 `Notion scan`을 검색하면 목록 대조 건수, 개별 조회 건수와 소요 시간을 볼 수 있습니다.
 
 동기화가 실패하면 GitHub Actions에서 실패한 실행을 열어 원인과 오류 로그를 확인하세요. GitHub의 Actions 실패 알림을 받으면 실행 링크와 실패 단계 또는 로그를 Codex에 전달하면 수정할 수 있습니다. 실행 실패 시 후속 복구 배치도 자동으로 멈추므로 실패 원인을 고친 뒤 해당 실행을 다시 시작해야 합니다.
 
@@ -16,7 +18,7 @@ GitHub Actions가 매시간 17분(UTC 기준)에 Notion 트리를 확인합니�
 
 다음 기존 글 묶음을 가져올 때는 저장소의 Actions → Sync Notion and coding-test posts → Run workflow에서 `notion_page_ids`에 대상 페이지 ID를 여러 개 입력하세요. 쉼표나 줄바꿈으로 구분할 수 있습니다. ID는 Notion 페이지 URL의 마지막 32자리 문자열입니다. 묶음 하나에 여러 주제 분류를 넣어도 각 Notion 부모·자식 관계에 맞게 정리됩니다. 상위 분류는 자동으로 만듭니다.
 
-초기 전체 가져오기가 완료된 뒤에는 기존 글을 수동으로 묶어 가져올 필요가 없습니다. 매시간 실행이 새 글과 변경을 찾아 동기화합니다. 검색에서 Study Record 루트를 찾지 못하거나 가져온 페이지의 절반 이상이 갑자기 사라지면 삭제를 진행하지 않고 실행을 실패시켜 권한 문제로 인한 대량 삭제를 막습니다.
+초기 전체 가져오기가 완료된 뒤에는 기존 글을 수동으로 묶어 가져올 필요가 없습니다. 예약 실행이 새 글과 변경을 찾아 동기화합니다. Study Record 루트를 확인할 수 없거나 페이지 수가 급감하면 동기화를 중단해 권한 문제로 인한 대량 삭제를 막습니다.
 
 상태 파일은 `_data/notion_sync_state.json`에 저장되며, 페이지 ID·수정 시각·부모와 자식 페이지 목록·가져오기 여부를 기록합니다. Notion 페이지는 각자 블로그 글로 관리되고, 페이지 안의 블록 순서는 Notion 순서를 따릅니다. 하위 페이지는 상위 글 본문에 복사하지 않고 별도의 글과 카테고리로 나타납니다.
 
@@ -27,7 +29,7 @@ GitHub Actions가 매시간 17분(UTC 기준)에 Notion 트리를 확인합니�
 3. 통합의 비밀 토큰을 복사합니다. 이 토큰을 채팅이나 공개 저장소에 붙여 넣지 마세요.
 4. Notion의 `Study Record` 페이지에서 **공유 → 초대**를 열고 방금 만든 통합을 초대합니다. 상위 페이지에 연결하면 API가 하위 페이지를 읽을 수 있습니다.
 5. GitHub에서 [`jeus1998/jeus1998.github.io` 저장소 설정](https://github.com/jeus1998/jeus1998.github.io/settings/secrets/actions)을 열고 **New repository secret**을 누릅니다. 이름은 `NOTION_API_KEY`, 값은 3단계에서 복사한 토큰으로 저장합니다.
-6. 저장소의 **Actions → Sync Notion and coding-test posts → Run workflow**를 눌러 최초 가져오기를 시작합니다. 전체 글은 충돌 복구를 위해 여러 개의 작은 배치로 처리될 수 있습니다. 완료되면 이후에는 매시간 자동으로 확인합니다.
+6. 저장소의 **Actions → Sync Notion and coding-test posts → Run workflow**를 눌러 최초 가져오기를 시작합니다. 전체 글은 충돌 복구를 위해 여러 개의 작은 배치로 처리될 수 있습니다. 완료되면 이후에는 예약 실행으로 확인합니다.
 
 `NOTION_ROOT_PAGE_ID`는 workflow에 이미 설정되어 있습니다. 토큰 값은 워크플로 로그에도 출력되지 않습니다.
 

@@ -81,6 +81,19 @@ jobs:
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "Notion import skipped; coding-test import will continue."
           fi
+      # Only a successful scheduled run saves this date marker. A skipped
+      # schedule or failed verification leaves the next run eligible.
+      - name: Set Notion verification day
+        if: github.event_name == 'schedule' && steps.setup.outputs.ready == 'true'
+        id: day
+        run: echo "today=$(TZ=Asia/Seoul date +%F)" >> "$GITHUB_OUTPUT"
+      - name: Check daily Notion verification
+        if: steps.day.outputs.today != ''
+        id: verification
+        uses: actions/cache@v6
+        with:
+          path: ${{ runner.temp }}/notion-verified
+          key: notion-inventory-v1-${{ steps.day.outputs.today }}
       - name: Import Notion pages
         if: github.event_name != 'repository_dispatch' && steps.setup.outputs.ready == 'true'
         env:
@@ -91,7 +104,11 @@ jobs:
           NOTION_REPAIR_COLLISIONS: ${{ inputs.notion_repair_collisions }}
           NOTION_COLLISION_OFFSET: ${{ inputs.notion_collision_offset }}
           NOTION_FORCE_FULL_REFRESH: ${{ inputs.notion_force_full_refresh || 'false' }}
+          NOTION_VERIFY_ALL: ${{ github.event_name == 'schedule' && steps.verification.outputs.cache-hit != 'true' }}
         run: python scripts/notion_sync.py
+      - name: Record daily Notion verification
+        if: steps.day.outputs.today != '' && steps.verification.outputs.cache-hit != 'true'
+        run: touch "$RUNNER_TEMP/notion-verified"
       - name: Import coding-test solutions
         if: github.event_name == 'repository_dispatch'
         run: python scripts/coding_test_sync.py
