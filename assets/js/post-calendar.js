@@ -154,8 +154,9 @@ window.createPostCalendar = (rows, onChange) => {
     search.placeholder = selected ? "이날의 글에서 검색" : "제목, 내용, 카테고리로 검색";
     for (const row of rows) {
       const action = days.get(selected)?.get(row);
-      if (action) row.dataset.activityLabel = action;
-      else delete row.dataset.activityLabel;
+      const dates = row.querySelector(".post-dates");
+      if (action) dates.dataset.activityLabel = action;
+      else delete dates.dataset.activityLabel;
     }
     resetHint();
   }

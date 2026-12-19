@@ -68,7 +68,7 @@
 .calendar-grid.is-month button.has-posts:hover, .calendar-grid.is-month button[aria-pressed="true"] { background: var(--green); color: #fff; }
 .calendar-grid.is-month b { font: 600 11px/1 var(--sans); }
 .clear-day { padding: 6px 12px; white-space: nowrap; font-size: 12px; }
-.post-row[data-activity-label] .post-dates::before {
+.post-dates[data-activity-label]::before {
   content: attr(data-activity-label);
   width: fit-content;
   background: var(--mint);
