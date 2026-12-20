@@ -1,7 +1,25 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-20T16:19:10+09:00",
+  "updated_at": "2026-12-20T16:54:24+09:00",
   "problems": [
+    {
+      "id": "boj-10799",
+      "title": "쇠막대기",
+      "number": "10799",
+      "platform": "백준",
+      "level": "Silver II",
+      "date": "2026-12-20",
+      "submitted_at": "16:52:56",
+      "path": "백준/Silver/10799. 쇠막대기",
+      "readme_path": "백준/Silver/10799. 쇠막대기/README.md",
+      "source_path": "백준/Silver/10799. 쇠막대기/쇠막대기.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tprivate static final String LASER = \"L\";\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tchar[] input = br.readLine().toCharArray();\r\n\t\tStack<String> stack = new Stack<>();\r\n\t\tint answer = 0;\r\n\t\tfor(char c : input) {\r\n\t\t\tif(stack.isEmpty()) {\r\n\t\t\t\tstack.push(Character.toString(c));\r\n\t\t\t}\r\n\t\t\telse if(stack.peek().equals(\"(\") && c == ')') {\r\n\t\t\t\tstack.pop();\r\n\t\t\t\tstack.push(LASER);\r\n\t\t\t}\r\n\t\t\telse if(c == ')') {\r\n\t\t\t\tint laserCnt = 0;\r\n\t\t\t\twhile(!stack.peek().equals(\"(\")) {\r\n\t\t\t\t\tString target = stack.pop();\r\n\t\t\t\t\tif(target.equals(LASER)) laserCnt++;\r\n\t\t\t\t\telse laserCnt += Integer.parseInt(target);\r\n\t\t\t\t}\r\n\t\t\t\tstack.pop();\r\n\t\t\t\tanswer += (laserCnt + 1);\r\n\t\t\t\tstack.push(Integer.toString(laserCnt));\r\n\t\t\t}\r\n\t\t\telse stack.push(Character.toString(c));\r\n\t\t}\r\n\t\tSystem.out.println(answer);\r\n\t}\r\n}\r\n",
+      "readme": "# [Silver II] 쇠막대기 - 10799 \n\n[문제 링크](https://acmicpc.net/problem/10799) \n\n### 성능 요약\n\n메모리: 24216 KB, 시간: 198 ms, 언어: Java 15\n\n### 분류\n\n자료 구조, 스택\n\n### 제출 일자\n\n2026년 12월 20일 16:52:56\n\n### 문제 설명\n\n<p>여러 개의 쇠막대기를 레이저로 절단하려고 한다. 효율적인 작업을 위해서 쇠막대기를 아래에서 위로 겹쳐 놓고, 레이저를 위에서 수직으로 발사하여 쇠막대기들을 자른다. 쇠막대기와 레이저의 배치는 다음 조건을 만족한다.</p>\n\n<ul>\n<li>쇠막대기는 자신보다 긴 쇠막대기 위에만 놓일 수 있다. - 쇠막대기를 다른 쇠막대기 위에 놓는 경우 완전히 포함되도록 놓되, 끝점은 겹치지 않도록 놓는다.</li>\n<li>각 쇠막대기를 자르는 레이저는 적어도 하나 존재한다.</li>\n<li>레이저는 어떤 쇠막대기의 양 끝점과도 겹치지 않는다. </li>\n</ul>\n\n<p>아래 그림은 위 조건을 만족하는 예를 보여준다. 수평으로 그려진 굵은 실선은 쇠막대기이고, 점은 레이저의 위치, 수직으로 그려진 점선 화살표는 레이저의 발사 방향이다.</p>\n\n<p style=\"text-align: center;\"><img alt=\"\" src=\"https://onlinejudgeimages.s3-ap-northeast-1.amazonaws.com/problem/10799/1.png\" style=\"height:142px; width:267px\"></p>\n\n<p>이러한 레이저와 쇠막대기의 배치는 다음과 같이 괄호를 이용하여 왼쪽부터 순서대로 표현할 수 있다.</p>\n\n<ol>\n<li>레이저는 여는 괄호와 닫는 괄호의 인접한 쌍 ‘( ) ’ 으로 표현된다. 또한, 모든 ‘( ) ’는 반드시 레이저를 표현한다.</li>\n<li>쇠막대기의 왼쪽 끝은 여는 괄호 ‘ ( ’ 로, 오른쪽 끝은 닫힌 괄호 ‘) ’ 로 표현된다. </li>\n</ol>\n\n<p>위 예의 괄호 표현은 그림 위에 주어져 있다.</p>\n\n<p>쇠막대기는 레이저에 의해 몇 개의 조각으로 잘려지는데, 위 예에서 가장 위에 있는 두 개의 쇠막대기는 각각 3개와 2개의 조각으로 잘려지고, 이와 같은 방식으로 주어진 쇠막대기들은 총 17개의 조각으로 잘려진다. </p>\n\n<p>쇠막대기와 레이저의 배치를 나타내는 괄호 표현이 주어졌을 때, 잘려진 쇠막대기 조각의 총 개수를 구하는 프로그램을 작성하시오.</p>\n\n### 입력 \n\n <p>한 줄에 쇠막대기와 레이저의 배치를 나타내는 괄호 표현이 공백없이 주어진다. 괄호 문자의 개수는 최대 100,000이다. </p>\n\n### 출력 \n\n <p>잘려진 조각의 총 개수를 나타내는 정수를 한 줄에 출력한다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/10799",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Silver/10799.%E2%80%85%EC%87%A0%EB%A7%89%EB%8C%80%EA%B8%B0",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Silver/10799.%E2%80%85%EC%87%A0%EB%A7%89%EB%8C%80%EA%B8%B0/%EC%87%A0%EB%A7%89%EB%8C%80%EA%B8%B0.java",
+      "post_url": "/coding-test/posts/boj-10799/"
+    },
     {
       "id": "boj-2504",
       "title": "괄호의 값",
