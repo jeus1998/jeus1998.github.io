@@ -1,7 +1,25 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-20T07:09:40+09:00",
+  "updated_at": "2026-12-20T16:19:10+09:00",
   "problems": [
+    {
+      "id": "boj-2504",
+      "title": "괄호의 값",
+      "number": "2504",
+      "platform": "백준",
+      "level": "Gold V",
+      "date": "2026-12-20",
+      "submitted_at": "16:18:33",
+      "path": "백준/Gold/2504. 괄호의 값",
+      "readme_path": "백준/Gold/2504. 괄호의 값/README.md",
+      "source_path": "백준/Gold/2504. 괄호의 값/괄호의 값.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tString data = br.readLine();\r\n\t\tchar [] input = data.toCharArray();\r\n\t\tif(!isValid(input)) {\r\n\t\t\tSystem.out.println(0);\r\n\t\t\treturn;\r\n\t\t}\r\n\t\tStack<String> stack = new Stack<>();\r\n\t\tfor(int i = 0; i < input.length; i++) {\r\n\t\t\tif(stack.isEmpty()) {\r\n\t\t\t\tstack.push(Character.toString(input[i]));\r\n\t\t\t}\r\n\t\t\telse if(stack.peek().equals(\"(\") && input[i] == ')') {\r\n\t\t\t\tstack.pop();\r\n\t\t\t\tstack.push(\"2\");\r\n\t\t\t}\r\n\t\t\telse if(stack.peek().equals(\"[\") && input[i] == ']') {\r\n\t\t\t\tstack.pop();\r\n\t\t\t\tstack.push(\"3\");\r\n\t\t\t}\r\n\t\t\telse if(input[i] == ')') {\r\n\t\t\t\tint temp = 0;\r\n\t\t\t\twhile(!stack.peek().equals(\"(\")) {\r\n\t\t\t\t\ttemp += Integer.parseInt(stack.pop());\r\n\t\t\t\t}\r\n\t\t\t\tstack.pop();\r\n\t\t\t\tstack.push(Integer.toString(temp * 2));\r\n\t\t\t}\r\n\t\t\telse if(input[i] == ']') {\r\n\t\t\t\tint temp = 0;\r\n\t\t\t\twhile(!stack.peek().equals(\"[\")) {\r\n\t\t\t\t\ttemp += Integer.parseInt(stack.pop());\r\n\t\t\t\t}\r\n\t\t\t\tstack.pop();\r\n\t\t\t\tstack.push(Integer.toString(temp * 3));\r\n\t\t\t}\r\n\t\t\telse stack.push(Character.toString(input[i]));\r\n\t\t}\r\n\t\tint answer = 0;\r\n\t\twhile(!stack.isEmpty()) {\r\n\t\t\tanswer += Integer.parseInt(stack.pop());\r\n\t\t}\r\n\t\tSystem.out.println(answer);\r\n\t}\r\n\t// 올바른 괄호인지 체크\r\n\tprivate static boolean isValid(char [] input) {\r\n\t\tStack<Character> stack = new Stack<>();\r\n\t\tfor(int i = 0; i < input.length; i++) {\r\n\t\t\tif(stack.isEmpty()) {\r\n\t\t\t\tstack.push(input[i]);\r\n\t\t\t\tcontinue;\r\n\t\t\t}\r\n\t\t\tif(stack.peek() == '(' && input[i] == ')') {\r\n\t\t\t\tstack.pop();\r\n\t\t\t\tcontinue;\r\n\t\t\t}\r\n\t\t\tif(stack.peek() == '[' && input[i] == ']') {\r\n\t\t\t\tstack.pop();\r\n\t\t\t\tcontinue;\r\n\t\t\t}\r\n\t\t\tstack.push(input[i]);\r\n\t\t}\r\n\t\treturn stack.isEmpty();\r\n\t}\r\n}",
+      "readme": "# [Gold V] 괄호의 값 - 2504 \n\n[문제 링크](https://acmicpc.net/problem/2504) \n\n### 성능 요약\n\n메모리: 15404 KB, 시간: 96 ms, 언어: Java 15\n\n### 분류\n\n자료 구조, 구현, 스택\n\n### 제출 일자\n\n2026년 12월 20일 16:18:33\n\n### 문제 설명\n\n<p>4개의 기호 ‘<code>(</code>’, ‘<code>)</code>’, ‘<code>[</code>’, ‘<code>]</code>’를 이용해서 만들어지는 괄호열 중에서 올바른 괄호열이란 다음과 같이 정의된다.</p>\n\n<ol>\n<li>한 쌍의 괄호로만 이루어진 ‘<code>()</code>’와 ‘<code>[]</code>’는 올바른 괄호열이다. </li>\n<li>만일 <code>X</code>가 올바른 괄호열이면 ‘<code>(X)</code>’이나 ‘<code>[X]</code>’도 모두 올바른 괄호열이 된다. </li>\n<li><code>X</code>와 <code>Y</code> 모두 올바른 괄호열이라면 이들을 결합한 <code>XY</code>도 올바른 괄호열이 된다.</li>\n</ol>\n\n<p>예를 들어 ‘<code>(()[[]])</code>’나 ‘<code>(())[][]</code>’ 는 올바른 괄호열이지만 ‘<code>([)]</code>’ 나 ‘<code>(()()[]</code>’ 은 모두 올바른 괄호열이 아니다. 우리는 어떤 올바른 괄호열 <code>X</code>에 대하여 그 괄호열의 값(괄호값)을 아래와 같이 정의하고 값(<code>X</code>)로 표시한다. </p>\n\n<ol>\n<li>‘<code>()</code>’ 인 괄호열의 값은 2이다.</li>\n<li>‘<code>[]</code>’ 인 괄호열의 값은 3이다.</li>\n<li>‘<code>(X)</code>’ 의 괄호값은 2×값(<code>X</code>) 으로 계산된다.</li>\n<li>‘<code>[X]</code>’ 의 괄호값은 3×값(<code>X</code>) 으로 계산된다.</li>\n<li>올바른 괄호열 <code>X</code>와 <code>Y</code>가 결합된 <code>XY</code>의 괄호값은 값(<code>XY</code>)= 값(<code>X</code>)+값(<code>Y</code>) 로 계산된다.</li>\n</ol>\n\n<p>예를 들어 ‘<code>(()[[]])([])</code>’ 의 괄호값을 구해보자. ‘<code>()[[]]</code>’ 의 괄호값이 2 + 3×3=11 이므로 ‘<code>(()[[]])</code>’의 괄호값은 2×11=22 이다. 그리고 ‘<code>([])</code>’의 값은 2×3=6 이므로 전체 괄호열의 값은 22 + 6 = 28 이다.</p>\n\n<p>여러분이 풀어야 할 문제는 주어진 괄호열을 읽고 그 괄호값을 앞에서 정의한대로 계산하여 출력하는 것이다. </p>\n\n### 입력 \n\n <p>첫째 줄에 괄호열을 나타내는 문자열(스트링)이 주어진다. 단 그 길이는 1 이상, 30 이하이다.</p>\n\n### 출력 \n\n <p>첫째 줄에 그 괄호열의 값을 나타내는 정수를 출력한다. 만일 입력이 올바르지 못한 괄호열이면 반드시 0을 출력해야 한다. </p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/2504",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Gold/2504.%E2%80%85%EA%B4%84%ED%98%B8%EC%9D%98%E2%80%85%EA%B0%92",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Gold/2504.%E2%80%85%EA%B4%84%ED%98%B8%EC%9D%98%E2%80%85%EA%B0%92/%EA%B4%84%ED%98%B8%EC%9D%98%E2%80%85%EA%B0%92.java",
+      "post_url": "/coding-test/posts/boj-2504/"
+    },
     {
       "id": "boj-9012",
       "title": "괄호",
