@@ -166,10 +166,11 @@
         "26b7d6692ca880709ecfce6bef2eadbb",
         "26b7d6692ca88008b6b7d64bdaee4779",
         "26b7d6692ca88075803cd25559a86ec7",
-        "4387d6692ca88073a4d0f24bd78c7ca4"
+        "4387d6692ca88073a4d0f24bd78c7ca4",
+        "43c7d6692ca880c48edccb612d1cd05d"
       ],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-16T01:50:00.000Z",
+      "last_edited_time": "2026-12-20T07:55:00.000Z",
       "notion_order": 6,
       "path": "Study Record / ORM(JPA)",
       "notion_order_path": "000000.000006",
@@ -10096,7 +10097,7 @@
       "parent_id": "2977d6692ca880978c96cdd74dd23d47",
       "children": [],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-19T22:13:00.000Z",
+      "last_edited_time": "2026-12-20T07:24:00.000Z",
       "notion_order": 2,
       "path": "Study Record / Algorithm, DataStructure / 바킹독 복습 / 5강, 8강: 스택, 스택의 활용 ",
       "notion_order_path": "000000.000002.000023.000002",
@@ -12217,28 +12218,13 @@
       "parent_id": "43a7d6692ca88062a364e82d1b17d631",
       "children": [
         "43a7d6692ca8800aa07fcabc1f35f935",
-        "43a7d6692ca8808c9e52dabf6723d1b0",
-        "43a7d6692ca88003a94ecaf48b159a54"
+        "43a7d6692ca8808c9e52dabf6723d1b0"
       ],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-18T14:21:00.000Z",
+      "last_edited_time": "2026-12-20T09:31:00.000Z",
       "notion_order": 2,
       "path": "일상 / 다이어트 및 운동",
       "notion_order_path": "-00001.000002",
-      "imported": true
-    },
-    "43a7d6692ca88003a94ecaf48b159a54": {
-      "title": "2026년 12월 기록",
-      "icon": "",
-      "parent_id": "43a7d6692ca88001bbd2d590190fc266",
-      "children": [
-        "43a7d6692ca880fa9b6ddeeb20f8bb0f"
-      ],
-      "children_order_checked": true,
-      "last_edited_time": "2026-12-18T09:32:00.000Z",
-      "notion_order": 2,
-      "path": "일상 / 다이어트 및 운동 / 2026년 12월 기록",
-      "notion_order_path": "-00001.000002.000002",
       "imported": true
     },
     "43a7d6692ca8800988b5cb4ae6c6d394": {
@@ -12261,7 +12247,7 @@
       "parent_id": "43a7d6692ca88001bbd2d590190fc266",
       "children": [],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-18T09:31:00.000Z",
+      "last_edited_time": "2026-12-20T09:31:00.000Z",
       "notion_order": 0,
       "path": "일상 / 다이어트 및 운동 / 식단 메뉴얼",
       "notion_order_path": "-00001.000002.000000",
@@ -12373,18 +12359,6 @@
       "notion_order_path": "-00001.000001.000001",
       "imported": true
     },
-    "43a7d6692ca880fa9b6ddeeb20f8bb0f": {
-      "title": "Day1 - 2026년 12월 18일 금요일",
-      "icon": "",
-      "parent_id": "43a7d6692ca88003a94ecaf48b159a54",
-      "children": [],
-      "children_order_checked": true,
-      "last_edited_time": "2026-12-18T09:27:00.000Z",
-      "notion_order": 0,
-      "path": "일상 / 다이어트 및 운동 / 2026년 12월 기록 / Day1 - 2026년 12월 18일 금요일",
-      "notion_order_path": "-00001.000002.000002.000000",
-      "imported": true
-    },
     "43b7d6692ca880279bebd965a3920002": {
       "title": "Dune: Part Three(듄: 파트3)",
       "icon": "",
@@ -12433,6 +12407,45 @@
       "notion_order": 1,
       "path": "Study Record / ORM(JPA) / 섹션2 JPA 소개 / SQL 중심적인 개발의 문제점과 패러다임 불일치",
       "notion_order_path": "000000.000006.000007.000001",
+      "imported": true
+    },
+    "43c7d6692ca880ba9a68e0c63319f0db": {
+      "title": "JPA 설정하기",
+      "icon": "",
+      "parent_id": "43c7d6692ca880c48edccb612d1cd05d",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-20T09:21:00.000Z",
+      "notion_order": 1,
+      "path": "Study Record / ORM(JPA) / 섹션3 JPA 시작 / JPA 설정하기",
+      "notion_order_path": "000000.000006.000008.000001",
+      "imported": true
+    },
+    "43c7d6692ca880bf9097daf93607c53b": {
+      "title": "프로젝트 생성 Mac OS 버전",
+      "icon": "",
+      "parent_id": "43c7d6692ca880c48edccb612d1cd05d",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-20T09:19:00.000Z",
+      "notion_order": 0,
+      "path": "Study Record / ORM(JPA) / 섹션3 JPA 시작 / 프로젝트 생성 Mac OS 버전",
+      "notion_order_path": "000000.000006.000008.000000",
+      "imported": true
+    },
+    "43c7d6692ca880c48edccb612d1cd05d": {
+      "title": "섹션3 JPA 시작",
+      "icon": "",
+      "parent_id": "26b7d6692ca88020af60eb3a0272ae6d",
+      "children": [
+        "43c7d6692ca880bf9097daf93607c53b",
+        "43c7d6692ca880ba9a68e0c63319f0db"
+      ],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-20T09:21:00.000Z",
+      "notion_order": 8,
+      "path": "Study Record / ORM(JPA) / 섹션3 JPA 시작",
+      "notion_order_path": "000000.000006.000008",
       "imported": true
     },
     "d19bec251d44498c8c53ac994966d82d": {
