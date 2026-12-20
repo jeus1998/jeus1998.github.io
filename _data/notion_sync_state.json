@@ -12409,13 +12409,25 @@
       "notion_order_path": "000000.000006.000007.000001",
       "imported": true
     },
+    "43c7d6692ca8806d81dced007cbc2e9e": {
+      "title": "애플리케이션 개발1 - 회원 저장",
+      "icon": "",
+      "parent_id": "43c7d6692ca880c48edccb612d1cd05d",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-20T13:31:00.000Z",
+      "notion_order": 2,
+      "path": "Study Record / ORM(JPA) / 섹션3 JPA 시작 / 애플리케이션 개발1 - 회원 저장",
+      "notion_order_path": "000000.000006.000008.000002",
+      "imported": true
+    },
     "43c7d6692ca880ba9a68e0c63319f0db": {
       "title": "JPA 설정하기",
       "icon": "",
       "parent_id": "43c7d6692ca880c48edccb612d1cd05d",
       "children": [],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-20T09:21:00.000Z",
+      "last_edited_time": "2026-12-20T12:59:00.000Z",
       "notion_order": 1,
       "path": "Study Record / ORM(JPA) / 섹션3 JPA 시작 / JPA 설정하기",
       "notion_order_path": "000000.000006.000008.000001",
@@ -12439,10 +12451,11 @@
       "parent_id": "26b7d6692ca88020af60eb3a0272ae6d",
       "children": [
         "43c7d6692ca880bf9097daf93607c53b",
-        "43c7d6692ca880ba9a68e0c63319f0db"
+        "43c7d6692ca880ba9a68e0c63319f0db",
+        "43c7d6692ca8806d81dced007cbc2e9e"
       ],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-20T09:21:00.000Z",
+      "last_edited_time": "2026-12-20T10:00:00.000Z",
       "notion_order": 8,
       "path": "Study Record / ORM(JPA) / 섹션3 JPA 시작",
       "notion_order_path": "000000.000006.000008",
