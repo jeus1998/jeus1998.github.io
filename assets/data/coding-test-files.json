@@ -1,7 +1,25 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-21T14:15:06+09:00",
+  "updated_at": "2026-12-21T14:54:33+09:00",
   "problems": [
+    {
+      "id": "boj-7576",
+      "title": "토마토",
+      "number": "7576",
+      "platform": "백준",
+      "level": "Gold V",
+      "date": "2026-12-21",
+      "submitted_at": "14:54:11",
+      "path": "백준/Gold/7576. 토마토",
+      "readme_path": "백준/Gold/7576. 토마토/README.md",
+      "source_path": "백준/Gold/7576. 토마토/토마토.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tprivate static final int [] arx = {-1,1,0,0};\r\n\tprivate static final int [] ary = {0,0,-1,1};\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tvar st = new StringTokenizer(br.readLine());\r\n\t\tint m = Integer.parseInt(st.nextToken());\r\n\t\tint n = Integer.parseInt(st.nextToken());\r\n\t\tint [][] map = new int[n][m];\r\n\t\tboolean [][] visited = new boolean[n][m];\r\n\t\tArrayList<int[]> startPoints = new ArrayList<>();\r\n\t\tfor(int i = 0; i < n; i++){\r\n\t\t\tst = new StringTokenizer(br.readLine());\r\n\t\t\tfor(int j = 0; j < m; j++){\r\n\t\t\t\tmap[i][j] = Integer.parseInt(st.nextToken());\r\n\t\t\t\tif(map[i][j] == 1) {\r\n\t\t\t\t\tstartPoints.add(new int[] {i, j});\r\n\t\t\t\t\tvisited[i][j] = true;\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\tQueue<int[]> queue = new LinkedList<>(startPoints);\r\n\t\twhile(!queue.isEmpty()){\r\n\t\t\tint [] cur = queue.poll();\r\n\t\t\tint x = cur[0];\r\n\t\t\tint y = cur[1];\r\n\t\t\tfor(int i = 0; i < 4; i++) {\r\n\t\t\t\tint nx = x + arx[i];\r\n\t\t\t\tint ny = y + ary[i];\r\n\t\t\t\tif(0 > nx || 0 > ny || nx >= n || ny >= m) continue;\r\n\t\t\t\tif(map[nx][ny] == -1) continue;\r\n\t\t\t\tif(visited[nx][ny]) continue;\r\n\t\t\t\tmap[nx][ny] =  map[x][y] + 1;\r\n\t\t\t\tvisited[nx][ny] = true;\r\n\t\t\t\tqueue.add(new int[] {nx, ny});\r\n\t\t\t}\r\n\t\t}\r\n\t\t// 토마토가 모두 익을 때까지의 최소 날짜\r\n\t\tint max = 0;\r\n\t\tfor(int i = 0; i < n; i++) {\r\n\t\t\tfor(int j = 0; j < m; j++) {\r\n\t\t\t\tif(map[i][j] == 0) {\r\n\t\t\t\t\tSystem.out.println(-1);\r\n\t\t\t\t\treturn;\r\n\t\t\t\t}\r\n\t\t\t\tmax = Math.max(max, map[i][j]);\r\n\t\t\t}\r\n\t\t}\r\n\t\tSystem.out.println(max - 1);\r\n\t}\r\n}\r\n",
+      "readme": "# [Gold V] 토마토 - 7576 \n\n[문제 링크](https://acmicpc.net/problem/7576) \n\n### 성능 요약\n\n메모리: 129812 KB, 시간: 605 ms, 언어: Java 15\n\n### 분류\n\n너비 우선 탐색, 그래프, 그래프 탐색, 격자 그래프, 최단 경로\n\n### 제출 일자\n\n2026년 12월 21일 14:54:11\n\n### 문제 설명\n\n<p>철수의 토마토 농장에서는 토마토를 보관하는 큰 창고를 가지고 있다. 토마토는 아래의 그림과 같이 격자 모양 상자의 칸에 하나씩 넣어서 창고에 보관한다. </p>\n\n<p style=\"text-align: center;\"><img alt=\"\" src=\"https://u.acmicpc.net/de29c64f-dee7-4fe0-afa9-afd6fc4aad3a/Screen%20Shot%202021-06-22%20at%202.41.22%20PM.png\" style=\"width: 215px; height: 194px;\"></p>\n\n<p>창고에 보관되는 토마토들 중에는 잘 익은 것도 있지만, 아직 익지 않은 토마토들도 있을 수 있다. 보관 후 하루가 지나면, 익은 토마토들의 인접한 곳에 있는 익지 않은 토마토들은 익은 토마토의 영향을 받아 익게 된다. 하나의 토마토의 인접한 곳은 왼쪽, 오른쪽, 앞, 뒤 네 방향에 있는 토마토를 의미한다. 대각선 방향에 있는 토마토들에게는 영향을 주지 못하며, 토마토가 혼자 저절로 익는 경우는 없다고 가정한다. 철수는 창고에 보관된 토마토들이 며칠이 지나면 다 익게 되는지, 그 최소 일수를 알고 싶어 한다.</p>\n\n<p>토마토를 창고에 보관하는 격자모양의 상자들의 크기와 익은 토마토들과 익지 않은 토마토들의 정보가 주어졌을 때, 며칠이 지나면 토마토들이 모두 익는지, 그 최소 일수를 구하는 프로그램을 작성하라. 단, 상자의 일부 칸에는 토마토가 들어있지 않을 수도 있다.</p>\n\n### 입력 \n\n <p>첫 줄에는 상자의 크기를 나타내는 두 정수 M,N이 주어진다. M은 상자의 가로 칸의 수, N은 상자의 세로 칸의 수를 나타낸다. 단, 2 ≤ M,N ≤ 1,000 이다. 둘째 줄부터는 하나의 상자에 저장된 토마토들의 정보가 주어진다. 즉, 둘째 줄부터 N개의 줄에는 상자에 담긴 토마토의 정보가 주어진다. 하나의 줄에는 상자 가로줄에 들어있는 토마토의 상태가 M개의 정수로 주어진다. 정수 1은 익은 토마토, 정수 0은 익지 않은 토마토, 정수 -1은 토마토가 들어있지 않은 칸을 나타낸다.</p>\n\n<p>토마토가 하나 이상 있는 경우만 입력으로 주어진다.</p>\n\n### 출력 \n\n <p>여러분은 토마토가 모두 익을 때까지의 최소 날짜를 출력해야 한다. 만약, 저장될 때부터 모든 토마토가 익어있는 상태이면 0을 출력해야 하고, 토마토가 모두 익지는 못하는 상황이면 -1을 출력해야 한다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/7576",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Gold/7576.%E2%80%85%ED%86%A0%EB%A7%88%ED%86%A0",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Gold/7576.%E2%80%85%ED%86%A0%EB%A7%88%ED%86%A0/%ED%86%A0%EB%A7%88%ED%86%A0.java",
+      "post_url": "/coding-test/posts/boj-7576/"
+    },
     {
       "id": "boj-2178",
       "title": "미로 탐색",
