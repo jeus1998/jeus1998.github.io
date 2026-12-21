@@ -1,7 +1,25 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-21T12:20:04+09:00",
+  "updated_at": "2026-12-21T14:15:06+09:00",
   "problems": [
+    {
+      "id": "boj-2178",
+      "title": "미로 탐색",
+      "number": "2178",
+      "platform": "백준",
+      "level": "Silver I",
+      "date": "2026-12-21",
+      "submitted_at": "14:14:47",
+      "path": "백준/Silver/2178. 미로 탐색",
+      "readme_path": "백준/Silver/2178. 미로 탐색/README.md",
+      "source_path": "백준/Silver/2178. 미로 탐색/미로 탐색.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tprivate static final int [] arx = {-1,1,0,0};\r\n\tprivate static final int [] ary = {0,0,-1,1};\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tvar st = new StringTokenizer(br.readLine());\r\n\t\tint n = Integer.parseInt(st.nextToken());\r\n\t\tint m = Integer.parseInt(st.nextToken());\r\n\t\tboolean[][] visited = new boolean[n][m];\r\n\t\tint [][] map = new int[n][m];\r\n\t\tfor(int i = 0; i < n; i++) {\r\n\t\t\tchar[] line = br.readLine().toCharArray();\r\n\t\t\tfor(int j = 0; j < m; j++) {\r\n\t\t\t\tmap[i][j] = Integer.parseInt(Character.toString(line[j]));\r\n\t\t\t}\r\n\t\t}\r\n\t\tQueue<int[]> queue = new LinkedList<>();\r\n\t\tqueue.add(new int[] {0, 0});\r\n\t\tvisited[0][0] = true;\r\n\t\twhile(!queue.isEmpty()) {\r\n\t\t\tint [] cur = queue.poll();\r\n\t\t\tint x = cur[0];\r\n\t\t\tint y = cur[1];\r\n\t\t\tfor(int i = 0; i < 4; i++) {\r\n\t\t\t\tint nx = x + arx[i];\r\n\t\t\t\tint ny = y + ary[i];\r\n\t\t\t\tif(0 > nx || 0 > ny || n <= nx || m <= ny) continue;\r\n\t\t\t\tif(visited[nx][ny] || map[nx][ny] == 0) continue;\r\n\t\t\t\tvisited[nx][ny] = true;\r\n\t\t\t\tmap[nx][ny] = map[x][y] + 1;\r\n\t\t\t\tqueue.add(new int[] {nx, ny});\r\n\t\t\t}\r\n\t\t}\r\n\t\tSystem.out.println(map[n - 1][m - 1]);\r\n\t}\r\n}\r\n",
+      "readme": "# [Silver I] 미로 탐색 - 2178 \n\n[문제 링크](https://acmicpc.net/problem/2178) \n\n### 성능 요약\n\n메모리: 15544 KB, 시간: 119 ms, 언어: Java 15\n\n### 분류\n\n너비 우선 탐색, 그래프, 그래프 탐색, 격자 그래프\n\n### 제출 일자\n\n2026년 12월 21일 14:14:47\n\n### 문제 설명\n\n<p>N×M크기의 배열로 표현되는 미로가 있다.</p>\n\n<table class=\"table table-bordered\" style=\"width:18%\">\n<tbody>\n<tr>\n<td style=\"width:3%\">1</td>\n<td style=\"width:3%\">0</td>\n<td style=\"width:3%\">1</td>\n<td style=\"width:3%\">1</td>\n<td style=\"width:3%\">1</td>\n<td style=\"width:3%\">1</td>\n</tr>\n<tr>\n<td>1</td>\n<td>0</td>\n<td>1</td>\n<td>0</td>\n<td>1</td>\n<td>0</td>\n</tr>\n<tr>\n<td>1</td>\n<td>0</td>\n<td>1</td>\n<td>0</td>\n<td>1</td>\n<td>1</td>\n</tr>\n<tr>\n<td>1</td>\n<td>1</td>\n<td>1</td>\n<td>0</td>\n<td>1</td>\n<td>1</td>\n</tr>\n</tbody>\n</table>\n\n<p>미로에서 1은 이동할 수 있는 칸을 나타내고, 0은 이동할 수 없는 칸을 나타낸다. 이러한 미로가 주어졌을 때, (1, 1)에서 출발하여 (N, M)의 위치로 이동할 때 지나야 하는 최소의 칸 수를 구하는 프로그램을 작성하시오. 한 칸에서 다른 칸으로 이동할 때, 서로 인접한 칸으로만 이동할 수 있다.</p>\n\n<p>위의 예에서는 15칸을 지나야 (N, M)의 위치로 이동할 수 있다. 칸을 셀 때에는 시작 위치와 도착 위치도 포함한다.</p>\n\n### 입력 \n\n <p>첫째 줄에 두 정수 N, M(2 ≤ N, M ≤ 100)이 주어진다. 다음 N개의 줄에는 M개의 정수로 미로가 주어진다. 각각의 수들은 <strong>붙어서</strong> 입력으로 주어진다.</p>\n\n### 출력 \n\n <p>첫째 줄에 지나야 하는 최소의 칸 수를 출력한다. 항상 도착위치로 이동할 수 있는 경우만 입력으로 주어진다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/2178",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Silver/2178.%E2%80%85%EB%AF%B8%EB%A1%9C%E2%80%85%ED%83%90%EC%83%89",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Silver/2178.%E2%80%85%EB%AF%B8%EB%A1%9C%E2%80%85%ED%83%90%EC%83%89/%EB%AF%B8%EB%A1%9C%E2%80%85%ED%83%90%EC%83%89.java",
+      "post_url": "/coding-test/posts/boj-2178/"
+    },
     {
       "id": "boj-1926",
       "title": "그림",
