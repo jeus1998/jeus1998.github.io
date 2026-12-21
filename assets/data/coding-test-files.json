@@ -1,7 +1,25 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-21T14:54:33+09:00",
+  "updated_at": "2026-12-21T15:28:53+09:00",
   "problems": [
+    {
+      "id": "boj-7562",
+      "title": "나이트의 이동",
+      "number": "7562",
+      "platform": "백준",
+      "level": "Silver I",
+      "date": "2026-12-21",
+      "submitted_at": "15:28:02",
+      "path": "백준/Silver/7562. 나이트의 이동",
+      "readme_path": "백준/Silver/7562. 나이트의 이동/README.md",
+      "source_path": "백준/Silver/7562. 나이트의 이동/나이트의 이동.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tprivate static final int [] arx = {-1,-2,-2,-1,1,2,2,1};\r\n\tprivate static final int [] ary = {-2,-1,1,2,-2,-1,1,2};\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new  BufferedReader(new InputStreamReader(System.in));\r\n\t\tint t = Integer.parseInt(br.readLine()); // 테스트케이스 개수\r\n\t\tStringBuilder sb = new StringBuilder();\r\n\t\tfor(int i = 0; i < t; i++) {\r\n\t\t\tint n = Integer.parseInt(br.readLine()); // 체스판의 크기\r\n\t\t\tint [][] map = new int [n][n];\r\n\t\t\tvar st = new StringTokenizer(br.readLine());\r\n\t\t\tint sx = Integer.parseInt(st.nextToken()); // 시작 좌표\r\n\t\t\tint sy = Integer.parseInt(st.nextToken());\r\n\t\t\tst = new StringTokenizer(br.readLine());\r\n\t\t\tint ex = Integer.parseInt(st.nextToken()); // 도착 좌표\r\n\t\t\tint ey = Integer.parseInt(st.nextToken());\r\n\t\t\tQueue<int[]> queue = new LinkedList<>();\r\n\t\t\tqueue.add(new int[] {sx, sy});\r\n\t\t\twhile(!queue.isEmpty()) {\r\n\t\t\t\tint [] cur = queue.poll();\r\n\t\t\t\tint x = cur[0];\r\n\t\t\t\tint y = cur[1];\r\n\t\t\t\tfor(int j = 0; j < 8; j++) {\r\n\t\t\t\t\tint nx = x + arx[j];\r\n\t\t\t\t\tint ny = y + ary[j];\r\n\t\t\t\t\tif(0 > nx || 0 > ny || n <= nx || n <= ny) continue;\r\n\t\t\t\t\tif(nx == sx && ny == sy) continue;\r\n\t\t\t\t\tif(map[nx][ny] != 0) continue;\r\n\t\t\t\t\tmap[nx][ny] = map[x][y] + 1;\r\n\t\t\t\t\tqueue.add(new int[] {nx, ny});\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\tsb.append(map[ex][ey]).append(\"\\n\");\r\n\t\t}\r\n\t\tSystem.out.println(sb);\r\n\t}\r\n}\r\n",
+      "readme": "# [Silver I] 나이트의 이동 - 7562 \n\n[문제 링크](https://acmicpc.net/problem/7562) \n\n### 성능 요약\n\n메모리: 116500 KB, 시간: 322 ms, 언어: Java 15\n\n### 분류\n\n너비 우선 탐색, 그래프, 그래프 탐색, 격자 그래프, 최단 경로\n\n### 제출 일자\n\n2026년 12월 21일 15:28:02\n\n### 문제 설명\n\n<p>체스판 위에 한 나이트가 놓여져 있다. 나이트가 한 번에 이동할 수 있는 칸은 아래 그림에 나와있다. 나이트가 이동하려고 하는 칸이 주어진다. 나이트는 몇 번 움직이면 이 칸으로 이동할 수 있을까?</p>\n\n<p><img alt=\"\" src=\"https://acmicpc.net/upload/images/knight.png\" style=\"height:172px; width:175px\"></p>\n\n### 입력 \n\n <p>입력의 첫째 줄에는 테스트 케이스의 개수가 주어진다.</p>\n\n<p>각 테스트 케이스는 세 줄로 이루어져 있다. 첫째 줄에는 체스판의 한 변의 길이 l(4 ≤&nbsp;l ≤ 300)이 주어진다. 체스판의 크기는 l × l이다. 체스판의 각 칸은 두 수의 쌍 {0, ..., l-1} × {0, ..., l-1}로 나타낼 수 있다. 둘째 줄과 셋째 줄에는 나이트가 현재 있는 칸, 나이트가 이동하려고 하는 칸이 주어진다.</p>\n\n### 출력 \n\n <p>각 테스트 케이스마다 나이트가 최소 몇 번만에 이동할 수 있는지 출력한다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/7562",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Silver/7562.%E2%80%85%EB%82%98%EC%9D%B4%ED%8A%B8%EC%9D%98%E2%80%85%EC%9D%B4%EB%8F%99",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Silver/7562.%E2%80%85%EB%82%98%EC%9D%B4%ED%8A%B8%EC%9D%98%E2%80%85%EC%9D%B4%EB%8F%99/%EB%82%98%EC%9D%B4%ED%8A%B8%EC%9D%98%E2%80%85%EC%9D%B4%EB%8F%99.java",
+      "post_url": "/coding-test/posts/boj-7562/"
+    },
     {
       "id": "boj-7576",
       "title": "토마토",
