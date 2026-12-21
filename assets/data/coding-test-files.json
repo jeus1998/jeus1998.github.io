@@ -1,7 +1,25 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-20T16:54:24+09:00",
+  "updated_at": "2026-12-21T12:20:04+09:00",
   "problems": [
+    {
+      "id": "boj-1926",
+      "title": "그림",
+      "number": "1926",
+      "platform": "백준",
+      "level": "Silver I",
+      "date": "2026-12-21",
+      "submitted_at": "12:19:53",
+      "path": "백준/Silver/1926. 그림",
+      "readme_path": "백준/Silver/1926. 그림/README.md",
+      "source_path": "백준/Silver/1926. 그림/그림.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tprivate static int [] arx = {-1,1,0,0};\r\n\tprivate static int [] ary = {0,0,-1,1};\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tvar st = new StringTokenizer(br.readLine());\r\n\t\tint n = Integer.parseInt(st.nextToken());\r\n\t\tint m = Integer.parseInt(st.nextToken());\r\n\t\tint [][] map = new int [n][m];\r\n\t\tfor(int i=0; i<n; i++){\r\n\t\t\tst = new StringTokenizer(br.readLine());\r\n\t\t\tfor(int j=0; j<m; j++){\r\n\t\t\t\tmap[i][j] =Integer.parseInt(st.nextToken());\r\n\t\t\t}\r\n\t\t}\r\n\t\tint count = 0; // 그림의 개수\r\n\t\tint max = 0;   // 가장 넓은 그림의 넓이\r\n\t\tQueue<int[]> queue = new LinkedList<>();\r\n\t\tfor(int i=0; i<n; i++) {\r\n\t\t\tfor(int j=0; j<m; j++) {\r\n\t\t\t\tif(map[i][j] != 1) continue; // 방문한곳, 그림이 아닌 부위 continue\r\n\t\t\t\tcount++;\r\n\t\t\t\tint tempSize = 1;\r\n\t\t\t\tmap[i][j] = -1;\r\n\t\t\t\tqueue.add(new int[] {i , j});\r\n\t\t\t\twhile(!queue.isEmpty()){\r\n\t\t\t\t\tint [] cur = queue.poll();\r\n\t\t\t\t\tint x = cur[0];\r\n\t\t\t\t\tint y = cur[1];\r\n\t\t\t\t\tfor(int k=0; k<4; k++){\r\n\t\t\t\t\t\tint nx = x + arx[k];\r\n\t\t\t\t\t\tint ny = y + ary[k];\r\n\t\t\t\t\t\tif(0 <= nx && 0 <= ny && nx < n && ny < m && map[nx][ny] == 1) {\r\n\t\t\t\t\t\t\tmap[nx][ny] = -1;\r\n\t\t\t\t\t\t\ttempSize++;\r\n\t\t\t\t\t\t\tqueue.add(new int[] {nx, ny});\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\tmax = Math.max(max, tempSize);\r\n\t\t\t}\r\n\t\t}\r\n\t\tSystem.out.println(count);\r\n\t\tSystem.out.println(max);\r\n\t}\r\n}",
+      "readme": "# [Silver I] 그림 - 1926 \n\n[문제 링크](https://acmicpc.net/problem/1926) \n\n### 성능 요약\n\n메모리: 47496 KB, 시간: 429 ms, 언어: Java 15\n\n### 분류\n\n너비 우선 탐색, 깊이 우선 탐색, 플러드 필, 그래프, 그래프 탐색, 격자 그래프\n\n### 제출 일자\n\n2026년 12월 21일 12:19:53\n\n### 문제 설명\n\n<p>어떤 큰 도화지에 그림이 그려져 있을 때, 그 그림의 개수와, 그 그림 중 넓이가 가장 넓은 것의 넓이를 출력하여라. 단, 그림이라는 것은 1로 연결된 것을 한 그림이라고 정의하자. 가로나 세로로 연결된 것은 연결이 된 것이고 대각선으로 연결이 된 것은 떨어진 그림이다. 그림의 넓이란 그림에 포함된 1의 개수이다.</p>\n\n### 입력 \n\n <p>첫째 줄에 도화지의 세로 크기 n(1 ≤ n ≤ 500)과 가로 크기 m(1 ≤ m ≤ 500)이 차례로 주어진다. 두 번째 줄부터 n+1 줄 까지 그림의 정보가 주어진다. (단 그림의 정보는 0과 1이 공백을 두고 주어지며, 0은 색칠이 안된 부분, 1은 색칠이 된 부분을 의미한다)</p>\n\n### 출력 \n\n <p>첫째 줄에는 그림의 개수, 둘째 줄에는 그 중 가장 넓은 그림의 넓이를 출력하여라. 단, 그림이 하나도 없는 경우에는 가장 넓은 그림의 넓이는 0이다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/1926",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Silver/1926.%E2%80%85%EA%B7%B8%EB%A6%BC",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Silver/1926.%E2%80%85%EA%B7%B8%EB%A6%BC/%EA%B7%B8%EB%A6%BC.java",
+      "post_url": "/coding-test/posts/boj-1926/"
+    },
     {
       "id": "boj-10799",
       "title": "쇠막대기",
