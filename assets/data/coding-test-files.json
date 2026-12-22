@@ -1,7 +1,25 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-22T12:28:41+09:00",
+  "updated_at": "2026-12-22T14:02:15+09:00",
   "problems": [
+    {
+      "id": "boj-6593",
+      "title": "상범 빌딩",
+      "number": "6593",
+      "platform": "백준",
+      "level": "Gold V",
+      "date": "2026-12-22",
+      "submitted_at": "14:01:30",
+      "path": "백준/Gold/6593. 상범 빌딩",
+      "readme_path": "백준/Gold/6593. 상범 빌딩/README.md",
+      "source_path": "백준/Gold/6593. 상범 빌딩/상범 빌딩.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tprivate final static int [] arx = {0,0,-1,1,0,0};\r\n\tprivate final static int [] ary = {-1,1,0,0,0,0};\r\n\tprivate final static int [] arz = {0,0,0,0,-1,1};\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tvar sb = new StringBuilder();\r\n\t\twhile(true) {\r\n\t\t\tvar st = new StringTokenizer(br.readLine());\r\n\t\t\tint l = Integer.parseInt(st.nextToken()); // z\r\n\t\t\tint r = Integer.parseInt(st.nextToken()); // x\r\n\t\t\tint c = Integer.parseInt(st.nextToken()); // y\r\n\t\t\tif(l == 0 && r == 0 && c == 0) break;\r\n\t\t\tint[][][] map = new int[l][r][c];\r\n\t\t\tint sz = 0, sx = 0, sy = 0;\r\n\t\t\tint ez = 0, ex = 0, ey = 0;\r\n\t\t\tfor(int i = 0; i < l; i++) {\r\n\t\t\t\tfor(int j = 0; j < r; j++) {\r\n\t\t\t\t\tchar[] input = br.readLine().toCharArray();\r\n\t\t\t\t\tfor(int k = 0; k < c; k++) {\r\n\t\t\t\t\t\tif(input[k] == 'S') {\r\n\t\t\t\t\t\t\tsz = i; sx = j; sy = k;\r\n\t\t\t\t\t\t\tcontinue;\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t\tif(input[k] == 'E') {\r\n\t\t\t\t\t\t\tez = i; ex = j; ey = k;\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t\tif(input[k] == '#') {\r\n\t\t\t\t\t\t\tmap[i][j][k] = -1;\r\n\t\t\t\t\t\t\tcontinue;\r\n\t\t\t\t\t\t}\r\n\t\t\t\t\t\tmap[i][j][k] = Integer.MAX_VALUE / 2;\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\tbr.readLine();\r\n\t\t\t}\r\n\t\t\tQueue<int[]> queue = new LinkedList<>();\r\n\t\t\tqueue.add(new int[]{sz, sx, sy});\r\n\t\t\tmap[sz][sx][sy] = 0;\r\n\t\t\twhile(!queue.isEmpty()) {\r\n\t\t\t\tint [] cur = queue.poll();\r\n\t\t\t\tfor(int i = 0; i < 6; i++) {\r\n\t\t\t\t\tint nz = cur[0] + arx[i];\r\n\t\t\t\t\tint nx = cur[1] + ary[i];\r\n\t\t\t\t\tint ny = cur[2] + arz[i];\r\n\t\t\t\t\tif(nx < 0 || ny < 0 || nz < 0 || nz >= l || nx >= r || ny >= c) continue;\r\n\t\t\t\t\tif(map[nz][nx][ny] == -1) continue;\r\n\t\t\t\t\tif(map[nz][nx][ny] <= map[cur[0]][cur[1]][cur[2]] + 1) continue;\r\n\t\t\t\t\tmap[nz][nx][ny] = map[cur[0]][cur[1]][cur[2]] + 1;\r\n\t\t\t\t\tqueue.add(new int[]{nz, nx, ny});\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\tif(map[ez][ex][ey] == Integer.MAX_VALUE / 2) sb.append(\"Trapped!\");\r\n\t\t\telse sb.append(\"Escaped in \").append(map[ez][ex][ey]).append(\" minute(s).\");\r\n\t\t\tsb.append(\"\\n\");\r\n\t\t}\r\n\t\tSystem.out.println(sb);\r\n\t}\r\n}\r\n",
+      "readme": "# [Gold V] 상범 빌딩 - 6593 \n\n[문제 링크](https://acmicpc.net/problem/6593) \n\n### 성능 요약\n\n메모리: 17808 KB, 시간: 133 ms, 언어: Java 15\n\n### 분류\n\n너비 우선 탐색, 그래프, 그래프 탐색, 격자 그래프\n\n### 제출 일자\n\n2026년 12월 22일 14:01:30\n\n### 문제 설명\n\n<p>당신은 상범 빌딩에 갇히고 말았다. 여기서 탈출하는 가장 빠른 길은 무엇일까? 상범 빌딩은 각 변의 길이가 1인 정육면체(단위 정육면체)로 이루어져있다. 각 정육면체는 금으로 이루어져 있어 지나갈 수 없거나, 비어있어서 지나갈 수 있게 되어있다. 당신은 각 칸에서 인접한 6개의 칸(동,서,남,북,상,하)으로 1분의 시간을 들여 이동할 수 있다. 즉, 대각선으로 이동하는 것은 불가능하다. 그리고 상범 빌딩의 바깥면도 모두 금으로 막혀있어 출구를 통해서만 탈출할 수 있다.</p>\n\n<p>당신은 상범 빌딩을 탈출할 수 있을까? 만약 그렇다면 얼마나 걸릴까?</p>\n\n### 입력 \n\n <p>입력은 여러 개의 테스트 케이스로 이루어지며, 각 테스트 케이스는 세 개의 정수 L, R, C로 시작한다.&nbsp;L(1 ≤ L ≤ 30)은 상범 빌딩의 층 수이다.&nbsp;R(1 ≤ R ≤ 30)과 C(1 ≤ C ≤ 30)는 상범 빌딩의 한 층의 행과 열의 개수를 나타낸다.</p>\n\n<p>그 다음 각 줄이 C개의 문자로 이루어진 R개의 행이 L번 주어진다. 각 문자는 상범 빌딩의 한 칸을 나타낸다. 금으로 막혀있어 지나갈 수 없는 칸은 '#'으로 표현되고, 비어있는 칸은 '.'으로 표현된다. 당신의 시작 지점은 'S'로 표현되고, 탈출할 수 있는 출구는 'E'로 표현된다. 각 층 사이에는 빈 줄이 있으며, 입력의 끝은 L, R, C가 모두 0으로 표현된다. 시작 지점과 출구는 항상 하나만 있다.</p>\n\n### 출력 \n\n <p>각 빌딩에 대해 한 줄씩 답을 출력한다. 만약 당신이 탈출할 수 있다면 다음과 같이 출력한다.</p>\n\n<blockquote>Escaped in x minute(s).</blockquote>\n\n<p>여기서 x는 상범 빌딩을 탈출하는 데에 필요한 최단 시간이다.</p>\n\n<p>만일 탈출이 불가능하다면, 다음과 같이 출력한다.</p>\n\n<blockquote>Trapped!</blockquote>\n\n",
+      "problem_url": "https://acmicpc.net/problem/6593",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Gold/6593.%E2%80%85%EC%83%81%EB%B2%94%E2%80%85%EB%B9%8C%EB%94%A9",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Gold/6593.%E2%80%85%EC%83%81%EB%B2%94%E2%80%85%EB%B9%8C%EB%94%A9/%EC%83%81%EB%B2%94%E2%80%85%EB%B9%8C%EB%94%A9.java",
+      "post_url": "/coding-test/posts/boj-6593/"
+    },
     {
       "id": "boj-2667",
       "title": "단지번호붙이기",
