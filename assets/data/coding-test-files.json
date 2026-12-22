@@ -1,7 +1,25 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-22T19:17:27+09:00",
+  "updated_at": "2026-12-22T21:58:45+09:00",
   "problems": [
+    {
+      "id": "boj-7569",
+      "title": "토마토",
+      "number": "7569",
+      "platform": "백준",
+      "level": "Gold V",
+      "date": "2026-12-22",
+      "submitted_at": "21:58:23",
+      "path": "백준/Gold/7569. 토마토",
+      "readme_path": "백준/Gold/7569. 토마토/README.md",
+      "source_path": "백준/Gold/7569. 토마토/토마토.java",
+      "source": "/**\r\n * 토마토 [골드5]\r\n * 3차원 배열 선언 시 int[][][] map = new int[z][x][y];\r\n * 1차원 열\r\n * 2차원 행, 열\r\n * 3차원 높이, 행, 열 \r\n */\r\nimport java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tprivate static final int[] arx = {-1,1,0,0,0,0};\r\n\tprivate static final int[] ary = {0,0,-1,1,0,0};\r\n\tprivate static final int[] arz = {0,0,0,0,-1,1};\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tvar st = new StringTokenizer(br.readLine());\r\n\t\tint m = Integer.parseInt(st.nextToken()); // y\r\n\t\tint n = Integer.parseInt(st.nextToken()); // x\r\n\t\tint l = Integer.parseInt(st.nextToken()); // z\r\n\t\tint[][][] map = new int[l][n][m];\r\n\t\tboolean[][][] visited = new boolean[l][n][m];\r\n\t\tQueue<int[]> queue = new LinkedList<>();\r\n\t\tint[][][] start = new int[l][n][m];\r\n\t\tfor(int i = 0; i < l; i++){\r\n\t\t\tfor(int j = 0; j < n; j++){\r\n\t\t\t\tst = new StringTokenizer(br.readLine());\r\n\t\t\t\tfor(int k = 0; k < m; k++){\r\n\t\t\t\t\tmap[i][j][k] = Integer.parseInt(st.nextToken());\r\n\t\t\t\t\tif(map[i][j][k] == 1) {\r\n\t\t\t\t\t\tqueue.add(new int [] {i, j, k});\r\n\t\t\t\t\t\tmap[i][j][k] = 0;\r\n\t\t\t\t\t\tvisited[i][j][k] = true;\r\n\t\t\t\t\t\tstart[i][j][k] = 1;\r\n\t\t\t\t\t}\r\n\t\t\t\t\telse if(map[i][j][k] == -1) visited[i][j][k] = true;\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\twhile(!queue.isEmpty()){\r\n\t\t\tint[] cur = queue.poll();\r\n\t\t\tfor(int i = 0; i < 6; i++) {\r\n\t\t\t\tint nz = cur[0] + arx[i];\r\n\t\t\t\tint nx = cur[1] + ary[i];\r\n\t\t\t\tint ny = cur[2] + arz[i];\r\n\t\t\t\tif(0 > nx || 0 > ny || 0 > nz) continue;\r\n\t\t\t\tif(n <= nx || m <= ny || l <= nz) continue;\r\n\t\t\t\tif(visited[nz][nx][ny]) continue;\r\n\t\t\t\tvisited[nz][nx][ny] = true;\r\n\t\t\t\tmap[nz][nx][ny] = map[cur[0]][cur[1]][cur[2]] + 1;\r\n\t\t\t\tqueue.add(new int [] {nz, nx, ny});\r\n\t\t\t}\r\n\t\t}\r\n\t\tint answer = 0;\r\n\t\tfor(int i = 0; i < l; i++) {\r\n\t\t\tfor(int j = 0; j < n; j++) {\r\n\t\t\t\tfor(int k = 0; k < m; k++) {\r\n\t\t\t\t\tif(map[i][j][k] == -1) continue; // 벽\r\n\t\t\t\t\tif(map[i][j][k] == 0 && start[i][j][k] == 0) {\r\n\t\t\t\t\t\tSystem.out.println(-1);\r\n\t\t\t\t\t\treturn;\r\n\t\t\t\t\t}\r\n\t\t\t\t\tanswer = Math.max(answer, map[i][j][k]);\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\tSystem.out.println(answer);\r\n\t}\r\n}",
+      "readme": "# [Gold V] 토마토 - 7569 \n\n[문제 링크](https://acmicpc.net/problem/7569) \n\n### 성능 요약\n\n메모리: 142188 KB, 시간: 608 ms, 언어: Java 15\n\n### 분류\n\n너비 우선 탐색, 그래프, 그래프 탐색, 격자 그래프, 최단 경로\n\n### 제출 일자\n\n2026년 12월 22일 21:58:23\n\n### 문제 설명\n\n<p>철수의 토마토 농장에서는 토마토를 보관하는 큰 창고를 가지고 있다. 토마토는 아래의 그림과 같이 격자모양 상자의 칸에 하나씩 넣은 다음, 상자들을 수직으로 쌓아 올려서 창고에 보관한다.</p>\n\n<p style=\"text-align: center;\"><img alt=\"\" src=\"https://u.acmicpc.net/c3f3343d-c291-40a9-9fe3-59f792a8cae9/Screen%20Shot%202021-06-22%20at%202.49.11%20PM.png\" style=\"width: 201px; height: 252px;\"></p>\n\n<p>창고에 보관되는 토마토들 중에는 잘 익은 것도 있지만, 아직 익지 않은 토마토들도 있을 수 있다. 보관 후 하루가 지나면, 익은 토마토들의 인접한 곳에 있는 익지 않은 토마토들은 익은 토마토의 영향을 받아 익게 된다. 하나의 토마토에 인접한 곳은 위, 아래, 왼쪽, 오른쪽, 앞, 뒤 여섯 방향에 있는 토마토를 의미한다. 대각선 방향에 있는 토마토들에게는 영향을 주지 못하며, 토마토가 혼자 저절로 익는 경우는 없다고 가정한다. 철수는 창고에 보관된 토마토들이 며칠이 지나면 다 익게 되는지 그 최소 일수를 알고 싶어 한다.</p>\n\n<p>토마토를 창고에 보관하는 격자모양의 상자들의 크기와 익은 토마토들과 익지 않은 토마토들의 정보가 주어졌을 때, 며칠이 지나면 토마토들이 모두 익는지, 그 최소 일수를 구하는 프로그램을 작성하라. 단, 상자의 일부 칸에는 토마토가 들어있지 않을 수도 있다.</p>\n\n### 입력 \n\n <p>첫 줄에는 상자의 크기를 나타내는 두 정수 M,N과 쌓아올려지는 상자의 수를 나타내는 H가 주어진다. M은 상자의 가로 칸의 수, N은 상자의 세로 칸의 수를 나타낸다. 단, 2 ≤ M ≤ 100, 2 ≤ N ≤ 100, 1 ≤ H ≤ 100 이다. 둘째 줄부터는 가장 밑의 상자부터 가장 위의 상자까지에 저장된 토마토들의 정보가 주어진다. 즉, 둘째 줄부터 N개의 줄에는 하나의 상자에 담긴 토마토의 정보가 주어진다. 각 줄에는 상자 가로줄에 들어있는 토마토들의 상태가 M개의 정수로 주어진다. 정수 1은 익은 토마토, 정수 0 은 익지 않은 토마토, 정수 -1은 토마토가 들어있지 않은 칸을 나타낸다. 이러한 N개의 줄이 H번 반복하여 주어진다.</p>\n\n<p>토마토가 하나 이상 있는 경우만 입력으로 주어진다.</p>\n\n### 출력 \n\n <p>여러분은 토마토가 모두 익을 때까지 최소 며칠이 걸리는지를 계산해서 출력해야 한다. 만약, 저장될 때부터 모든 토마토가 익어있는 상태이면 0을 출력해야 하고, 토마토가 모두 익지는 못하는 상황이면 -1을 출력해야 한다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/7569",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Gold/7569.%E2%80%85%ED%86%A0%EB%A7%88%ED%86%A0",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Gold/7569.%E2%80%85%ED%86%A0%EB%A7%88%ED%86%A0/%ED%86%A0%EB%A7%88%ED%86%A0.java",
+      "post_url": "/coding-test/posts/boj-7569/"
+    },
     {
       "id": "boj-2573",
       "title": "빙산",
