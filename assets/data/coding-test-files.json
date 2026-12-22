@@ -1,7 +1,25 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-22T12:17:37+09:00",
+  "updated_at": "2026-12-22T12:28:41+09:00",
   "problems": [
+    {
+      "id": "boj-2667",
+      "title": "단지번호붙이기",
+      "number": "2667",
+      "platform": "백준",
+      "level": "Silver I",
+      "date": "2026-12-22",
+      "submitted_at": "12:28:26",
+      "path": "백준/Silver/2667. 단지번호붙이기",
+      "readme_path": "백준/Silver/2667. 단지번호붙이기/README.md",
+      "source_path": "백준/Silver/2667. 단지번호붙이기/단지번호붙이기.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tprivate static final int[] arx = {-1,1,0,0};\r\n\tprivate static final int[] ary = {0,0,-1,1};\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tint n = Integer.parseInt(br.readLine());\r\n\t\tint[][] map = new int[n][n];\r\n\t\tfor(int i = 0; i < n; i++) {\r\n\t\t\tchar [] input = br.readLine().toCharArray();\r\n\t\t\tfor(int j = 0; j < n; j++) {\r\n\t\t\t\tmap[i][j] = input[j] - '0';\r\n\t\t\t}\r\n\t\t}\r\n\t\tQueue<int[]> queue = new LinkedList<>();\r\n\t\tArrayList<Integer> list = new ArrayList<>();\r\n\t\tfor(int i = 0; i < n; i++) {\r\n\t\t\tfor(int j = 0; j < n; j++) {\r\n\t\t\t\tif(map[i][j] == -1 || map[i][j] == 0) continue;\r\n\t\t\t\tmap[i][j] = -1;\r\n\t\t\t\tqueue.add(new int[] {i, j});\r\n\t\t\t\tint count = 1;\r\n\t\t\t\twhile(!queue.isEmpty()) {\r\n\t\t\t\t\tint[] cur = queue.poll();\r\n\t\t\t\t\tfor(int k = 0; k < 4; k++) {\r\n\t\t\t\t\t\tint nx = cur[0] + arx[k];\r\n\t\t\t\t\t\tint ny = cur[1] + ary[k];\r\n\t\t\t\t\t\tif(nx < 0 || ny < 0 || nx >= n || ny >= n) continue;\r\n\t\t\t\t\t\tif(map[nx][ny] == -1 || map[nx][ny] == 0) continue;\r\n\t\t\t\t\t\tmap[nx][ny] = -1;\r\n\t\t\t\t\t\tqueue.add(new int[] {nx, ny});\r\n\t\t\t\t\t\tcount++;\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t\tlist.add(count);\r\n\t\t\t}\r\n\t\t}\r\n\t\tStringBuilder sb = new StringBuilder();\r\n\t\tsb.append(list.size()).append(\"\\n\");\r\n\t\tCollections.sort(list);\r\n\t\tfor(int i = 0; i < list.size(); i++) {\r\n\t\t\tsb.append(list.get(i)).append(\"\\n\");\r\n\t\t}\r\n\t\tSystem.out.println(sb);\r\n\t}\r\n}\r\n",
+      "readme": "# [Silver I] 단지번호붙이기 - 2667 \n\n[문제 링크](https://acmicpc.net/problem/2667) \n\n### 성능 요약\n\n메모리: 14472 KB, 시간: 103 ms, 언어: Java 15\n\n### 분류\n\n너비 우선 탐색, 깊이 우선 탐색, 플러드 필, 그래프, 그래프 탐색, 격자 그래프\n\n### 제출 일자\n\n2026년 12월 22일 12:28:26\n\n### 문제 설명\n\n<p>&lt;그림 1&gt;과 같이 정사각형 모양의 지도가 있다. 1은 집이 있는 곳을, 0은 집이 없는 곳을 나타낸다. 철수는 이 지도를 가지고 연결된 집의 모임인 단지를 정의하고, 단지에 번호를 붙이려 한다. 여기서 연결되었다는 것은 어떤 집이 좌우, 혹은 아래위로 다른 집이 있는 경우를 말한다. 대각선상에 집이 있는 경우는 연결된 것이 아니다. &lt;그림 2&gt;는 &lt;그림 1&gt;을 단지별로 번호를 붙인 것이다. 지도를 입력하여 단지수를 출력하고, 각 단지에 속하는 집의 수를 오름차순으로 정렬하여 출력하는 프로그램을 작성하시오.</p>\n\n<p style=\"text-align: center;\"><img alt=\"\" src=\"https://acmicpc.net/upload/images/ITVH9w1Gf6eCRdThfkegBUSOKd.png\" style=\"height:192px; width:409px\"></p>\n\n### 입력 \n\n <p>첫 번째 줄에는 지도의 크기 N(정사각형이므로 가로와 세로의 크기는 같으며 5≤N≤25)이 입력되고, 그 다음 N줄에는 각각 N개의 자료(0혹은 1)가 입력된다.</p>\n\n### 출력 \n\n <p>첫 번째 줄에는 총 단지수를 출력하시오. 그리고 각 단지내 집의 수를 오름차순으로 정렬하여 한 줄에 하나씩 출력하시오.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/2667",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Silver/2667.%E2%80%85%EB%8B%A8%EC%A7%80%EB%B2%88%ED%98%B8%EB%B6%99%EC%9D%B4%EA%B8%B0",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Silver/2667.%E2%80%85%EB%8B%A8%EC%A7%80%EB%B2%88%ED%98%B8%EB%B6%99%EC%9D%B4%EA%B8%B0/%EB%8B%A8%EC%A7%80%EB%B2%88%ED%98%B8%EB%B6%99%EC%9D%B4%EA%B8%B0.java",
+      "post_url": "/coding-test/posts/boj-2667/"
+    },
     {
       "id": "boj-10026",
       "title": "적록색약",
