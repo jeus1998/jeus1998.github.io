@@ -1,6 +1,6 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-22T21:58:45+09:00",
+  "updated_at": "2026-12-23T00:45:11+09:00",
   "problems": [
     {
       "id": "boj-7569",
@@ -686,6 +686,24 @@
       "github_url": "https://github.com/jeus1998/coding-test/tree/main/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/2/17680.%E2%80%85%EF%BC%BB1%EC%B0%A8%EF%BC%BD%E2%80%85%EC%BA%90%EC%8B%9C",
       "source_url": "https://github.com/jeus1998/coding-test/blob/main/%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%98%EB%A8%B8%EC%8A%A4/2/17680.%E2%80%85%EF%BC%BB1%EC%B0%A8%EF%BC%BD%E2%80%85%EC%BA%90%EC%8B%9C/%EF%BC%BB1%EC%B0%A8%EF%BC%BD%E2%80%85%EC%BA%90%EC%8B%9C.java",
       "post_url": "/coding-test/posts/programmers-17680/"
+    },
+    {
+      "id": "boj-12920",
+      "title": "평범한 배낭 2",
+      "number": "12920",
+      "platform": "백준",
+      "level": "Platinum IV",
+      "date": "2025-09-21",
+      "submitted_at": "13:07:04",
+      "path": "백준/Platinum/12920. 평범한 배낭 2",
+      "readme_path": "백준/Platinum/12920. 평범한 배낭 2/README.md",
+      "source_path": "백준/Platinum/12920. 평범한 배낭 2/평범한 배낭 2.java",
+      "source": "import java.util.*;\r\nimport java.io.*;\r\npublic class Main {\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tBufferedReader br = new BufferedReader(new java.io.InputStreamReader(System.in));\r\n\t\tStringTokenizer st = new StringTokenizer(br.readLine());\r\n\t\tint n = Integer.parseInt(st.nextToken()); // 물건의 개수\r\n\t\tint m = Integer.parseInt(st.nextToken()); // 배낭의 최대 용량\r\n\t\tArrayList<int[]> items = new ArrayList<>();\r\n\t\tfor(int i = 0; i < n; i++) {\r\n\t\t\tst = new StringTokenizer(br.readLine());\r\n\t\t\tint v = Integer.parseInt(st.nextToken()); // 부피\r\n\t\t\tint c = Integer.parseInt(st.nextToken()); // 가치\r\n\t\t\tint k = Integer.parseInt(st.nextToken()); // 개수\r\n\t\t\tint power = 1;\r\n\t\t\twhile(k > 0) {\r\n\t\t\t\tint num = Math.min(k, power);\r\n\t\t\t\titems.add(new int [] {v * num, c * num});\r\n\t\t\t\tk -= num;\r\n\t\t\t\tpower *= 2;\r\n\t\t\t}\r\n\t\t}\r\n\t\tint [] dp = new int [m + 1];\r\n\t\tfor(int [] item : items) {\r\n\t\t\tfor(int i = m; i >= 0; i--) {\r\n\t\t\t\tif(i - item[0] >= 0) {\r\n\t\t\t\t\tdp[i] = Math.max(dp[i], dp[i - item[0]] + item[1]);\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\tSystem.out.println(dp[m]);\r\n\t}\r\n}",
+      "readme": "# [Platinum IV] 평범한 배낭 2 - 12920 \n\n[문제 링크](https://acmicpc.net/problem/12920) \n\n### 성능 요약\n\n메모리: 17480 KB, 시간: 164 ms, 언어: Java 15\n\n### 분류\n\n다이나믹 프로그래밍, 배낭 문제\n\n### 제출 일자\n\n2025년 09월 21일 13:07:04\n\n### 문제 설명\n\n<p>이 문제는 아주 평범한 배낭에 관한 두 번째 문제이다.</p>\n\n<p>민호는 BOJ 캠프에 가기 위해 가방을 싸려고 한다. 가방에 어떠한 물건들을 넣냐에 따라 민호의 만족도가 달라진다. 집에 있는 모든 물건들을 넣으면 민호가 느낄 수 있는 만족도는 최대가 될 것이다. 하지만 민호가 들 수 있는 가방의 무게는 정해져 있어 이를 초과해 물건을 넣을수가 없다.</p>\n\n<p>민호가 만족도를 최대로 느낄 수 있는 경우를 찾아보자.</p>\n\n<p>단, 집에 동일한 물건들이 여러개가 있을 수 있기 때문에 한 물건을 두개 이상 챙기는 것도 가능하다.</p>\n\n### 입력 \n\n <p>첫 번째 줄에 N, M (1 ≤ N ≤ 100, 1 ≤ M ≤ 10,000) 이 빈칸을 구분으로 주어진다. N은 민호의 집에 있는 물건의 종류의 수이고 M은 민호가 들 수 있는 가방의 최대 무게다.</p>\n\n<p>두 번째 줄부터 N개의 줄에 걸쳐 민호의 집에 있는 물건의 정보가 주어진다.</p>\n\n<p>각각의 줄은 V, C, K (1 ≤ V ≤ M, 1 ≤ C, K ≤ 10,000, 1 ≤ V * K ≤ 10,000) 으로 이루어져 있다.</p>\n\n<p>V는 물건의 무게, C는 물건을 가방에 넣었을 때 올라가는 민호의 만족도, K는 물건의 개수이다.</p>\n\n### 출력 \n\n <p>최대 무게를 넘기지 않게 물건을 담았을 때 민호가 느낄 수 있는 최대 만족도를 출력한다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/12920",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Platinum/12920.%E2%80%85%ED%8F%89%EB%B2%94%ED%95%9C%E2%80%85%EB%B0%B0%EB%82%AD%E2%80%852",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Platinum/12920.%E2%80%85%ED%8F%89%EB%B2%94%ED%95%9C%E2%80%85%EB%B0%B0%EB%82%AD%E2%80%852/%ED%8F%89%EB%B2%94%ED%95%9C%E2%80%85%EB%B0%B0%EB%82%AD%E2%80%852.java",
+      "post_url": "/coding-test/posts/boj-12920/"
     }
   ]
 }
