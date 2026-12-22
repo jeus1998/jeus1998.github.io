@@ -1,7 +1,25 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-21T23:58:42+09:00",
+  "updated_at": "2026-12-22T12:17:37+09:00",
   "problems": [
+    {
+      "id": "boj-10026",
+      "title": "적록색약",
+      "number": "10026",
+      "platform": "백준",
+      "level": "Gold V",
+      "date": "2026-12-22",
+      "submitted_at": "12:17:10",
+      "path": "백준/Gold/10026. 적록색약",
+      "readme_path": "백준/Gold/10026. 적록색약/README.md",
+      "source_path": "백준/Gold/10026. 적록색약/적록색약.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tprivate final static int [] arx = {-1,1,0,0};\r\n\tprivate final static int [] ary = {0,0,-1,1};\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tint n = Integer.parseInt(br.readLine());\r\n\t\tchar [][] board = new char[n][n];\r\n\t\tfor(int i = 0; i < n; i++){\r\n\t\t\tchar [] input = br.readLine().toCharArray();\r\n\t\t\tfor(int j = 0; j < n; j++){\r\n\t\t\t\tboard[i][j] = input[j];\r\n\t\t\t}\r\n\t\t}\r\n\t\tQueue<int[]> queue = new LinkedList<>();\r\n\t\tboolean[][] visited = new boolean[n][n];\r\n\t\tint no = bfs(queue, visited, board, n);  // 적록색약이 아닌 사람이 봤을 때\r\n\t\t// 방문값 초기화\r\n\t\tfor(int i = 0; i < n; i++){\r\n\t\t\tArrays.fill(visited[i], false);\r\n\t\t}\r\n\t\t// 적록색약인 사람이 봤을 때 기준으로 바꾸기위해 'G' -> 'R' 통일\r\n\t\tfor(int i = 0; i < n; i++) {\r\n\t\t\tfor(int j = 0; j < n; j++) {\r\n\t\t\t\tif(board[i][j] == 'G') board[i][j] = 'R';\r\n\t\t\t}\r\n\t\t}\r\n\t\tint yes = bfs(queue, visited, board, n); //  적록색약인 사람이 봤을 때\r\n\t\tSystem.out.println(no + \" \" + yes);\r\n\t}\r\n\tprivate static int bfs(Queue<int[]> queue, boolean[][] visited, char[][] board, int n) {\r\n\t\tint answer = 0;\r\n\t\tfor(int i = 0; i < n; i++) {\r\n\t\t\tfor(int j = 0; j < n; j++) {\r\n\t\t\t\tif(visited[i][j]) continue;\r\n\t\t\t\tanswer++;\r\n\t\t\t\tqueue.add(new int[] {i, j});\r\n\t\t\t\tvisited[i][j] = true;\r\n\t\t\t\twhile(!queue.isEmpty()){\r\n\t\t\t\t\tint [] cur = queue.poll();\r\n\t\t\t\t\tfor(int k = 0; k < 4; k++){\r\n\t\t\t\t\t\tint nx = cur[0] + arx[k];\r\n\t\t\t\t\t\tint ny = cur[1] + ary[k];\r\n\t\t\t\t\t\tif(0 > nx || 0 > ny || nx >= n || ny >= n) continue;\r\n\t\t\t\t\t\tif(visited[nx][ny] || board[nx][ny] != board[i][j]) continue;\r\n\t\t\t\t\t\tvisited[nx][ny] = true;\r\n\t\t\t\t\t\tqueue.add(new int[] {nx, ny});\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\treturn answer;\r\n\t}\r\n}",
+      "readme": "# [Gold V] 적록색약 - 10026 \n\n[문제 링크](https://acmicpc.net/problem/10026) \n\n### 성능 요약\n\n메모리: 19856 KB, 시간: 149 ms, 언어: Java 15\n\n### 분류\n\n너비 우선 탐색, 깊이 우선 탐색, 그래프, 그래프 탐색, 격자 그래프\n\n### 제출 일자\n\n2026년 12월 22일 12:17:10\n\n### 문제 설명\n\n<p>적록색약은 빨간색과 초록색의 차이를 거의 느끼지 못한다. 따라서, 적록색약인 사람이 보는 그림은 아닌 사람이 보는 그림과는 좀 다를 수 있다.</p>\n\n<p>크기가 N×N인 그리드의 각 칸에 R(빨강), G(초록), B(파랑) 중 하나를 색칠한 그림이 있다. 그림은 몇 개의 구역으로 나뉘어져 있는데, 구역은 같은 색으로 이루어져 있다. 또, 같은 색상이 상하좌우로 인접해 있는 경우에 두 글자는 같은 구역에 속한다. (색상의 차이를 거의 느끼지 못하는 경우도 같은 색상이라 한다)</p>\n\n<p>예를 들어, 그림이 아래와 같은 경우에</p>\n\n<pre>RRRBB\nGGBBB\nBBBRR\nBBRRR\nRRRRR</pre>\n\n<p>적록색약이 아닌 사람이 봤을 때 구역의 수는 총 4개이다. (빨강 2, 파랑 1, 초록 1) 하지만, 적록색약인 사람은 구역을 3개 볼 수 있다. (빨강-초록 2, 파랑 1)</p>\n\n<p>그림이 입력으로 주어졌을 때, 적록색약인 사람이 봤을 때와 아닌 사람이 봤을 때 구역의 수를 구하는 프로그램을 작성하시오.</p>\n\n### 입력 \n\n <p>첫째 줄에 N이 주어진다. (1 ≤ N ≤ 100)</p>\n\n<p>둘째 줄부터 N개 줄에는 그림이 주어진다.</p>\n\n### 출력 \n\n <p>적록색약이 아닌 사람이 봤을 때의 구역의 개수와 적록색약인 사람이 봤을 때의 구역의 수를 공백으로 구분해 출력한다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/10026",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Gold/10026.%E2%80%85%EC%A0%81%EB%A1%9D%EC%83%89%EC%95%BD",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Gold/10026.%E2%80%85%EC%A0%81%EB%A1%9D%EC%83%89%EC%95%BD/%EC%A0%81%EB%A1%9D%EC%83%89%EC%95%BD.java",
+      "post_url": "/coding-test/posts/boj-10026/"
+    },
     {
       "id": "boj-2583",
       "title": "영역 구하기",
