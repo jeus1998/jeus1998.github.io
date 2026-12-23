@@ -1,7 +1,25 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-23T00:45:11+09:00",
+  "updated_at": "2026-12-23T20:45:27+09:00",
   "problems": [
+    {
+      "id": "boj-1799",
+      "title": "비숍",
+      "number": "1799",
+      "platform": "백준",
+      "level": "Platinum V",
+      "date": "2026-12-23",
+      "submitted_at": "20:45:15",
+      "path": "백준/Platinum/1799. 비숍",
+      "readme_path": "백준/Platinum/1799. 비숍/README.md",
+      "source_path": "백준/Platinum/1799. 비숍/비숍.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n    static int n; static int [][] init;\r\n    static boolean [] up;\r\n    static boolean [] down;\r\n    static int black_max;\r\n    static int white_max;\r\n    public static void main(String[] args) throws IOException{\r\n        var br = new BufferedReader(new InputStreamReader(System.in));\r\n        n = Integer.parseInt(br.readLine());\r\n        init = new int[n][n];\r\n        for (int i = 0; i < n; i++) {\r\n            StringTokenizer st = new StringTokenizer(br.readLine());\r\n            for (int j = 0; j < n; j++) {\r\n                init[i][j] = Integer.parseInt(st.nextToken());\r\n            }\r\n        }\r\n        up   = new boolean[(n*2)-1];   // 0, 1, 2, 3, 4, 5, 6 -> x + y\r\n        down = new boolean[(n*2)-1];   // 0, 1, 2, 3, 4, 5, 6 -> x + y + (n-1)\r\n        black(0, 0);\r\n        white(0, 0);\r\n        System.out.println(black_max + white_max);    \r\n    }\r\n    static void black(int depth, int cnt){ // x + y 가 짝수면 black\r\n        boolean flag = true;\r\n        for (int i = cnt; i < n * n; i++) {\r\n            int x = i / n;\r\n            int y = i % n;\r\n            if((x + y) % 2 == 1)continue;\r\n            if(init[x][y] == 0) continue;\r\n            if(!up[x+y] && !down[x-y+n-1]){\r\n                up[x+y] = true;\r\n                down[x-y+n-1] = true;\r\n                flag = false;\r\n                black(depth + 1, i);\r\n                up[x+y] = false;\r\n                down[x-y+n-1] = false;\r\n            }\r\n        }\r\n        if(flag && black_max < depth){\r\n            black_max = depth;\r\n        }\r\n    }\r\n    static void white(int depth, int cnt){ // x + y가 홀수면 white\r\n        boolean flag = true;\r\n        for (int i = cnt; i < n * n; i++) {\r\n            int x = i / n;\r\n            int y = i % n;\r\n            if((x + y) % 2 == 0) continue;\r\n            if(init[x][y] == 0)  continue;\r\n            if(!up[x+y] && !down[x-y+n-1]){\r\n                up[x+y] = true;\r\n                down[x-y+n-1] = true;\r\n                flag = false;\r\n                white(depth + 1, i);\r\n                up[x+y] = false;\r\n                down[x-y+n-1] = false;\r\n            }\r\n        }\r\n        if(flag && white_max < depth){\r\n            white_max = depth;\r\n        }\r\n    }\r\n}",
+      "readme": "# [Platinum V] 비숍 - 1799 \n\n[문제 링크](https://acmicpc.net/problem/1799) \n\n### 성능 요약\n\n메모리: 15072 KB, 시간: 159 ms, 언어: Java 11\n\n### 분류\n\n백트래킹\n\n### 제출 일자\n\n2026년 12월 23일 20:45:15\n\n### 문제 설명\n\n<p>서양 장기인 체스에는 대각선 방향으로 움직일 수 있는 비숍(bishop)이 있다. &lt; 그림 1 &gt;과 같은 정사각형 체스판 위에 B라고 표시된 곳에 비숍이 있을 때 비숍은 대각선 방향으로 움직여 O로 표시된 칸에 있는 다른 말을 잡을 수 있다.</p>\n\n<p style=\"text-align: center;\"><img alt=\"\" src=\"https://upload.acmicpc.net/c3f4ac55-3e37-4bed-a381-7d407b2f9b4f/-/preview/\" style=\"width: 211px; height: 212px;\"></p>\n\n<p style=\"text-align: center;\">&lt; 그림 1 &gt;</p>\n\n<p>그런데 체스판 위에는 비숍이 놓일 수 없는 곳이 있다. &lt; 그림 2 &gt;에서 체스판에 색칠된 부분은 비숍이 놓일 수 없다고 하자. 이와 같은 체스판에 서로가 서로를 잡을 수 없도록 하면서 비숍을 놓는다면 &lt; 그림 3 &gt;과 같이 최대 7개의 비숍을 놓을 수 있다.  색칠된 부분에는 비숍이 놓일 수 없지만 지나갈 수는 있다.</p>\n\n<p style=\"text-align: center;\"><img alt=\"\" src=\"https://upload.acmicpc.net/3d44f5a2-bd28-41bd-9959-0f8f8bfbff3f/-/preview/\" style=\"width: 176px; height: 174px;\"></p>\n\n<p style=\"text-align: center;\">&lt; 그림 2 &gt;</p>\n\n<p style=\"text-align: center;\"><img alt=\"\" src=\"https://upload.acmicpc.net/49405f78-09c9-4220-8687-ec3269dd6c1b/-/preview/\" style=\"width: 176px; height: 174px;\"></p>\n\n<p style=\"text-align: center;\">&lt; 그림 3 &gt;</p>\n\n<p>정사각형 체스판의 한 변에 놓인 칸의 개수를 체스판의 크기라고 한다. 체스판의 크기와 체스판 각 칸에 비숍을 놓을 수 있는지 없는지에 대한 정보가 주어질 때, 서로가 서로를 잡을 수 없는 위치에 놓을 수 있는 비숍의 최대 개수를 구하는 프로그램을 작성하시오.</p>\n\n### 입력 \n\n <p>첫째 줄에 체스판의 크기가 주어진다. 체스판의 크기는 10이하의 자연수이다. 둘째 줄부터 아래의 예와 같이 체스판의 각 칸에 비숍을 놓을 수 있는지 없는지에 대한 정보가 체스판 한 줄 단위로 한 줄씩 주어진다. 비숍을 놓을 수 있는 곳에는 1, 비숍을 놓을 수 없는 곳에는 0이 빈칸을 사이에 두고 주어진다.</p>\n\n### 출력 \n\n <p>첫째 줄에 주어진 체스판 위에 놓을 수 있는 비숍의 최대 개수를 출력한다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/1799",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Platinum/1799.%E2%80%85%EB%B9%84%EC%88%8D",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Platinum/1799.%E2%80%85%EB%B9%84%EC%88%8D/%EB%B9%84%EC%88%8D.java",
+      "post_url": "/coding-test/posts/boj-1799/"
+    },
     {
       "id": "boj-7569",
       "title": "토마토",
