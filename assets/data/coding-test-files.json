@@ -1,7 +1,25 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-23T20:45:27+09:00",
+  "updated_at": "2026-12-23T21:48:40+09:00",
   "problems": [
+    {
+      "id": "boj-2887",
+      "title": "행성 터널",
+      "number": "2887",
+      "platform": "백준",
+      "level": "Platinum V",
+      "date": "2026-12-23",
+      "submitted_at": "21:48:29",
+      "path": "백준/Platinum/2887. 행성 터널",
+      "readme_path": "백준/Platinum/2887. 행성 터널/README.md",
+      "source_path": "백준/Platinum/2887. 행성 터널/행성 터널.java",
+      "source": "import java.util.*;\r\nimport java.io.*;\r\npublic class Main {\r\n    static int [] parent;\r\n    static PriorityQueue<int[]> pq;\r\n    public static void main(String[] args) throws IOException{\r\n        var br = new BufferedReader(new InputStreamReader(System.in));\r\n        StringTokenizer st;\r\n\r\n        int n = Integer.parseInt(br.readLine());\r\n\r\n        ArrayList<int[]> list = new ArrayList<>();\r\n\r\n        parent = new int[n+1];\r\n        for (int i = 1; i <= n; i++) {\r\n            parent[i] = i;\r\n            st = new StringTokenizer(br.readLine());\r\n\r\n            int x = Integer.parseInt(st.nextToken());\r\n            int y = Integer.parseInt(st.nextToken());\r\n            int z = Integer.parseInt(st.nextToken());\r\n\r\n            list.add(new int[]{i, x, y, z});\r\n        }\r\n\r\n        // o[0] = 시작 정점 o[1] = 도착 정점 o[2] = 두 정점 사이의 간격\r\n        pq = new PriorityQueue<>(Comparator.comparingInt(o -> o[2]));\r\n\r\n        // x를 기준으로 오름차순 정렬\r\n        Collections.sort(list, Comparator.comparingInt(o -> o[1]));\r\n        calculate(list, 1);\r\n\r\n        // y를 기준으로 오름차순 정렬\r\n        Collections.sort(list, Comparator.comparingInt(o -> o[2]));\r\n        calculate(list, 2);\r\n\r\n        // z를 기준으로 오름차순 정렬\r\n        Collections.sort(list, Comparator.comparingInt(o -> o[3]));\r\n        calculate(list, 3);\r\n\r\n        int cnt = 0;\r\n        long cost = 0;\r\n        while (!pq.isEmpty() && cnt < n - 1){\r\n            int [] temp = pq.poll();\r\n            if(find(temp[0]) == find(temp[1])) continue;\r\n            cnt++;\r\n            cost += temp[2];\r\n            union(temp[0], temp[1]);\r\n        }\r\n        System.out.println(cost);\r\n    }\r\n    public static void calculate(ArrayList<int[]> list, int num){\r\n        int size = list.size();\r\n        for (int i = 0; i < size - 1; i++) {\r\n            int min = Math.abs(list.get(i)[num] - list.get(i+1)[num]);\r\n            pq.add(new int[]{list.get(i)[0], list.get(i+1)[0], min});\r\n        }\r\n    }\r\n\r\n    public static int find(int x){\r\n        if(parent[x] == x) return x;\r\n        return parent[x] = find(parent[x]);\r\n    }\r\n    public static void union(int x, int y){\r\n        x = find(x);\r\n        y = find(y);\r\n        if(x > y) parent[x] = y;\r\n        else parent[y] = x;\r\n    }\r\n}",
+      "readme": "# [Platinum V] 행성 터널 - 2887 \n\n[문제 링크](https://acmicpc.net/problem/2887) \n\n### 성능 요약\n\n메모리: 77200 KB, 시간: 1127 ms, 언어: Java 11\n\n### 분류\n\n그래프, 최소 스패닝 트리, 정렬\n\n### 제출 일자\n\n2026년 12월 23일 21:48:29\n\n### 문제 설명\n\n<p>\n때는 2040년, 이민혁은 우주에 자신만의 왕국을 만들었다. 왕국은 N개의 행성으로 이루어져 있다. 민혁이는 이 행성을 효율적으로 지배하기 위해서 행성을 연결하는 터널을 만들려고 한다.</p>\n\n<p>\n행성은 3차원 좌표위의 한 점으로 생각하면 된다. 두 행성 A(x<sub>A</sub>, y<sub>A</sub>, z<sub>A</sub>)와 B(x<sub>B</sub>, y<sub>B</sub>, z<sub>B</sub>)를 터널로 연결할 때 드는 비용은 min(|x<sub>A</sub>-x<sub>B</sub>|, |y<sub>A</sub>-y<sub>B</sub>|, |z<sub>A</sub>-z<sub>B</sub>|)이다.</p>\n\n<p>\n민혁이는 터널을 총 N-1개 건설해서 모든 행성이 서로 연결되게 하려고 한다. 이때, 모든 행성을 터널로 연결하는데 필요한 최소 비용을 구하는 프로그램을 작성하시오.</p>\n\n### 입력 \n\n <p>\n첫째 줄에 행성의 개수 N이 주어진다. (1 ≤ N ≤ 100,000) 다음 N개 줄에는 각 행성의 x, y, z좌표가 주어진다. 좌표는 -10<sup>9</sup>보다 크거나 같고, 10<sup>9</sup>보다 작거나 같은 정수이다. 한 위치에 행성이 두 개 이상 있는 경우는 없다.&nbsp;</p>\n\n### 출력 \n\n <p>\n첫째 줄에 모든 행성을 터널로 연결하는데 필요한 최소 비용을 출력한다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/2887",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Platinum/2887.%E2%80%85%ED%96%89%EC%84%B1%E2%80%85%ED%84%B0%EB%84%90",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Platinum/2887.%E2%80%85%ED%96%89%EC%84%B1%E2%80%85%ED%84%B0%EB%84%90/%ED%96%89%EC%84%B1%E2%80%85%ED%84%B0%EB%84%90.java",
+      "post_url": "/coding-test/posts/boj-2887/"
+    },
     {
       "id": "boj-1799",
       "title": "비숍",
