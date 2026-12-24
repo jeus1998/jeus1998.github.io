@@ -1,7 +1,25 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-23T21:48:40+09:00",
+  "updated_at": "2026-12-24T12:30:53+09:00",
   "problems": [
+    {
+      "id": "boj-4179",
+      "title": "불!",
+      "number": "4179",
+      "platform": "백준",
+      "level": "Gold III",
+      "date": "2026-12-24",
+      "submitted_at": "12:30:37",
+      "path": "백준/Gold/4179. 불！",
+      "readme_path": "백준/Gold/4179. 불！/README.md",
+      "source_path": "백준/Gold/4179. 불！/불！.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tvar st = new StringTokenizer(br.readLine());\r\n\t\tint n = Integer.parseInt(st.nextToken()); // 행\r\n\t\tint m = Integer.parseInt(st.nextToken()); // 열\r\n\t\tint[][] fire = new int[n][m]; // 불이 이동\r\n\t\tint[][] move = new int[n][m]; // 지훈이가 이동\r\n\r\n\t\tArrayList<int[]> jihun =  new ArrayList<>();\r\n\t\tArrayList<int[]> fireStart = new ArrayList<>();\r\n\r\n\t\t// 초기 데이터 삽입\r\n\t\tfor(int i = 0; i < n; i++) {\r\n\t\t\tchar[] inputs = br.readLine().toCharArray();\r\n\t\t\tfor(int j = 0; j < m; j++) {\r\n\t\t\t\tswitch(inputs[j]) {\r\n\t\t\t\t\tcase '#' -> {\r\n\t\t\t\t\t\tfire[i][j] = -1;\r\n\t\t\t\t\t\tmove[i][j] = -1;\r\n\t\t\t\t\t}\r\n\t\t\t\t\tcase 'J' -> {\r\n\t\t\t\t\t\tjihun.add(new int[] {i, j});\r\n\t\t\t\t\t\tfire[i][j] = n * m;\r\n\t\t\t\t\t}\r\n\t\t\t\t\tcase 'F' -> {\r\n\t\t\t\t\t\tfireStart.add(new int[] {i, j});\r\n\t\t\t\t\t\tmove[i][j] = n * m;\r\n\t\t\t\t\t}\r\n\t\t\t\t\tdefault -> {\r\n\t\t\t\t\t\tfire[i][j] = n * m;\r\n\t\t\t\t\t\tmove[i][j] = n * m;\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\tbfs(jihun, move, n, m);\r\n\t\tbfs(fireStart, fire, n, m);\r\n\t\tint answer = Integer.MAX_VALUE;\r\n\t\tfor(int i = 0; i < n; i++) {\r\n\t\t\tfor(int j = 0; j < m; j++) {\r\n\t\t\t\tif(move[i][j] == -1 || move[i][j] == n * m) continue;\r\n\t\t\t\tif(move[i][j] >= fire[i][j]) continue;\r\n\t\t\t\tif(i == 0 || j == 0 || i == n - 1 || j == m - 1) {\r\n\t\t\t\t\tanswer = Math.min(answer, move[i][j]);\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t}\r\n\t\tif(answer == Integer.MAX_VALUE)\r\n\t\t\tSystem.out.println(\"IMPOSSIBLE\");\r\n\t\telse System.out.println(answer + 1);\r\n\t}\r\n\tprivate static final int [] arx = {0,0,-1,1};\r\n\tprivate static final int [] ary = {-1,1,0,0};\r\n\r\n\tprivate static void bfs(ArrayList<int[]> startPoints, int[][] board, int n, int m) {\r\n\t\tQueue<int[]> q = new LinkedList<>(startPoints);\r\n\t\twhile (!q.isEmpty()) {\r\n\t\t\tint[] cur = q.poll();\r\n\t\t\tfor(int i = 0; i < 4; i++) {\r\n\t\t\t\tint nx = cur[0] + arx[i];\r\n\t\t\t\tint ny = cur[1] + ary[i];\r\n\t\t\t\tif(nx < 0 || ny < 0 || nx >= n || ny >= m) continue;\r\n\t\t\t\tif(board[nx][ny] == -1) continue;\r\n\t\t\t\tif(board[nx][ny] <= board[cur[0]][cur[1]] + 1) continue;\r\n\t\t\t\tboard[nx][ny] = board[cur[0]][cur[1]] + 1;\r\n\t\t\t\tq.add(new int[] {nx, ny});\r\n\t\t\t}\r\n\t\t}\r\n\t}\r\n}\r\n",
+      "readme": "# [Gold III] 불! - 4179 \n\n[문제 링크](https://acmicpc.net/problem/4179) \n\n### 성능 요약\n\n메모리: 116572 KB, 시간: 529 ms, 언어: Java 15\n\n### 분류\n\n너비 우선 탐색, 그래프, 그래프 탐색, 격자 그래프\n\n### 제출 일자\n\n2026년 12월 24일 12:30:37\n\n### 문제 설명\n\n<p>지훈이는 미로에서 일을 한다. 지훈이를 미로에서 탈출하도록 도와주자!</p>\n\n<p>미로에서의 지훈이의 위치와 불이 붙은 위치를 감안해서 지훈이가 불에 타기전에 탈출할 수 있는지의 여부, 그리고 얼마나 빨리 탈출할 수 있는지를 결정해야한다.</p>\n\n<p>지훈이와 불은 매 분마다 한칸씩 수평또는 수직으로(비스듬하게 이동하지 않는다)  이동한다. </p>\n\n<p>불은 각 지점에서 네 방향으로 확산된다. </p>\n\n<p>지훈이는 미로의 가장자리에 접한 공간에서 탈출할 수 있다. </p>\n\n<p>지훈이와 불은 벽이 있는 공간은 통과하지 못한다.</p>\n\n### 입력 \n\n <p>입력의 첫째 줄에는 공백으로 구분된 두 정수 R과 C가 주어진다. 단, 1 ≤ R, C ≤ 1000 이다. R은 미로 행의 개수, C는 열의 개수이다.</p>\n\n<p>다음 입력으로 R줄동안 각각의 미로 행이 주어진다.</p>\n\n<p> 각각의 문자들은 다음을 뜻한다.</p>\n\n<ul>\n<li>#: 벽</li>\n<li>.: 지나갈 수 있는 공간</li>\n<li>J: 지훈이의 미로에서의 초기위치 (지나갈 수 있는 공간)</li>\n<li>F: 불이 난 공간</li>\n</ul>\n\n<p>J는 입력에서 하나만 주어진다.</p>\n\n### 출력 \n\n <p>지훈이가 불이 도달하기 전에 미로를 탈출 할 수 없는 경우 IMPOSSIBLE 을 출력한다.</p>\n\n<p>지훈이가 미로를 탈출할 수 있는 경우에는 가장 빠른 탈출시간을 출력한다. </p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/4179",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Gold/4179.%E2%80%85%EB%B6%88%EF%BC%81",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Gold/4179.%E2%80%85%EB%B6%88%EF%BC%81/%EB%B6%88%EF%BC%81.java",
+      "post_url": "/coding-test/posts/boj-4179/"
+    },
     {
       "id": "boj-2887",
       "title": "행성 터널",
