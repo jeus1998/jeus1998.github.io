@@ -1,7 +1,25 @@
 {
   "repository": "jeus1998/coding-test",
-  "updated_at": "2026-12-24T12:30:53+09:00",
+  "updated_at": "2026-12-24T19:26:47+09:00",
   "problems": [
+    {
+      "id": "boj-5427",
+      "title": "불",
+      "number": "5427",
+      "platform": "백준",
+      "level": "Gold IV",
+      "date": "2026-12-24",
+      "submitted_at": "19:26:34",
+      "path": "백준/Gold/5427. 불",
+      "readme_path": "백준/Gold/5427. 불/README.md",
+      "source_path": "백준/Gold/5427. 불/불.java",
+      "source": "import java.io.*;\r\nimport java.util.*;\r\npublic class Main {\r\n\tstatic final int [] arx = {-1,1,0,0};\r\n\tstatic final int [] ary = {0,0,-1,1};\r\n\tpublic static void main(String[] args) throws IOException {\r\n\t\tvar br = new BufferedReader(new InputStreamReader(System.in));\r\n\t\tint t = Integer.parseInt(br.readLine()); // 테스트 케이스 개수\r\n\t\tvar sb = new StringBuilder();\r\n\t\twhile (t-- > 0) {\r\n\t\t\tint min = Integer.MAX_VALUE;\r\n\t\t\tvar st = new StringTokenizer(br.readLine());\r\n\t\t\tint m = Integer.parseInt(st.nextToken());\r\n\t\t\tint n = Integer.parseInt(st.nextToken());\r\n\t\t\tint[][] fire = new int[n][m];\r\n\t\t\tint[][] move = new int[n][m];\r\n\t\t\tQueue<int[]> fq = new LinkedList<>();\r\n\t\t\tQueue<int[]> mq = new LinkedList<>();\r\n\t\t\tfor(int i = 0; i < n; i++) {\r\n\t\t\t\tString line = br.readLine();\r\n\t\t\t\tfor(int j = 0; j < m; j++) {\r\n\t\t\t\t\tfire[i][j] = Integer.MAX_VALUE;\r\n\t\t\t\t\tmove[i][j] = Integer.MAX_VALUE;\r\n\t\t\t\t\tchar cur = line.charAt(j);\r\n\t\t\t\t\tif(cur == '.') continue;\r\n\t\t\t\t\tif(cur == '#') {\r\n\t\t\t\t\t\tfire[i][j] = -1;\r\n\t\t\t\t\t\tmove[i][j] = -1;\r\n\t\t\t\t\t\tcontinue;\r\n\t\t\t\t\t}\r\n\t\t\t\t\tif(cur == '*') {\r\n\t\t\t\t\t\tfire[i][j] = 0;\r\n\t\t\t\t\t\tfq.add(new int[] {i, j});\r\n\t\t\t\t\t\tcontinue;\r\n\t\t\t\t\t}\r\n\t\t\t\t\tmove[i][j] = 0;\r\n\t\t\t\t\tmq.add(new int[] {i, j});\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\twhile(!fq.isEmpty()) {\r\n\t\t\t\tint [] cur = fq.poll();\r\n\t\t\t\tint x = cur[0];\r\n\t\t\t\tint y = cur[1];\r\n\t\t\t\tfor(int i = 0; i < 4; i++) {\r\n\t\t\t\t\tint nx = x + arx[i];\r\n\t\t\t\t\tint ny = y + ary[i];\r\n\t\t\t\t\tif(nx < 0 || ny < 0 || nx >= n || ny >= m) continue;\r\n\t\t\t\t\tif(fire[nx][ny] == -1) continue;\r\n\t\t\t\t\tif(fire[x][y] + 1 >= fire[nx][ny]) continue;\r\n\t\t\t\t\tfire[nx][ny] = fire[x][y] + 1;\r\n\t\t\t\t\tfq.add(new int[] {nx, ny});\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\twhile (!mq.isEmpty()) {\r\n\t\t\t\tint [] cur = mq.poll();\r\n\t\t\t\tint x = cur[0];\r\n\t\t\t\tint y = cur[1];\r\n\t\t\t\tfor(int i = 0; i < 4; i++) {\r\n\t\t\t\t\tint nx = x + arx[i];\r\n\t\t\t\t\tint ny = y + ary[i];\r\n\t\t\t\t\tif(nx < 0 || ny < 0 || nx >= n || ny >= m) continue;\r\n\t\t\t\t\tif(move[nx][ny] == -1) continue;\r\n\t\t\t\t\tif(move[nx][ny] + 1 >= move[x][y]) continue;\r\n\t\t\t\t\tif(fire[nx][ny] <= move[x][y] + 1) continue;\r\n\t\t\t\t\tmove[nx][ny] = move[x][y] + 1;\r\n\t\t\t\t\tmq.add(new int[] {nx, ny});\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\tfor(int i = 0; i < n; i++) {\r\n\t\t\t\tfor(int j = 0; j < m; j++) {\r\n\t\t\t\t\tif(i == 0 || i == n - 1 || j == 0 || j == m - 1) {\r\n\t\t\t\t\t\tif(move[i][j] == -1) continue;\r\n\t\t\t\t\t\tmin = Math.min(min, move[i][j]);\r\n\t\t\t\t\t}\r\n\t\t\t\t}\r\n\t\t\t}\r\n\t\t\tif(min == Integer.MAX_VALUE) sb.append(\"IMPOSSIBLE\");\r\n\t\t\telse sb.append(min + 1);\r\n\t\t\tsb.append(\"\\n\");\r\n\t\t}\r\n\t\tSystem.out.println(sb);\r\n\t}\r\n}",
+      "readme": "# [Gold IV] 불 - 5427 \n\n[문제 링크](https://acmicpc.net/problem/5427) \n\n### 성능 요약\n\n메모리: 124224 KB, 시간: 933 ms, 언어: Java 15\n\n### 분류\n\n너비 우선 탐색, 그래프, 그래프 탐색, 격자 그래프\n\n### 제출 일자\n\n2026년 12월 24일 19:26:34\n\n### 문제 설명\n\n<p>상근이는 빈 공간과 벽으로 이루어진 건물에 갇혀있다. 건물의 일부에는 불이 났고, 상근이는 출구를 향해 뛰고 있다.</p>\n\n<p>매 초마다, 불은 동서남북 방향으로 인접한 빈 공간으로 퍼져나간다. 벽에는 불이 붙지 않는다. 상근이는 동서남북 인접한 칸으로 이동할 수 있으며, 1초가 걸린다. 상근이는 벽을 통과할 수 없고, 불이 옮겨진 칸 또는 이제 불이 붙으려는 칸으로 이동할 수 없다. 상근이가 있는 칸에 불이 옮겨옴과 동시에 다른 칸으로 이동할 수 있다.</p>\n\n<p>빌딩의 지도가 주어졌을 때, 얼마나 빨리 빌딩을 탈출할 수 있는지 구하는 프로그램을 작성하시오.</p>\n\n### 입력 \n\n <p>첫째 줄에 테스트 케이스의 개수가 주어진다. 테스트 케이스는 최대 100개이다.</p>\n\n<p>각 테스트 케이스의 첫째 줄에는 빌딩 지도의 너비와 높이 w와 h가 주어진다. (1 ≤ w,h ≤ 1000)</p>\n\n<p>다음 h개 줄에는 w개의 문자, 빌딩의 지도가 주어진다.</p>\n\n<ul>\n<li>'.': 빈 공간</li>\n<li>'#': 벽</li>\n<li>'@': 상근이의 시작 위치</li>\n<li>'*': 불</li>\n</ul>\n\n<p>각 지도에 @의 개수는 하나이다.</p>\n\n### 출력 \n\n <p>각 테스트 케이스마다 빌딩을 탈출하는데 가장 빠른 시간을 출력한다. 빌딩을 탈출할 수 없는 경우에는 \"IMPOSSIBLE\"을 출력한다.</p>\n\n",
+      "problem_url": "https://acmicpc.net/problem/5427",
+      "github_url": "https://github.com/jeus1998/coding-test/tree/main/%EB%B0%B1%EC%A4%80/Gold/5427.%E2%80%85%EB%B6%88",
+      "source_url": "https://github.com/jeus1998/coding-test/blob/main/%EB%B0%B1%EC%A4%80/Gold/5427.%E2%80%85%EB%B6%88/%EB%B6%88.java",
+      "post_url": "/coding-test/posts/boj-5427/"
+    },
     {
       "id": "boj-4179",
       "title": "불!",
