@@ -1685,6 +1685,7 @@
       "icon": "",
       "parent_id": "26b7d6692ca88066ac0ff68b91fdde4e",
       "children": [
+        "4427d6692ca88025b646c4490c3bf440",
         "26b7d6692ca88155a053ff1ee8108388",
         "26b7d6692ca881d3b393fcad319ef9c6",
         "26b7d6692ca881d0a49acc1b3848cea7",
@@ -1721,7 +1722,7 @@
         "26b7d6692ca881928911c436d314906b"
       ],
       "children_order_checked": true,
-      "last_edited_time": "2025-09-22T04:38:00.000Z",
+      "last_edited_time": "2026-12-26T07:30:00.000Z",
       "notion_order": 3,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디",
       "notion_order_path": "000000.000000.000003",
@@ -2186,9 +2187,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 16,
+      "notion_order": 17,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 28장 락",
-      "notion_order_path": "000000.000000.000003.000016",
+      "notion_order_path": "000000.000000.000003.000017",
       "imported": true
     },
     "26b7d6692ca8810f8784ddf1aa05546e": {
@@ -2282,9 +2283,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 3,
+      "notion_order": 4,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 13장 주소 공간의 개념 ",
-      "notion_order_path": "000000.000000.000003.000003",
+      "notion_order_path": "000000.000000.000003.000004",
       "imported": true
     },
     "26b7d6692ca881118aafe9f846908a5f": {
@@ -2438,9 +2439,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 24,
+      "notion_order": 25,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 38장 Redundant Array of Inexpensive Disk (RAID)",
-      "notion_order_path": "000000.000000.000003.000024",
+      "notion_order_path": "000000.000000.000003.000025",
       "imported": true
     },
     "26b7d6692ca88117ab5bf4ec30e8cb32": {
@@ -2498,9 +2499,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 13,
+      "notion_order": 14,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 22장 물리 메모리 크기의 극복: 정책",
-      "notion_order_path": "000000.000000.000003.000013",
+      "notion_order_path": "000000.000000.000003.000014",
       "imported": true
     },
     "26b7d6692ca88118befbceeeb0cb2131": {
@@ -2575,10 +2576,10 @@
       "parent_id": "26b7d6692ca880f8b242d1ac20564a0a",
       "children": [],
       "children_order_checked": true,
-      "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 19,
+      "last_edited_time": "2026-12-26T07:27:00.000Z",
+      "notion_order": 20,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 31장 세마포어 ",
-      "notion_order_path": "000000.000000.000003.000019",
+      "notion_order_path": "000000.000000.000003.000020",
       "imported": true
     },
     "26b7d6692ca8811d8878e7e9b3380783": {
@@ -2773,9 +2774,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 4,
+      "notion_order": 5,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 14장 메모리 관리 API",
-      "notion_order_path": "000000.000000.000003.000004",
+      "notion_order_path": "000000.000000.000003.000005",
       "imported": true
     },
     "26b7d6692ca88121a476d24f34d95f28": {
@@ -3118,9 +3119,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 6,
+      "notion_order": 7,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 16장 세그멘테이션",
-      "notion_order_path": "000000.000000.000003.000006",
+      "notion_order_path": "000000.000000.000003.000007",
       "imported": true
     },
     "26b7d6692ca8812d9b66e587208a0708": {
@@ -3535,9 +3536,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 8,
+      "notion_order": 9,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 추가 정리: 가상 메모리 기법 발전",
-      "notion_order_path": "000000.000000.000003.000008",
+      "notion_order_path": "000000.000000.000003.000009",
       "imported": true
     },
     "26b7d6692ca8813ab63ffcc7c582d2cd": {
@@ -3761,9 +3762,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 29,
+      "notion_order": 30,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 43장 로그 기반 파일 시스템 ",
-      "notion_order_path": "000000.000000.000003.000029",
+      "notion_order_path": "000000.000000.000003.000030",
       "imported": true
     },
     "26b7d6692ca88142ad51e1035d395e1b": {
@@ -4234,9 +4235,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 20,
+      "notion_order": 21,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 32장 병행성 관련 오류 ",
-      "notion_order_path": "000000.000000.000003.000020",
+      "notion_order_path": "000000.000000.000003.000021",
       "imported": true
     },
     "26b7d6692ca88151bc8ccdcbcd844326": {
@@ -4354,9 +4355,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 0,
+      "notion_order": 1,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 8장 스케줄링: 멀티 레벨 피드백 큐 ",
-      "notion_order_path": "000000.000000.000003.000000",
+      "notion_order_path": "000000.000000.000003.000001",
       "imported": true
     },
     "26b7d6692ca88155a6a4f97b6ec2d045": {
@@ -4781,9 +4782,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 11,
+      "notion_order": 12,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 20장 페이징: 더 작은 테이블",
-      "notion_order_path": "000000.000000.000003.000011",
+      "notion_order_path": "000000.000000.000003.000012",
       "imported": true
     },
     "26b7d6692ca88166b9e3c2db22c4d3ad": {
@@ -4889,9 +4890,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 23,
+      "notion_order": 24,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 37장 하드 디스크 드라이브 ",
-      "notion_order_path": "000000.000000.000003.000023",
+      "notion_order_path": "000000.000000.000003.000024",
       "imported": true
     },
     "26b7d6692ca88168bc94ed098016f2ea": {
@@ -4973,9 +4974,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 9,
+      "notion_order": 10,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 18장 페이징: 개요",
-      "notion_order_path": "000000.000000.000003.000009",
+      "notion_order_path": "000000.000000.000003.000010",
       "imported": true
     },
     "26b7d6692ca8816d883ec939dc1b96da": {
@@ -5076,9 +5077,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 14,
+      "notion_order": 15,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 26장 병행성: 개요",
-      "notion_order_path": "000000.000000.000003.000014",
+      "notion_order_path": "000000.000000.000003.000015",
       "imported": true
     },
     "26b7d6692ca8816f8c19dd2b8c1a4bf2": {
@@ -5328,9 +5329,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 26,
+      "notion_order": 27,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 40장 파일 시스템 구현 ",
-      "notion_order_path": "000000.000000.000003.000026",
+      "notion_order_path": "000000.000000.000003.000027",
       "imported": true
     },
     "26b7d6692ca8817a8c0ff715bf2a5ace": {
@@ -5776,9 +5777,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 27,
+      "notion_order": 28,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 41장 지역성과 Fast File System ",
-      "notion_order_path": "000000.000000.000003.000027",
+      "notion_order_path": "000000.000000.000003.000028",
       "imported": true
     },
     "26b7d6692ca88187abd4ed5ef5267dc2": {
@@ -6057,9 +6058,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 33,
+      "notion_order": 34,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 49장 Andrew 파일 시스템(AFS)",
-      "notion_order_path": "000000.000000.000003.000033",
+      "notion_order_path": "000000.000000.000003.000034",
       "imported": true
     },
     "26b7d6692ca88192bf9fd595b8d3f1d6": {
@@ -6081,9 +6082,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 25,
+      "notion_order": 26,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 39장 막간: 파일과 디렉터리 ",
-      "notion_order_path": "000000.000000.000003.000025",
+      "notion_order_path": "000000.000000.000003.000026",
       "imported": true
     },
     "26b7d6692ca881939fd9e3a15877547e": {
@@ -6312,9 +6313,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 17,
+      "notion_order": 18,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 29장 락 기반의 병행 자료 구조 ",
-      "notion_order_path": "000000.000000.000003.000017",
+      "notion_order_path": "000000.000000.000003.000018",
       "imported": true
     },
     "26b7d6692ca8819eb7ebf28fff21ace6": {
@@ -6348,9 +6349,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 28,
+      "notion_order": 29,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 42장 FSCK와 저널링 ",
-      "notion_order_path": "000000.000000.000003.000028",
+      "notion_order_path": "000000.000000.000003.000029",
       "imported": true
     },
     "26b7d6692ca8819f9cedeaf9cc91e4bb": {
@@ -6495,9 +6496,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 32,
+      "notion_order": 33,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 48장 Sun 사의 네트워크 파일 시스템(NFS)",
-      "notion_order_path": "000000.000000.000003.000032",
+      "notion_order_path": "000000.000000.000003.000033",
       "imported": true
     },
     "26b7d6692ca881a4b30aed20cf0ce9f3": {
@@ -7358,9 +7359,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 7,
+      "notion_order": 8,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 17장 빈 공간 관리 ",
-      "notion_order_path": "000000.000000.000003.000007",
+      "notion_order_path": "000000.000000.000003.000008",
       "imported": true
     },
     "26b7d6692ca881c1ad05e723c2857dcf": {
@@ -7394,9 +7395,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 5,
+      "notion_order": 6,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 15장 주소 변환의 원리",
-      "notion_order_path": "000000.000000.000003.000005",
+      "notion_order_path": "000000.000000.000003.000006",
       "imported": true
     },
     "26b7d6692ca881c2913fe7c82c4f2855": {
@@ -7800,9 +7801,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 15,
+      "notion_order": 16,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 27장 막간: 쓰레드 API",
-      "notion_order_path": "000000.000000.000003.000015",
+      "notion_order_path": "000000.000000.000003.000016",
       "imported": true
     },
     "26b7d6692ca881cdb12eef222f578fbc": {
@@ -7824,9 +7825,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 30,
+      "notion_order": 31,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 44장 데이터 무결성과 보호 ",
-      "notion_order_path": "000000.000000.000003.000030",
+      "notion_order_path": "000000.000000.000003.000031",
       "imported": true
     },
     "26b7d6692ca881ceba87e39190a29086": {
@@ -7940,9 +7941,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 2,
+      "notion_order": 3,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 10장 멀티프로세서 스케줄링(고급)",
-      "notion_order_path": "000000.000000.000003.000002",
+      "notion_order_path": "000000.000000.000003.000003",
       "imported": true
     },
     "26b7d6692ca881d181dcd02118f702a0": {
@@ -8012,9 +8013,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 1,
+      "notion_order": 2,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 9장 스케줄링: 비례 배분 ",
-      "notion_order_path": "000000.000000.000003.000001",
+      "notion_order_path": "000000.000000.000003.000002",
       "imported": true
     },
     "26b7d6692ca881d3bc8bc2c3a496d178": {
@@ -8048,9 +8049,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 22,
+      "notion_order": 23,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 36장 I/O 장치",
-      "notion_order_path": "000000.000000.000003.000022",
+      "notion_order_path": "000000.000000.000003.000023",
       "imported": true
     },
     "26b7d6692ca881d4ad6ce7fbf8db9f8a": {
@@ -8060,9 +8061,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 18,
+      "notion_order": 19,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 30장 컨디션 변수",
-      "notion_order_path": "000000.000000.000003.000018",
+      "notion_order_path": "000000.000000.000003.000019",
       "imported": true
     },
     "26b7d6692ca881d58171ea4e3ca046c6": {
@@ -8156,9 +8157,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 10,
+      "notion_order": 11,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 19장 페이징: 더 빠른 변환(TLB)",
-      "notion_order_path": "000000.000000.000003.000010",
+      "notion_order_path": "000000.000000.000003.000011",
       "imported": true
     },
     "26b7d6692ca881d6a5ddfa76f2965648": {
@@ -8495,9 +8496,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 12,
+      "notion_order": 13,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 21장 물리 메모리 크기의 극복: 메커니즘",
-      "notion_order_path": "000000.000000.000003.000012",
+      "notion_order_path": "000000.000000.000003.000013",
       "imported": true
     },
     "26b7d6692ca881e1a664d492844ab61f": {
@@ -8687,9 +8688,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 21,
+      "notion_order": 22,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 33장 이벤트 기반의 병행성(고급)",
-      "notion_order_path": "000000.000000.000003.000021",
+      "notion_order_path": "000000.000000.000003.000022",
       "imported": true
     },
     "26b7d6692ca881e5bdfbe54c4e158c66": {
@@ -9238,9 +9239,9 @@
       "children": [],
       "children_order_checked": true,
       "last_edited_time": "2025-09-11T13:03:00.000Z",
-      "notion_order": 31,
+      "notion_order": 32,
       "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 47장 분산 시스템 ",
-      "notion_order_path": "000000.000000.000003.000031",
+      "notion_order_path": "000000.000000.000003.000032",
       "imported": true
     },
     "26b7d6692ca881f9ad68ef7d775dc31c": {
@@ -10062,7 +10063,7 @@
       "parent_id": "2977d6692ca880978c96cdd74dd23d47",
       "children": [],
       "children_order_checked": true,
-      "last_edited_time": "2026-12-25T14:05:00.000Z",
+      "last_edited_time": "2026-12-26T06:49:00.000Z",
       "notion_order": 5,
       "path": "Study Record / Algorithm, DataStructure / 바킹독 복습 / 9,10강: BFS/DFS",
       "notion_order_path": "000000.000002.000023.000005",
@@ -12512,6 +12513,18 @@
       "notion_order": 1,
       "path": "일상 / 독서 / 돈의 속성",
       "notion_order_path": "-00001.000000.000001",
+      "imported": true
+    },
+    "4427d6692ca88025b646c4490c3bf440": {
+      "title": "컨텍스트 스위칭 비용(스레드 VS 프로세스) ",
+      "icon": "",
+      "parent_id": "26b7d6692ca880f8b242d1ac20564a0a",
+      "children": [],
+      "children_order_checked": true,
+      "last_edited_time": "2026-12-26T07:44:00.000Z",
+      "notion_order": 0,
+      "path": "Study Record / ComputerScience 정리 / [책] 운영체제 아주 쉬운 세 가지 이야기 스터디 / 컨텍스트 스위칭 비용(스레드 VS 프로세스) ",
+      "notion_order_path": "000000.000000.000003.000000",
       "imported": true
     },
     "d19bec251d44498c8c53ac994966d82d": {
